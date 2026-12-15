@@ -22,6 +22,7 @@ import {
 import { clsx } from 'clsx';
 import Image from 'next/image';
 import dayjs from 'dayjs';
+import { buildMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -31,10 +32,11 @@ export const revalidate = 0;
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getBlogPageContent();
 
-  return {
+  return buildMetadata({
+    path: '/blog',
     title: content.metadata?.title ?? 'Blog',
-    description: content.metadata?.description,
-  };
+    description: content.metadata?.description ?? content.listing.description,
+  });
 }
 
 const postsPerPage = 5;
@@ -82,7 +84,7 @@ async function FeaturedPosts() {
                   <div className="mt-6 flex items-center gap-3">
                     {post.author.image && (
                       <Image
-                        alt=""
+                        alt={post.author.name}
                         src={post.author.image}
                         width={24}
                         height={24}
@@ -185,7 +187,7 @@ async function Posts({ page, category }: { page: number; category?: string }) {
               <div className="mt-2.5 flex items-center gap-3">
                 {post.author.image && (
                   <Image
-                    alt=""
+                    alt={post.author.name}
                     src={post.author.image}
                     width={24}
                     height={24}

@@ -49,6 +49,7 @@ export function TwoRowThreeColumnBento({ title, subtitle, tagline, items }: TwoR
                   width={item.screenshot.width}
                   height={item.screenshot.height}
                   src={item.screenshot.src}
+                  alt={item.screenshot.alt ?? item.title}
                   cover={true}
                   objectPosition={shouldHaveObjectLeft ? 'left' : 'center'}
                   className="h-80"

@@ -1,17 +1,20 @@
 import { ContentNavigation } from '@/components/ContentNavigation';
+import { buildMetadata } from '@/lib/seo'
 import { sections } from '../components/sections';
 import Image from 'next/image';
 
-export const metadata = {
+export const images = {
+  hero: '/images/meddic.png',
+  overview: '/images/meddic.png',
+  components: '/images/meddic.png',
+  scenarios: '/images/meddic.png'
+}
+
+export const metadata = buildMetadata({
+  path: '/resources/frameworks/qualification/scotsman',
   title: 'SCOTSMAN Sales Qualification Framework',
-  description: 'Learn how the SCOTSMAN framework helps qualify complex B2B sales opportunities by evaluating Solution, Competition, Originality, Timescales, Size, Money, Authority, and Need.',
-  images: {
-    hero: '/images/meddic.png',
-    overview: '/images/meddic.png',
-    components: '/images/meddic.png',
-    scenarios: '/images/meddic.png'
-  }
-};
+  description: 'Learn how the SCOTSMAN framework qualifies complex B2B deals on Solution, Competition, Originality, Timescales, Size, Money, Authority and Need.',
+});
 
 <div className="container max-w-8xl mx-auto px-4 sm:px-6 lg:px-12">
   <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">

@@ -6,6 +6,7 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import fs from 'fs';
 import path from 'path';
+import { buildMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 
 
@@ -37,33 +38,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const content = await getProductContent('close-deals-faster', slug);
 
   // Use metadata from YAML if available, otherwise fall back to hero content
-  // Note: TITLE_SUFFIX is already applied by root layout's title template
   const title = content.metadata?.title || content.hero.title;
   const description = content.metadata?.description || content.hero.description;
   const image = content.metadata?.image;
 
-  // Debug logging
-  console.log('Product metadata debug:', {
-    slug,
-    hasMetadata: !!content.metadata,
-    metadataTitle: content.metadata?.title,
-    heroTitle: content.hero.title,
-    finalTitle: title,
-  });
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/features/close-deals-faster/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      ...(image && { images: [{ url: image }] }),
-    },
-  };
+  return buildMetadata({ path: `/features/close-deals-faster/${slug}`, title, description, image });
 }
 
 

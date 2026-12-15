@@ -1,9 +1,7 @@
 metadata:
-  title: "Zero-Effort CRM Updates | AI-Powered CRM Automation | Amolino"
-  description: |
-    Eliminate manual CRM updates with automatic activity capture, intelligent field updates, and real-time sync
-    to keep data perfect.
-  image: "/screenshots/next-best-action-to-win/dashboard_rep_view_april_2025.jpg"
+  title: "Zero-Effort CRM Updates with AI"
+  description: "Eliminate manual CRM updates. AmolinoAI captures activity automatically, updates fields intelligently and syncs in real time to keep your CRM accurate."
+  image: "/screenshots/older/dashboard_rep_view_april_2025.jpg"
 
 options:
   featureName: "Zero-Effort CRM Updates"

@@ -1,8 +1,6 @@
 metadata:
-  title: "Deal Prioritization | AI-Powered Sales Pipeline Management | Amolino"
-  description: |
-    Focus your sales team on the right deals at the right time with Amolino's Deal Prioritization. AI ranks
-    opportunities by value, probability, urgency, and fit to maximize your revenue potential.
+  title: "AI Deal Prioritization for Sales Teams"
+  description: "Focus your team on the right deals at the right time. AmolinoAI ranks every opportunity by value, probability, urgency and fit to maximize revenue."
   image: "/screenshots/prevent-deal-slippage/deal-prioritization.png"
 
 options:

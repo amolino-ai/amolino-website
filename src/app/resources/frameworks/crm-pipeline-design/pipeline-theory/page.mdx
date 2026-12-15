@@ -1,11 +1,22 @@
 import { ContentNavigation } from '@/components/ContentNavigation';
+import { articleJsonLd, buildMetadata, toJsonLdScript } from '@/lib/seo'
 import { GuidanceCardPair } from '@/components/GuidanceCard';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Your CRM Pipeline Is Not a Stages List. It\'s a Theory of How Your Customers Buy.',
-  description: 'The foundational piece on CRM pipeline design. Pipeline stages should represent buyer state, not seller activity. Includes an audit checklist for your current CRM setup.',
-};
+export const metadata = buildMetadata({
+  path: '/resources/frameworks/crm-pipeline-design/pipeline-theory',
+  title: 'CRM Pipeline Stages Should Track How Buyers Buy',
+  description: 'Pipeline stages should represent buyer state, not seller activity. The foundational guide to CRM pipeline design, with an audit checklist for your CRM.',
+  type: 'article',
+})
+
+export const articleLd = articleJsonLd({
+  path: '/resources/frameworks/crm-pipeline-design/pipeline-theory',
+  headline: 'CRM Pipeline Stages Should Track How Buyers Buy',
+  description: 'Pipeline stages should represent buyer state, not seller activity. The foundational guide to CRM pipeline design, with an audit checklist for your CRM.',
+})
+
+<script type="application/ld+json" {...toJsonLdScript(articleLd)} />
 
 export const sections = [
   { id: 'a-word-about-pipeline', title: 'A Word About "Pipeline"' },

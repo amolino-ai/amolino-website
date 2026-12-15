@@ -1,3 +1,7 @@
+metadata:
+  title: "AI Guided Selling for Complex B2B Deals"
+  description: "Guided selling uses AI to analyze customer interactions and recommend the specific next actions that help reps close complex B2B deals faster."
+
 options:
   featureName: "Guided Selling"
   showInNavbar: false

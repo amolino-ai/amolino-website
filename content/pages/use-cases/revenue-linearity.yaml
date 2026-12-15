@@ -1,3 +1,7 @@
+metadata:
+  title: "Revenue Linearity: Even Quarterly Bookings"
+  description: "Stop the end-of-quarter scramble. AmolinoAI tracks pipeline pacing and deal signals so bookings land evenly across the quarter, not all in the final week."
+
 hero:
   badgeText: "Deal Linearity"
   badgeBgColor: "bg-green-50"

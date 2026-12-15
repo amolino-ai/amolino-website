@@ -6,6 +6,8 @@ const transformBlogPost = (slug: string, data: FrontmatterData): BlogPost => ({
   title: data.title || '',
   excerpt: data.excerpt || '',
   publishedAt: data.publishedAt || new Date().toISOString(),
+  seoTitle: data.seoTitle,
+  seoDescription: data.seoDescription,
   isFeatured: data.isFeatured || false,
   mainImage: (data.mainImage as BlogPost['mainImage']) || undefined,
   author: (data.author as BlogPost['author']) || undefined,

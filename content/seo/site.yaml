@@ -1,0 +1,14 @@
+# Site-wide SEO defaults. Used by src/lib/seo/metadata.ts.
+# Page titles are rendered as "<page title> | <siteName>" when that fits in 60 characters.
+siteName: "AmolinoAI"
+locale: "en_US"
+defaultTitle: "AmolinoAI | AI Sales Forecasting & Deal Intelligence"
+defaultDescription: "AmolinoAI learns from every deal to give reps next-best actions, warn managers about deal risk early, and give sales leaders forecasts they can trust."
+defaultImage:
+  url: "/screenshots/opportunity-details-compass.png"
+  width: 1440
+  height: 900
+  alt: "AmolinoAI opportunity details with AI-driven deal guidance"
+twitterCard: "summary_large_image"
+# Square logo for the Organization structured data (Google wants at least 112x112).
+logo: "/favicon/android-chrome-512x512.png"

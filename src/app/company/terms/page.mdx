@@ -1,11 +1,12 @@
 import { Guides } from '@/components/Guides'
+import { buildMetadata } from '@/lib/seo'
 import { Resources } from '@/components/Resources'
 
-export const metadata = {
-  title: 'Terms of Service',
-  description:
-    'AmolinoAI Terms of Service',
-}
+export const metadata = buildMetadata({
+  path: '/company/terms',
+  title: 'Terms of Service & Acceptable Use',
+  description: 'Read the AmolinoAI Terms of Service, which govern your use of the AmolinoAI website, platform and services, including your account and acceptable use.',
+})
 
 # AmolinoAI Terms of Service
 

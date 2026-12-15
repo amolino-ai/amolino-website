@@ -1,3 +1,7 @@
+metadata:
+  title: "Sales Team Insights & Coaching Analytics"
+  description: "Get real-time visibility into sales team performance, identify coaching opportunities, and drive consistent results across your sales organization."
+
 options:
   featureName: "Team Insights"
   showInNavbar: false

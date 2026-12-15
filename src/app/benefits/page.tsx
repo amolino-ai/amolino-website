@@ -4,11 +4,9 @@ import { getBenefitGroupContent } from '@/lib/content';
 import { getBenefitSlugs } from '@/lib/content/navigation';
 import { BenefitCard } from './components/BenefitCard';
 import type { Metadata } from 'next';
+import { getPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Strategic Benefits',
-  description: 'Discover how AmolinoAI helps you make every rep your best rep, forecast confidently, and prevent deal slippage with AI-powered sales intelligence.',
-};
+export const metadata: Metadata = getPageMetadata('/benefits');
 
 export default async function BenefitsOverview() {
   // Fetch all benefit slugs from navigation config

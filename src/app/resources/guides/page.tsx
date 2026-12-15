@@ -4,14 +4,12 @@ import { Link } from '@/components/Link';
 import { Heading, Lead, Subheading } from '@/components/Text';
 import { getResourceHubContent } from '@/lib/content';
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getResourceHubContent('guides');
 
-  return {
-    title: content.metadata.title,
-    description: content.metadata.description,
-  };
+  return buildMetadata({ path: '/resources/guides', ...content.metadata });
 }
 
 export default async function GuidesPage() {

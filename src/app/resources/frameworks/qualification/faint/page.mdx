@@ -1,17 +1,20 @@
 import { ContentNavigation } from '@/components/ContentNavigation';
+import { buildMetadata } from '@/lib/seo'
 import { sections } from '../components/sections';
 import Image from 'next/image';
 
-export const metadata = {
+export const images = {
+  hero: '/images/meddic.png',
+  overview: '/images/meddic.png',
+  components: '/images/meddic.png',
+  scenarios: '/images/meddic.png'
+}
+
+export const metadata = buildMetadata({
+  path: '/resources/frameworks/qualification/faint',
   title: 'FAINT Sales Qualification Framework',
   description: 'Learn how the FAINT framework helps qualify sales opportunities by assessing Funds, Authority, Interest, Need, and Timing.',
-  images: {
-    hero: '/images/meddic.png',
-    overview: '/images/meddic.png',
-    components: '/images/meddic.png',
-    scenarios: '/images/meddic.png'
-  }
-};
+});
 
 <div className="container max-w-8xl mx-auto px-4 sm:px-6 lg:px-12">
   <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
@@ -39,7 +42,7 @@ export const metadata = {
         
         <div className="max-w-3xl mx-auto h-64 w-full bg-gray-200 rounded-lg mb-4 flex items-center justify-center relative">
           <Image
-            src={metadata.images.overview}
+            src={images.overview}
             alt="FAINT framework overview"
             fill
             className="object-cover rounded-lg"
@@ -72,7 +75,7 @@ export const metadata = {
           
           <div className="max-w-3xl mx-auto h-72 w-full bg-gray-200 rounded-lg mb-8 flex items-center justify-center relative">
             <Image
-              src={metadata.images.components}
+              src={images.components}
               alt="FAINT components visualization"
               fill
               className="object-cover rounded-lg"
@@ -283,7 +286,7 @@ export const metadata = {
         
         <div className="max-w-3xl mx-auto h-64 w-full bg-gray-200 rounded-lg mb-6 flex items-center justify-center relative">
           <Image
-            src={metadata.images.scenarios}
+            src={images.scenarios}
             alt="FAINT application scenarios"
             fill
             className="object-cover rounded-lg"

@@ -1,8 +1,6 @@
 metadata:
-  title: "Pipeline Monitor | AI-Powered Deal Risk Detection | Amolino"
-  description: |
-    Get alerts on at-risk deals before they slip with Amolino's Pipeline Monitor. Continuously monitor your
-    sales pipeline for warning signs and proactively manage deal risks to protect your forecast.
+  title: "Pipeline Monitor: AI Deal Risk Alerts"
+  description: "Pipeline Monitor watches your sales pipeline for warning signs and alerts you to at-risk deals before they slip, so you can protect your forecast."
   image: "/screenshots/accurate-forecasting/pipeline-monitor.png"
 
 options:

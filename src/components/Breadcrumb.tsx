@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ChevronRightIcon, HomeIcon } from '@heroicons/react/20/solid';
+import { breadcrumbJsonLd, toJsonLdScript } from '@/lib/seo';
 
 export interface BreadcrumbItem {
   label: string;
@@ -47,6 +48,7 @@ function MiddleTruncate({ text, maxLengthMobile = 40 }: { text: string; maxLengt
 export function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className={`${className}`}>
+      <script type="application/ld+json" {...toJsonLdScript(breadcrumbJsonLd(items))} />
       <ol className="flex flex-col items-start space-y-1 text-sm text-neutral-600 sm:flex-row sm:items-center sm:space-x-1 sm:space-y-0">
         {/* Home Icon */}
         <li>

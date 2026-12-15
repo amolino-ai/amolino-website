@@ -10,6 +10,8 @@ export interface FrontmatterData {
   isFeatured?: boolean;
   order?: number;
   lastUpdated?: string;
+  seoTitle?: string;
+  seoDescription?: string;
   [key: string]: unknown; // Allow additional fields
 }
 
@@ -19,6 +21,10 @@ export interface BaseContent {
   title: string;
   excerpt: string;
   publishedAt: string;
+  /** Search-result title when `title` is too long for one (about 60 characters). */
+  seoTitle?: string;
+  /** Meta description (120-160 characters) when `excerpt` is too short or long for one. */
+  seoDescription?: string;
 }
 
 // Blog-specific interfaces
@@ -148,6 +154,7 @@ export interface ProblemContent {
 // Outcome section interfaces
 export interface OutcomeScreenshot {
   src: string;
+  alt?: string;
   width: number;
   height: number;
 }
@@ -498,6 +505,7 @@ export interface RelatedContentBlock extends RelatedContentSettings {
 }
 
 export interface UseCasePageContent {
+  metadata: ProductPageMetadata;
   hero: UseCaseHero;
   challenge: UseCaseChallenge;
   solution: UseCaseSolution;
@@ -552,6 +560,7 @@ export interface UseCasesOverviewPageContent {
 // Product Page content interfaces
 export interface ProductScreenshot {
   src: string;
+  alt?: string;
   width: number;
   height: number;
   fillContainer?: boolean;
@@ -903,6 +912,7 @@ export interface ResourceHubPageContent {
  */
 export interface BentoScreenshot {
   src: string;
+  alt?: string;
   width: number;
   height: number;
   fillContainer?: boolean;

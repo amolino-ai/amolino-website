@@ -17,14 +17,13 @@ import RevOpsRole from './RevOpsRole';
 import AdditionalTips from './AdditionalTips';
 import Summary from './Summary';
 import AskingGoodQuestions from './AskingGoodQuestions';
+import { articleJsonLd, buildMetadata, toJsonLdScript } from '@/lib/seo';
+import type { Metadata } from 'next';
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const pageContent = await getQBRGuidePageContent();
 
-  return {
-    title: pageContent.metadata.title,
-    description: pageContent.metadata.description,
-  };
+  return buildMetadata({ path: '/resources/guides/qbrs', ...pageContent.metadata });
 }
 
 export default async function GuidePage() {
@@ -36,8 +35,15 @@ export default async function GuidePage() {
     { label: 'QBR Guide' },
   ];
 
+  const jsonLd = articleJsonLd({
+    path: '/resources/guides/qbrs',
+    headline: pageContent.hero.heading,
+    description: pageContent.metadata.description,
+  });
+
   return (
     <div className="mt-16 sm:mt-20">
+      <script type="application/ld+json" {...toJsonLdScript(jsonLd)} />
       <Container>
         <Breadcrumb items={breadcrumbItems} className="py-4" />
       </Container>

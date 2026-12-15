@@ -1,8 +1,6 @@
 metadata:
-  title: "Pushed Out History | AI-Powered Deal Slippage Prevention | Amolino"
-  description: |
-    Prevent chronic deal slippage with Amolino's Pushed Out History. Track and learn from deal slippage patterns
-    to identify root causes and stop deals from pushing quarter after quarter.
+  title: "Pushed Out History: Stop Deal Slippage"
+  description: "Stop deals from pushing quarter after quarter. Pushed Out History tracks slippage patterns so you can find the root causes and fix chronic slippage."
   image: "/screenshots/prevent-deal-slippage/pushed-out-history.png"
 
 options:

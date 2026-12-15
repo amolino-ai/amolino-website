@@ -1,6 +1,6 @@
 metadata:
-  title: "Deal Health | AI-Powered Deal Risk Monitoring - AmolinoAI"
-  description: "Prevent deal slippage with AmolinoAI's Deal Health. Monitor deal health in real-time, identify emerging risks, and receive early warnings to keep every deal on track."
+  title: "Deal Health: Real-Time Deal Risk Monitoring"
+  description: "Prevent deal slippage with Deal Health. Monitor every deal in real time, spot emerging risks and get early warnings that keep deals on track to close."
   image: "/screenshots/prevent-deal-slippage/deal-risk-radar-horizontal.png" 
 options:
   featureName: "Deal Health"

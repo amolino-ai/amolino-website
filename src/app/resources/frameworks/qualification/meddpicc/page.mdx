@@ -1,18 +1,20 @@
 import { ContentNavigation } from '@/components/ContentNavigation';
+import { buildMetadata } from '@/lib/seo'
 import { sections } from '../components/sections';
 import Image from 'next/image';
 
-export const metadata = {
-  title: 'MEDDPICC Sales Qualification Framework',
-  description: 'Learn how the MEDDPICC framework helps qualify complex enterprise sales opportunities by assessing Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Identify Pain, Champion, and Competition.',
-  images: {
-    hero: '/images/frameworks/meddpicc-hero.jpg',
-    overview: '/images/frameworks/meddpicc.png',
-    components: '/images/frameworks/meddpicc-hero.jpg',
-    scenarios: '/images/frameworks/meddpicc-hero.jpg'
-  }
+export const images = {
+  hero: '/images/frameworks/meddpicc-hero.jpg',
+  overview: '/images/frameworks/meddpicc.png',
+  components: '/images/frameworks/meddpicc-hero.jpg',
+  scenarios: '/images/frameworks/meddpicc-hero.jpg'
+}
 
-};
+export const metadata = buildMetadata({
+  path: '/resources/frameworks/qualification/meddpicc',
+  title: 'MEDDPICC Sales Qualification Framework',
+  description: 'Learn how MEDDPICC qualifies complex enterprise deals: Metrics, Economic Buyer, Decision Criteria and Process, Paper Process, Pain, Champion, Competition.',
+});
 
 <div className="container max-w-8xl mx-auto px-4 sm:px-6 lg:px-6">
   <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
@@ -43,7 +45,7 @@ export const metadata = {
         
         <div className="max-w-3xl mx-auto h-96 w-72 bg-gray-200 rounded-lg mb-4 flex items-center justify-center relative">
           <Image
-            src={metadata.images.overview}
+            src={images.overview}
             alt="MEDDPICC framework overview"
             fill
             className="object-cover rounded-lg"
@@ -76,7 +78,7 @@ export const metadata = {
           
           {/* <div className="max-w-3xl mx-auto h-72 w-full bg-gray-200 rounded-lg mb-8 flex items-center justify-center relative">
             <Image
-              src={metadata.images.components}
+              src={images.components}
               alt="MEDDPICC components visualization"
               fill
               className="object-cover rounded-lg"
@@ -347,7 +349,7 @@ export const metadata = {
         
         <div className="max-w-3xl mx-auto h-64 w-full bg-gray-200 rounded-lg mb-6 flex items-center justify-center relative">
           <Image
-            src={metadata.images.scenarios}
+            src={images.scenarios}
             alt="MEDDPICC application scenarios"
             fill
             className="object-cover rounded-lg"

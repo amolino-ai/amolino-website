@@ -83,6 +83,7 @@ export default function ProductGrid({ products }: ProductGridProps) {
                   width={product.screenshotWidth || 800}
                   height={product.screenshotHeight || 600}
                   src={product.screenshot}
+                  alt={`${product.name} screenshot`}
                   className="rounded-xl shadow-lg transition-transform duration-300 group-hover:scale-105"
                 />
               </div>

@@ -1,3 +1,7 @@
+metadata:
+  title: "AI Revenue Forecasting for B2B Sales"
+  description: "Build a revenue forecast you can defend. AmolinoAI uses deal signals and pipeline pacing to give B2B sales leaders a predictable path to their number."
+
 hero:
   badgeText: "Deal Linearity"
   badgeBgColor: "bg-green-50"

@@ -5,6 +5,10 @@ import { Screenshot } from '@/components/Screenshot';
 import { Heading, Subheading } from '@/components/Text';
 import { getComparisonPageContent } from '@/lib/content';
 import type { ComparisonItem } from '@/lib/content/types';
+import { getPageMetadata } from '@/lib/seo';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = getPageMetadata('/learn/amolino-vs-hubspot');
 
 function ComparisonCard({ title, amolino, hubspot }: ComparisonItem) {
   return (
@@ -90,7 +94,7 @@ function Comparisons({ title, heading, items }: { title: string; heading: string
   );
 }
 
-function Analysis({ title, heading, description, scenarios, screenshot }: { title: string; heading: string; description: string; scenarios: { title: string; description: string }[]; screenshot: { src: string; width: number; height: number } }) {
+function Analysis({ title, heading, description, scenarios, screenshot }: { title: string; heading: string; description: string; scenarios: { title: string; description: string }[]; screenshot: { src: string; alt?: string; width: number; height: number } }) {
   return (
     <div className="py-24 sm:py-32">
       <Container>
@@ -114,6 +118,7 @@ function Analysis({ title, heading, description, scenarios, screenshot }: { titl
             width={screenshot.width}
             height={screenshot.height}
             src={screenshot.src}
+            alt={screenshot.alt ?? heading}
             className="rounded-2xl shadow-2xl"
           />
         </div>
@@ -145,10 +150,8 @@ function Benefits({ title, heading, items }: { title: string; heading: string; i
 export default async function AmolinoVsHubspot() {
   const content = await getComparisonPageContent('amolino-vs-hubspot');
 
-  const breadcrumbItems = [
-    { label: 'Learn', href: '/learn' },
-    { label: 'Amolino vs HubSpot' },
-  ];
+  // There is no /learn index page, so the trail goes straight from Home to this page.
+  const breadcrumbItems = [{ label: 'Amolino vs HubSpot' }];
 
   return (
     <>

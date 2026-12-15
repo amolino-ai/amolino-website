@@ -1,8 +1,6 @@
 metadata:
-  title: "Win/Loss Analysis | AI-Powered Competitive Intelligence | Amolino"
-  description: |
-    Learn from every win and loss with Amolino's Win/Loss Analysis. Automatically analyze deal outcomes to understand
-    why deals close or slip away, revealing patterns and insights that improve your sales strategy and increase win rates.
+  title: "AI Win/Loss Analysis for B2B Sales"
+  description: "Learn from every win and loss. AmolinoAI analyzes deal outcomes to show why deals close or slip away, revealing patterns that raise your win rate."
   image: "/screenshots/prevent-deal-slippage/win-loss-analysis.png"
 
 options:

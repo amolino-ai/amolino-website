@@ -13,10 +13,9 @@ import {
 } from '@/lib/content';
 import type { Metadata } from 'next';
 import { SecuritySection } from './page/components/security-section';
+import { getPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  description: 'Amolino helps you sell more by revealing sensitive information about your customers.',
-};
+export const metadata: Metadata = getPageMetadata('/');
 
 export default async function Home() {
   const heroContent = await getHeroContent();

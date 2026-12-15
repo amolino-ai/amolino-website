@@ -7,6 +7,13 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import { RelatedContentSection } from '@/components/RelatedContentSection';
 import { getUseCaseContent } from '@/lib/content';
+import { buildMetadata } from '@/lib/seo';
+import type { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getUseCaseContent('revenue-forecasting');
+  return buildMetadata({ path: '/use-cases/revenue-forecasting', ...content.metadata });
+}
 
 export default async function DealLinearity() {
   const content = await getUseCaseContent('revenue-forecasting');

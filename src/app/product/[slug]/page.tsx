@@ -2,7 +2,10 @@ import FeatureShowcase from '@/app/features/components/FeatureShowcase';
 import BottomFeature from '@/app/features/components/BottomFeature';
 import Hero from '@/app/features/components/Hero';
 import { getProductContent } from '@/lib/content';
+import { Breadcrumb } from '@/components/Breadcrumb';
+import { Container } from '@/components/Container';
 import { RelatedContentSection } from '@/components/RelatedContentSection';
+import { buildMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 
 // Define product slugs for root-level products only
@@ -44,19 +47,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const description = content.metadata?.description || content.hero.description;
   const image = content.metadata?.image;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/product/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      ...(image && { images: [{ url: image }] }),
-    },
-  };
+  return buildMetadata({ path: `/product/${slug}`, title, description, image });
 }
 
 /**
@@ -66,6 +57,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const content = await getProductContent(slug);
+
+  const breadcrumbItems = [
+    { label: 'Features', href: '/features' },
+    { label: content.hero.title },
+  ];
 
   // Convert iconPath strings to React elements
   const features = content.showcase.features.map((feature) => ({
@@ -89,6 +85,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
+      <Container>
+        <Breadcrumb items={breadcrumbItems} className="py-4" />
+      </Container>
       <Hero {...content.hero} />
       <FeatureShowcase
         title={content.showcase.title}

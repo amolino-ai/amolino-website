@@ -6,15 +6,9 @@ import { Checkbox, Field, Input, Label } from '@headlessui/react';
 import { CheckIcon } from '@heroicons/react/16/solid';
 import { clsx } from 'clsx';
 import type { Metadata } from 'next';
+import { getPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Login',
-  description: 'Sign in to your account to continue.',
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata: Metadata = getPageMetadata('/login');
 
 export default function Login() {
   return (

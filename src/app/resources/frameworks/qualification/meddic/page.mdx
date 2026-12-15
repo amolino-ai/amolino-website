@@ -1,17 +1,20 @@
 import { ContentNavigation } from '@/components/ContentNavigation';
+import { buildMetadata } from '@/lib/seo'
 import { sections } from '../components/sections';
 import Image from 'next/image';
 
-export const metadata = {
+export const images = {
+  hero: '/images/meddic.png',
+  overview: '/images/meddic.png',
+  components: '/images/meddic.png',
+  scenarios: '/images/meddic.png'
+}
+
+export const metadata = buildMetadata({
+  path: '/resources/frameworks/qualification/meddic',
   title: 'MEDDIC Sales Qualification Framework',
-  description: 'Master the MEDDIC sales qualification framework to improve win rates for complex B2B sales cycles by focusing on metrics, economic buyers, decision criteria, and more.',
-  images: {
-    hero: '/images/meddic.png',
-    overview: '/images/meddic.png',
-    components: '/images/meddic.png',
-    scenarios: '/images/meddic.png'
-  }
-};
+  description: 'Master the MEDDIC sales qualification framework: Metrics, Economic Buyer, Decision Criteria, Decision Process, Identify Pain and Champion.',
+});
 
 <div className="container max-w-8xl mx-auto px-4 sm:px-6 lg:px-12">
   <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
@@ -41,7 +44,7 @@ export const metadata = {
         
         <div className="max-w-3xl mx-auto h-64 w-full bg-gray-200 rounded-lg mb-4 flex items-center justify-center relative">
           <Image
-            src={metadata.images.overview}
+            src={images.overview}
             alt="MEDDIC framework overview"
             fill
             className="object-cover rounded-lg"
@@ -74,7 +77,7 @@ export const metadata = {
           
           {/* <div className="max-w-3xl mx-auto h-72 w-full bg-gray-200 rounded-lg mb-8 flex items-center justify-center relative">
             <Image
-              src={metadata.images.components}
+              src={images.components}
               alt="MEDDIC components visualization"
               fill
               className="object-cover rounded-lg"
@@ -275,7 +278,7 @@ export const metadata = {
         
         {/* <div className="max-w-3xl mx-auto h-64 w-full bg-gray-200 rounded-lg mb-6 flex items-center justify-center relative">
           <Image
-            src={metadata.images.scenarios}
+            src={images.scenarios}
             alt="MEDDIC application scenarios"
             fill
             className="object-cover rounded-lg"

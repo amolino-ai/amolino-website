@@ -12,12 +12,9 @@ import {
   getSecurityContact,
 } from '@/lib/content';
 import type { Metadata } from 'next';
+import { getPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Security & Compliance',
-  description:
-    'Learn about Amolino&apos;s enterprise-grade security measures, certifications, and compliance standards. CASA Tier 2 certified with GDPR and CCPA compliance.',
-};
+export const metadata: Metadata = getPageMetadata('/security');
 
 // Security icons
 function ShieldIcon() {

@@ -10,6 +10,7 @@ interface BottomFeatureProps {
   }[]
   screenshot: {
     src: string
+    alt?: string
     width: number
     height: number
     fillContainer?: boolean
@@ -46,6 +47,7 @@ export default function BottomFeature({
               width={screenshot.width}
               height={screenshot.height}
               src={screenshot.src}
+              alt={screenshot.alt ?? title}
               fillContainer={screenshot.fillContainer}
               className="rounded-2xl shadow-2xl"
             />

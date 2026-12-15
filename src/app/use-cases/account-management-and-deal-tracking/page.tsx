@@ -7,6 +7,13 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import { RelatedContentSection } from '@/components/RelatedContentSection';
 import { getUseCaseContent } from '@/lib/content';
+import { buildMetadata } from '@/lib/seo';
+import type { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getUseCaseContent('account-management-and-deal-tracking');
+  return buildMetadata({ path: '/use-cases/account-management-and-deal-tracking', ...content.metadata });
+}
 
 export default async function AccountManagementAndDealTracking() {
   const content = await getUseCaseContent('account-management-and-deal-tracking');

@@ -1,3 +1,7 @@
+metadata:
+  title: "AI Revenue Analytics for Sales Leaders"
+  description: "Turn messy pipeline data into clear intelligence. AI analyzes interactions, engagement and deal history to reveal deal health, risk and revenue outlook."
+
 options:
   featureName: "Revenue Analytics"
   showInNavbar: false

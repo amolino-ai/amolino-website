@@ -81,8 +81,10 @@ function auditDynamicRoutes() {
       continue;
     }
 
-    // Check for canonical in generateMetadata
-    if (!content.includes('alternates:') || !content.includes('canonical:')) {
+    // Check for canonical in generateMetadata (buildMetadata from @/lib/seo always sets one)
+    const usesBuildMetadata = content.includes('buildMetadata(');
+    const setsCanonical = content.includes('alternates:') && content.includes('canonical:');
+    if (!usesBuildMetadata && !setsCanonical) {
       error(`Dynamic route missing canonical URL: ${route}`);
     }
   }
@@ -123,9 +125,8 @@ function findDynamicRoutes(dir: string): string[] {
 function auditNoIndexPages() {
   console.log('\nAuditing noindex pages...');
 
-  const noIndexPages = [
-    'src/app/login/page.tsx',
-  ];
+  // Prerendered HTML for each page that must stay out of search results
+  const noIndexPages = [path.join(BUILD_DIR, 'login.html'), path.join(BUILD_DIR, 'mdx.html')];
 
   for (const pagePath of noIndexPages) {
     if (!fs.existsSync(pagePath)) {
@@ -133,9 +134,8 @@ function auditNoIndexPages() {
       continue;
     }
 
-    const content = fs.readFileSync(pagePath, 'utf-8');
-
-    if (!content.includes('index: false') && !content.includes('noindex')) {
+    const html = fs.readFileSync(pagePath, 'utf-8');
+    if (!/<meta name="robots" content="[^"]*noindex/.test(html)) {
       error(`Page should have robots noindex: ${pagePath}`);
     }
   }

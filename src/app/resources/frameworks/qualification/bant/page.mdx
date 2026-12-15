@@ -1,24 +1,27 @@
 import { ContentNavigation } from '@/components/ContentNavigation';
+import { buildMetadata } from '@/lib/seo'
 import { sections } from '../components/sections';
 import Image from 'next/image';
 
-export const metadata = {
+export const images = {
+  hero: '/images/meddic.png',
+  overview: '/images/frameworks/bant.png',
+  components: '/images/meddic.png',
+  scenarios: '/images/meddic.png'
+}
+
+export const metadata = buildMetadata({
+  path: '/resources/frameworks/qualification/bant',
   title: 'BANT Sales Qualification Framework',
-  description: 'Learn how the BANT framework helps qualify sales opportunities by assessing Budget, Authority, Need, and Timeline.',
-  images: {
-    hero: '/images/meddic.png',
-    overview: '/images/frameworks/bant.png',
-    components: '/images/meddic.png',
-    scenarios: '/images/meddic.png'
-  }
-};
+  description: 'Learn how the BANT sales qualification framework scores opportunities on Budget, Authority, Need and Timeline, with examples and when to use it.',
+});
 
 <div className="container max-w-8xl mx-auto px-4 sm:px-6 lg:px-12">
   <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
     <div className="lg:col-span-3">
       {/* <div className="relative h-[400px] w-full mb-12 rounded-xl overflow-hidden" style={{ position: 'relative', zIndex: 0 }}>
         <Image
-          src={metadata.images.hero}
+          src={images.hero}
           alt="BANT Framework - Budget, Authority, Need, Timeline"
           fill
           className="object-cover"
@@ -55,7 +58,7 @@ export const metadata = {
         
         <div className="max-w-3xl mx-auto w-full bg-gray-200 rounded-lg mb-4 flex items-center justify-center relative" style={{ aspectRatio: '0.75' }}>
           <Image
-            src={metadata.images.overview}
+            src={images.overview}
             alt="BANT framework overview"
             fill
             className="object-cover rounded-lg"
@@ -88,7 +91,7 @@ export const metadata = {
           
           {/* <div className="max-w-3xl mx-auto h-72 w-full bg-gray-200 rounded-lg mb-8 flex items-center justify-center relative">
             <Image
-              src={metadata.images.components}
+              src={images.components}
               alt="BANT components visualization"
               fill
               className="object-cover rounded-lg"
@@ -279,7 +282,7 @@ export const metadata = {
         
         {/* <div className="max-w-3xl mx-auto h-64 w-full bg-gray-200 rounded-lg mb-6 flex items-center justify-center relative">
           <Image
-            src={metadata.images.scenarios}
+            src={images.scenarios}
             alt="BANT application scenarios"
             fill
             className="object-cover rounded-lg"

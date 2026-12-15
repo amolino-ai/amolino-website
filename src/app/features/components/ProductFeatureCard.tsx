@@ -9,6 +9,7 @@ interface ProductFeatureCardProps {
   description: string;
   screenshot: {
     src: string;
+    alt?: string;
     width: number;
     height: number;
     fillContainer?: boolean;
@@ -35,6 +36,7 @@ export function ProductFeatureCard({
         <div className="overflow-hidden rounded-t-xl">
           <Screenshot
             src={screenshot.src}
+            alt={screenshot.alt ?? title}
             width={screenshot.width}
             height={screenshot.height}
             fillContainer={screenshot.fillContainer}

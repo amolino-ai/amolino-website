@@ -3,13 +3,11 @@ import { Container } from '@/components/Container';
 import { getCRMPipelineDesignContent } from '@/lib/content';
 import type { CRMPipelineArticle, CRMPipelineLayer } from '@/lib/content';
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getCRMPipelineDesignContent();
-  return {
-    title: content.metadata.title,
-    description: content.metadata.description,
-  };
+  return buildMetadata({ path: '/resources/frameworks/crm-pipeline-design', ...content.metadata });
 }
 
 const colorClasses = {

@@ -4,14 +4,12 @@ import { Heading, Subheading } from '@/components/Text';
 import { getUseCasesOverviewContent } from '@/lib/content';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getUseCasesOverviewContent();
 
-  return {
-    title: content.metadata.title,
-    description: content.metadata.description,
-  };
+  return buildMetadata({ path: '/use-cases', ...content.metadata });
 }
 
 interface UseCaseCardProps {

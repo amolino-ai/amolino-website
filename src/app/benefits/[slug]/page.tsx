@@ -10,6 +10,7 @@ import { getBenefitSlugs } from '@/lib/content/navigation';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import { RelatedContentSection } from '@/components/RelatedContentSection';
+import { buildMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 
 interface BenefitGroupPageProps {
@@ -36,24 +37,11 @@ export async function generateMetadata({ params }: BenefitGroupPageProps): Promi
   const content = await getBenefitGroupContent(slug);
 
   // Use metadata from YAML if available, otherwise fall back to hero content
-  // Note: TITLE_SUFFIX is already applied by root layout's title template
   const title = content.metadata?.title || content.hero.title;
   const description = content.metadata?.description || content.hero.subtitle;
   const image = content.metadata?.image;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/benefits/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      ...(image && { images: [{ url: image }] }),
-    },
-  };
+  return buildMetadata({ path: `/benefits/${slug}`, title, description, image });
 }
 
 /**

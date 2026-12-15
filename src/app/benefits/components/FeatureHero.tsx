@@ -31,6 +31,7 @@ export function FeatureHero({ badgeText, heading, description, image, features }
             {/* Inner Screenshot: actual image dimensions from YAML, scales within container */}
             <Screenshot
               src={image.src}
+              alt={image.alt}
               width={image.width}
               height={image.height}
               cover={true}

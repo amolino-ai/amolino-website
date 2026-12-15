@@ -15,6 +15,7 @@ import {
 import { clsx } from 'clsx';
 import dayjs from 'dayjs';
 import GithubSlugger from 'github-slugger';
+import { articleJsonLd, breadcrumbJsonLd, buildMetadata, toJsonLdScript } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -50,13 +51,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: article.title,
-    description: article.excerpt,
-    alternates: {
-      canonical: `/help/${slug}`,
-    },
-  };
+  return buildMetadata({
+    path: `/help/${slug}`,
+    title: article.seoTitle ?? article.title,
+    description: article.seoDescription ?? article.excerpt,
+    type: 'article',
+    publishedTime: article.publishedAt,
+    modifiedTime: article.lastUpdated,
+  });
 }
 
 interface BreadcrumbItem {
@@ -251,8 +253,25 @@ export default async function HelpArticlePage({ params }: Props) {
     notFound();
   }
   
+  const crumbs = await getBreadcrumbItems(article);
+  const jsonLd = articleJsonLd({
+    type: 'TechArticle',
+    path: `/help/${slug}`,
+    headline: article.title,
+    description: article.seoDescription ?? article.excerpt,
+    datePublished: article.publishedAt,
+    dateModified: article.lastUpdated,
+  });
+  const breadcrumbLd = breadcrumbJsonLd([
+    { label: 'Help Center', href: '/help' },
+    ...crumbs.map((crumb) => ({ label: crumb.label, href: crumb.href })),
+    { label: article.title },
+  ]);
+
   return (
     <main className="overflow-hidden">
+      <script type="application/ld+json" {...toJsonLdScript(jsonLd)} />
+      <script type="application/ld+json" {...toJsonLdScript(breadcrumbLd)} />
       <Container>
         <div className="mt-16">
           <Breadcrumb article={article} />

@@ -33,6 +33,7 @@ interface HeroProps {
   /** Optional screenshot shown in split layout. */
   screenshot?: {
     src: string
+    alt?: string
     width: number
     height: number
     fillContainer?: boolean
@@ -112,6 +113,7 @@ export function Hero({
                   width={screenshot.width}
                   height={screenshot.height}
                   src={screenshot.src}
+                  alt={screenshot.alt ?? title}
                   fillContainer={screenshot.fillContainer}
                   className="w-full"
                   tilt={false}

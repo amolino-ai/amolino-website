@@ -10,7 +10,7 @@ tabs:
   - id: "forecast"
     title: "Forecast Confidently"
     description: "Quarterly Forecasting. Accurate. Real-time."
-    src: "/screenshots/dashboard_managers_view_april_2025.jpg"
+    src: "/screenshots/older/dashboard_managers_view_april_2025.jpg"
     width: 1216
     height: 768
     learnMoreLink: "/benefits/accurate-forecasting"

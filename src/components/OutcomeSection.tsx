@@ -200,6 +200,7 @@ const OutcomeSection: React.FC<OutcomeSectionProps> = ({ content }) => {
                                         <div className="mt-4 md:mt-6">
                                             <Screenshot
                                                 src={p.screenshot.src}
+                                                alt={p.screenshot.alt ?? p.title}
                                                 width={p.screenshot.width}
                                                 height={p.screenshot.height}
                                                 className="mx-auto max-w-full"
@@ -279,6 +280,7 @@ const OutcomeSection: React.FC<OutcomeSectionProps> = ({ content }) => {
                             <div className="mt-6">
                                 <Screenshot
                                     src={p.screenshot.src}
+                                    alt={p.screenshot.alt ?? p.title}
                                     width={p.screenshot.width}
                                     height={p.screenshot.height}
                                     className="mx-auto max-w-full"

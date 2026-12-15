@@ -4,10 +4,11 @@ import { Footer } from '@/components/Footer';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { RelatedContentSection } from '@/components/RelatedContentSection';
 import * as mdxComponents from '@/components/Mdx';
-import { getBlogPageContent, getBlogPost, getBlogPostContent, getFooterContent, getRelatedPosts } from '@/lib/content';
+import { getAllBlogPosts, getBlogPageContent, getBlogPost, getBlogPostContent, getFooterContent, getRelatedPosts } from '@/lib/content';
 import { cn } from '@/lib/utils'; // or import clsx from 'clsx'
 import { ChevronLeftIcon } from '@heroicons/react/16/solid';
 import dayjs from 'dayjs';
+import { articleJsonLd, buildMetadata, toJsonLdScript } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { notFound } from 'next/navigation';
@@ -17,6 +18,11 @@ import Image from 'next/image';
 export const dynamic = 'force-static';
 export const revalidate = 0;
 
+export async function generateStaticParams() {
+  const posts = await getAllBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPost(slug);
@@ -25,22 +31,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: 'Post Not Found' };
   }
 
-  return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: {
-      canonical: `/blog/${slug}`,
+  return buildMetadata({
+    path: `/blog/${slug}`,
+    title: post.seoTitle ?? post.title,
+    description: post.seoDescription ?? post.excerpt,
+    type: 'article',
+    publishedTime: post.publishedAt,
+    authors: post.author ? [post.author.name] : undefined,
+    image: post.mainImage && {
+      url: post.mainImage.src,
+      width: post.mainImage.width,
+      height: post.mainImage.height,
+      alt: post.mainImage.alt,
     },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.publishedAt,
-      ...(post.mainImage && {
-        images: [{ url: post.mainImage.src, alt: post.mainImage.alt }],
-      }),
-    },
-  };
+  });
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
@@ -61,8 +65,19 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     { label: post.title },
   ];
 
+  const jsonLd = articleJsonLd({
+    type: 'BlogPosting',
+    path: `/blog/${slug}`,
+    headline: post.title,
+    description: post.seoDescription ?? post.excerpt,
+    image: post.mainImage?.src,
+    datePublished: post.publishedAt,
+    authorName: post.author?.name,
+  });
+
   return (
     <main className="overflow-hidden">
+      <script type="application/ld+json" {...toJsonLdScript(jsonLd)} />
       <Container className="relative">
         <Breadcrumb items={breadcrumbItems} className="py-4" />
         <div className={cn(styles.blogContent, 'pb-24')}>
@@ -75,7 +90,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             {post.author && (
               <div className="flex items-center gap-3">
                 {post.author.image && (
-                  <Image alt="" src={post.author.image} width={32} height={32} className="aspect-square size-8 rounded-full object-cover" loading="lazy" />
+                  <Image alt={post.author.name} src={post.author.image} width={32} height={32} className="aspect-square size-8 rounded-full object-cover" loading="lazy" />
                 )}
                 <div className={styles.blogAuthor}>{post.author.name}</div>
               </div>

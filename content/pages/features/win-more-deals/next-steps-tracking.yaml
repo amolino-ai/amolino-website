@@ -1,9 +1,7 @@
 metadata:
-  title: "Next Steps Tracking | AI-Powered Sales Action Recommendations | Amolino"
-  description: |
-    Get AI-prioritized action recommendations for every deal based on impact, urgency, and win probability
-    to focus on what matters.
-  image: "/screenshots/next-best-action-to-win/dashboard_rep_view_april_2025.jpg"
+  title: "Next Steps Tracking: AI Next Best Actions"
+  description: "Get AI-prioritized next steps for every deal, ranked by impact, urgency and win probability, so reps always know what to do next to move deals forward."
+  image: "/screenshots/older/dashboard_rep_view_april_2025.jpg"
 
 options:
   featureName: "Next Steps Tracking"

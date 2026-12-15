@@ -12,6 +12,8 @@ const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle 
     title: data.title || '',
     excerpt: data.excerpt || '',
     publishedAt: data.publishedAt || new Date().toISOString(),
+    seoTitle: data.seoTitle,
+    seoDescription: data.seoDescription,
     section,
     subsection,
     order: data.order || 0,

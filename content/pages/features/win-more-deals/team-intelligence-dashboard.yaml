@@ -1,9 +1,7 @@
 metadata:
-  title: "Team Performance Analytics | AI-Powered Sales Management Dashboard | Amolino"
-  description: |
-    Monitor team performance in real-time with comprehensive dashboards that surface insights, trends, and coaching
-    opportunities across your organization.
-  image: "/screenshots/dashboard_managers_view_april_2025.jpg"
+  title: "Sales Team Performance Dashboard"
+  description: "Monitor team performance in real-time with comprehensive dashboards that surface insights, trends, and coaching opportunities across your organization."
+  image: "/screenshots/older/dashboard_managers_view_april_2025.jpg"
 
 options:
   featureName: "Team Performance Analytics"

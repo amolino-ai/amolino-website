@@ -7,6 +7,13 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import { RelatedContentSection } from '@/components/RelatedContentSection';
 import { getUseCaseContent } from '@/lib/content';
+import { buildMetadata } from '@/lib/seo';
+import type { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getUseCaseContent('zero-crm-updates');
+  return buildMetadata({ path: '/use-cases/zero-crm-updates', ...content.metadata });
+}
 
 export default async function CRMAutomation() {
   const content = await getUseCaseContent('zero-crm-updates');

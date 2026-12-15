@@ -3,11 +3,9 @@ import { Container } from '@/components/Container';
 import { getAllProductsGroupedByBenefit } from '@/lib/content';
 import { BenefitSection } from './components/BenefitSection';
 import type { Metadata } from 'next';
+import { getPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'All Product Features',
-  description: 'Explore all AmolinoAI product features organized by strategic benefits: Make Every Rep Your Best Rep, Forecast Confidently, and Prevent Deal Slippage.',
-};
+export const metadata: Metadata = getPageMetadata('/features');
 
 export default async function ProductOverview() {
   const groupedProducts = await getAllProductsGroupedByBenefit();

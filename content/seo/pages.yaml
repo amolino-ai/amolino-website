@@ -1,0 +1,53 @@
+# Title and meta description for pages that have no content file of their own.
+# Keys are URL paths. Titles get " | AmolinoAI" appended when the result fits in 60 characters,
+# so keep titles to 48 characters or fewer. Keep descriptions between 120 and 160 characters.
+
+"/":
+  title: "AmolinoAI | AI Sales Forecasting & Deal Intelligence"
+  description: "AmolinoAI learns from every deal to give reps next-best actions, warn managers about deal risk early, and give sales leaders forecasts they can trust."
+
+"/company":
+  title: "About Us: Our Mission and Values"
+  description: "AmolinoAI's mission is to turn revenue leadership from intuition into certainty, with AI that delivers pipeline visibility and accurate forecasts."
+
+"/pricing":
+  title: "Pricing Plans for Sales Teams"
+  description: "Compare AmolinoAI plans for Customer 360, Guided Selling, Team Insights and Revenue Analytics. Every plan starts with a 21-day free trial."
+
+"/demo":
+  title: "Book a Personalized Demo"
+  description: "Book a personalized AmolinoAI demo and see how AI-driven deal guidance, risk alerts and explainable forecasts help your sales team win more deals."
+
+"/security":
+  title: "Security & Compliance"
+  description: "How AmolinoAI protects your sales data: CASA Tier 2 certification, GDPR and CCPA compliance, encryption, access controls and secure infrastructure."
+
+"/features":
+  title: "AI Sales Intelligence Features"
+  description: "Explore every AmolinoAI feature by benefit: make every rep your best rep, forecast with confidence, and prevent deal slippage with AI-driven insights."
+
+"/benefits":
+  title: "Benefits of AI Sales Intelligence"
+  description: "See how AmolinoAI makes every rep your best rep, gives leaders forecasts they can defend, and stops deals from slipping with AI-powered sales intelligence."
+
+"/help":
+  title: "Help Center & Setup Guides"
+  description: "Guides for setting up and using AmolinoAI: connect Salesforce, HubSpot, Google Workspace and Microsoft 365, and get the most from your forecast dashboard."
+
+"/learn/amolino-vs-hubspot":
+  title: "AmolinoAI vs HubSpot Sales Forecasting"
+  description: "Compare AmolinoAI and HubSpot for revenue forecasting: real-time, signal-based AI forecasts versus manual deal probabilities and gut-feel estimates."
+
+"/login":
+  title: "Log In"
+  description: "Sign in to your AmolinoAI account to see your pipeline, forecasts and deal guidance."
+  noindex: true
+
+"/mdx":
+  title: "API Documentation"
+  description: "Placeholder documentation page from the site template."
+  noindex: true
+
+"/resources/frameworks/qualification":
+  title: "Sales Qualification Frameworks Compared"
+  description: "Compare BANT, MEDDIC, MEDDPICC, SPICED, CHAMP, SCOTSMAN and other sales qualification frameworks, and learn when each one fits your sales process."

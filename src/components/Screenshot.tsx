@@ -14,7 +14,7 @@ export function Screenshot({
   height: heightProp,
   src,
   className,
-  alt = '',
+  alt,
   fillContainer = false,
 
   cover = false,
@@ -25,7 +25,8 @@ export function Screenshot({
   height: number | string
   src: string
   className?: string
-  alt?: string
+  /** Describe what the screenshot shows; search engines and screen readers rely on it. */
+  alt: string
   fillContainer?: boolean
   cover?: boolean
   objectPosition?: 'center' | 'left' | 'right' | 'top' | 'bottom'

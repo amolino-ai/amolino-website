@@ -30,7 +30,7 @@ analysis:
     - title: "Worst Case Scenario"
       description: "Your floor if only sure bets close."
   screenshot:
-    src: "/screenshots/pipeline_radar_forecast_analysis_march2025.png"
+    src: "/screenshots/older/pipeline_radar_forecast_analysis_march2025.png"
     width: 1216
     height: 768
 

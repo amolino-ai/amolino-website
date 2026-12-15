@@ -15,6 +15,7 @@ interface FeatureShowcaseProps {
   features: Feature[]
   screenshot: {
     src: string
+    alt?: string
     width: number
     height: number
     fillContainer?: boolean
@@ -65,6 +66,7 @@ export default function FeatureShowcase({
                 width={screenshot.width}
                 height={screenshot.height}
                 src={screenshot.src}
+                alt={screenshot.alt ?? title}
                 fillContainer={screenshot.fillContainer}
                 className="w-full"
                 tilt={false}

@@ -50,6 +50,7 @@ export function TwoRowBento({ title, subtitle, tagline, items }: TwoRowBentoProp
                   width={item.screenshot.width}
                   height={item.screenshot.height}
                   src={item.screenshot.src}
+                  alt={item.screenshot.alt ?? item.title}
                   cover={true}
                   objectPosition="left"
                   className="h-80"

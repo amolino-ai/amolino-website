@@ -59,6 +59,7 @@ export function ThreeColumnBento({ title, subtitle, tagline, items }: ThreeColum
                       width={showcaseItem.screenshot.width}
                       height={showcaseItem.screenshot.height}
                       src={showcaseItem.screenshot.src}
+                      alt={showcaseItem.screenshot.alt ?? showcaseItem.title}
                       cover={true}
                       objectPosition="top"
                       className="size-full"
@@ -87,6 +88,7 @@ export function ThreeColumnBento({ title, subtitle, tagline, items }: ThreeColum
                       width={showcaseItem.screenshot.width}
                       height={showcaseItem.screenshot.height}
                       src={showcaseItem.screenshot.src}
+                      alt={showcaseItem.screenshot.alt ?? showcaseItem.title}
                       cover={true}
                       objectPosition="top"
                       className="size-full"
@@ -141,6 +143,7 @@ export function ThreeColumnBento({ title, subtitle, tagline, items }: ThreeColum
                     width={item.screenshot.width}
                     height={item.screenshot.height}
                     src={item.screenshot.src}
+                    alt={item.screenshot.alt ?? item.title}
                     cover={isMiddle}
                     className={isMiddle ? 'h-[min(152px,40cqw)]' : 'w-full max-lg:max-w-xs'}
                   />

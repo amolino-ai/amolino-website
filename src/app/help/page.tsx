@@ -7,14 +7,12 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { CheckIcon, ChevronUpDownIcon, DocumentTextIcon, TagIcon } from '@heroicons/react/16/solid';
 import dayjs from 'dayjs';
 import type { Metadata } from 'next';
+import { getPageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: 'Help Center',
-  description: 'Find guides, tutorials, and documentation to help you get the most out of our platform.',
-};
+export const metadata: Metadata = getPageMetadata('/help');
 
 async function HelpSections({ selectedSection }: { selectedSection?: string }) {
   const allSections = await getHelpSections();

@@ -6,6 +6,7 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import fs from 'fs';
 import path from 'path';
+import { buildMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 
 /**
@@ -40,19 +41,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const description = content.metadata?.description || content.hero.description;
   const image = content.metadata?.image;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/features/accurate-forecasting/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      ...(image && { images: [{ url: image }] }),
-    },
-  };
+  return buildMetadata({ path: `/features/accurate-forecasting/${slug}`, title, description, image });
 }
 
 /**

@@ -2,6 +2,7 @@ import { Providers } from '@/app/providers';
 import { GradientBackground } from '@/components/Gradient';
 import { Layout } from '@/components/Layout';
 import { PostHogProvider } from '@/lib/posthog';
+import { getSiteSeo, SITE_URL, siteJsonLd, TITLE_SEPARATOR, toJsonLdScript } from '@/lib/seo';
 import { type Section } from '@/components/SectionProvider';
 import { Navbar } from '@/components/Navbar';
 import { Container } from '@/components/Container';
@@ -42,38 +43,29 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 
-const WEBSITE_URL = process.env.WEBSITE_URL || 'https://amolino.ai';
-const BRAND_NAME = 'AmolinoAI';
-const TITLE_SEPARATOR = ' | ';
-const DEFAULT_TITLE_TAGLINE = 'Transform Pipeline Visibility, Forecast Accuracy & Deal Execution';
-// TITLE_SUFFIX may be set with or without a leading " | AmolinoAI | "; keep only the tagline so the separator is always there.
-const LEADING_BRAND_AND_SEPARATORS = new RegExp(`^[\\s|]*(${BRAND_NAME})?[\\s|]*`);
-const TITLE_TAGLINE = process.env.TITLE_SUFFIX?.replace(LEADING_BRAND_AND_SEPARATORS, '') || DEFAULT_TITLE_TAGLINE;
+const siteSeo = getSiteSeo();
 
-// Next.js built-in metadata
+// Next.js built-in metadata. Pages override these defaults with buildMetadata()/getPageMetadata()
+// from '@/lib/seo', which sets the page's own canonical URL, Open Graph and Twitter tags.
 export const metadata: Metadata = {
-  metadataBase: new URL(WEBSITE_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: ['%s', BRAND_NAME, TITLE_TAGLINE].join(TITLE_SEPARATOR),
-    default: [BRAND_NAME, TITLE_TAGLINE].join(TITLE_SEPARATOR),
+    template: `%s${TITLE_SEPARATOR}${siteSeo.siteName}`,
+    default: siteSeo.defaultTitle,
   },
-  description: 'Transform your pipeline visibility, forecast accuracy, and deal execution with Amolino.',
+  description: siteSeo.defaultDescription,
   alternates: {
     canonical: './',
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: WEBSITE_URL,
-    siteName: 'AmolinoAI',
-    images: [
-      {
-        url: 'https://amolino.ai/screenshots/opportunity-details-compass.png',
-        width: 1440,
-        height: 900,
-        alt: 'AmolinoAI Dashboard',
-      },
-    ],
+    locale: siteSeo.locale,
+    siteName: siteSeo.siteName,
+    images: [siteSeo.defaultImage],
+  },
+  twitter: {
+    card: siteSeo.twitterCard,
+    images: [siteSeo.defaultImage.url],
   },
 };
 
@@ -104,6 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       suppressHydrationWarning
     >
       <body className="h-full font-sans text-neutral-950 antialiased" suppressHydrationWarning>
+        <script type="application/ld+json" {...toJsonLdScript(siteJsonLd())} />
         {rb2bId && <RB2BScript rb2bId={rb2bId} />}
         <ApolloScript appId="67bc851a9bad43001da9ade8" />
         <InstantlyScript pid="1yBt6e3kBBth7Eka1" />

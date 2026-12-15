@@ -1,8 +1,6 @@
 metadata:
-  title: "Explainable AI Forecast | Transparent Sales Forecasting | Amolino"
-  description: |
-    Generate accurate, explainable sales forecasts with Amolino's AI that learns from every deal.
-    Understand the signals behind every prediction and defend your revenue projections with confidence.
+  title: "Explainable AI Sales Forecasting"
+  description: "Generate accurate, explainable sales forecasts with AI that learns from every deal. See the signals behind each prediction and defend your numbers."
   image: "/screenshots/accurate-forecasting/dashboard-revenue_analysis-forecast-widget.png"
 
 options:

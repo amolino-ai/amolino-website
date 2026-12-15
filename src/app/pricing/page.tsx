@@ -9,12 +9,9 @@ import { CheckIcon, ChevronUpDownIcon, MinusIcon } from '@heroicons/react/16/sol
 import type { Metadata } from 'next';
 import { getPricingPageContent } from '@/lib/content';
 import type { PricingPageContent, PricingTier } from '@/lib/content/types';
+import { getPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Pricing',
-  description:
-    'Companies all over the world have closed millions of deals with Amolino. Sign up today and start selling smarter.',
-};
+export const metadata: Metadata = getPageMetadata('/pricing');
 
 function Header({ content }: { content: PricingPageContent }) {
   return (

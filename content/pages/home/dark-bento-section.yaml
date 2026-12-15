@@ -8,7 +8,7 @@ cards:
     description: "Continuously evaluates opportunity health using AI analysis of engagement patterns, stakeholder involvement, and milestone achievement—comparing against successful deals to identify concerning deviations requiring attention.."
     graphic:
       type: "background"
-      src: "/screenshots/sales_compass_full_view_modified_april_2025.jpg"
+      src: "/screenshots/older/sales_compass_full_view_modified_april_2025.jpg"
       size: "1000px_920px"
       position: "left_-150px_top_-530px"
     fade: ["left"]
@@ -19,7 +19,7 @@ cards:
     description: "Get insights into the decision-makers and influencers for each opportunity."
     graphic:
       type: "background"
-      src: "/screenshots/sales_compass_full_view_modified_april_2025.jpg"
+      src: "/screenshots/older/sales_compass_full_view_modified_april_2025.jpg"
       size: "1000px_920px"
       position: "left_-150px_top_-220px"
     fade: ["bottom"]
@@ -30,7 +30,7 @@ cards:
     description: "Analyzes successful deal patterns to recommend specific, high-impact next actions tailored to your deal's current stage—eliminating guesswork and ensuring your team never misses crucial momentum-building activities.."
     graphic:
       type: "background"
-      src: "/screenshots/sales_compass_full_view_modified_april_2025.jpg"
+      src: "/screenshots/older/sales_compass_full_view_modified_april_2025.jpg"
       size: "1000px_920px"
       position: "left_-150px_top_-520px"
     fade: ["bottom"]
@@ -41,7 +41,7 @@ cards:
     description: "Automatically analyzes customer interactions to verify qualification status across Budget, Authority, Need, Timeline, or MEDDIC criteria—highlighting gaps and providing targeted conversation guides to strengthen qualification.."
     graphic:
       type: "background"
-      src: "/screenshots/sales_compass_full_view_modified_april_2025.jpg"
+      src: "/screenshots/older/sales_compass_full_view_modified_april_2025.jpg"
       size: "1000px_920px"
       position: "left_-150px_top_-250px"
     fade: ["left"]

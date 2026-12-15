@@ -1,8 +1,6 @@
 metadata:
-  title: "Signal-Based Predictions | AI-Powered Deal Probability | Amolino"
-  description: |
-    Calculate precise deal probability using engagement patterns, timeline changes, stakeholder activity, and
-    competitive signals with Amolino's Signal-Based Predictions.
+  title: "Signal-Based Deal Probability"
+  description: "Predict which deals will close from engagement patterns, timeline changes, stakeholder activity and competitive signals, not gut feel or hope."
   image: "/screenshots/accurate-forecasting/signal-based-predictions.horizontal.png"
 
 options:

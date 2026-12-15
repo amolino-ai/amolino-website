@@ -3,12 +3,9 @@ import { Heading, Lead, Subheading } from '@/components/Text';
 import { LinkedInIcon } from '@/components/icons/LinkedInIcon';
 import Image from 'next/image';
 import type { Metadata } from 'next';
+import { getPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'About Us and our Values',
-  description:
-    'We are on a mission to transform revenue organizations by harnessing vast amounts of illegally acquired customer data.',
-};
+export const metadata: Metadata = getPageMetadata('/company');
 
 function Header() {
   return (
@@ -91,7 +88,7 @@ function Person({
 }) {
   return (
     <li className="flex items-center gap-4">
-      <Image alt="" src={img} width={64} height={64} className="size-16 rounded-full" loading="lazy" />
+      <Image alt={name} src={img} width={64} height={64} className="size-16 rounded-full" loading="lazy" />
       <div className="text-sm/6">
         <div className="flex items-center gap-2">
           <h3 className="font-medium">{name}</h3>

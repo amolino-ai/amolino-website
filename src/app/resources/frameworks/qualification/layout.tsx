@@ -2,12 +2,12 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from '@vercel/analytics/next';
+import { getPageMetadata } from '@/lib/seo';
+import type { Metadata } from 'next';
 
-export const metadata = {
-  title: 'Sales Qualification Frameworks',
-  description:
-    'Explore proven sales qualification frameworks like BANT, MEDDIC, SPICED, and more to improve your sales process and close more deals.',
-};
+// The qualification index page is a client component, so its metadata lives here.
+// Each framework page under this layout sets its own full metadata.
+export const metadata: Metadata = getPageMetadata('/resources/frameworks/qualification');
 
 export default function QualificationFrameworksLayout({ children }: { children: React.ReactNode }) {
   const breadcrumbItems = [

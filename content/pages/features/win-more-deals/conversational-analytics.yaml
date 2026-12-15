@@ -1,10 +1,7 @@
 metadata:
-  title: "Conversational Analytics | AI-Powered Sales Conversation Insights | Amolino"
-  description: |
-    Turn every sales conversation into actionable insights with AI-powered conversational analytics. Automatically
-    analyze calls and meetings to extract key topics, track talk patterns, identify coaching opportunities,
-    and surface winning strategies.
-  image: "/screenshots/next-best-action-to-win/dashboard_rep_view_april_2025.jpg"
+  title: "Conversational Analytics for Sales Calls"
+  description: "Turn every sales call and meeting into insight. AI extracts key topics, tracks talk patterns, spots coaching opportunities and surfaces winning strategies."
+  image: "/screenshots/older/dashboard_rep_view_april_2025.jpg"
 
 options:
   featureName: "Conversational Intelligence"
