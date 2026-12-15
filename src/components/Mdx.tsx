@@ -89,8 +89,14 @@ export const h3 = (props: React.ComponentPropsWithoutRef<typeof DocsHeading>) =>
 );
 
 // InfoIcon
-const InfoIcon = (props: React.ComponentPropsWithoutRef<'svg'>) => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-5 w-5 text-primary-500" fill="currentColor" {...props}>
+const InfoIcon = ({ className, ...props }: React.ComponentPropsWithoutRef<'svg'>) => (
+  <svg
+    viewBox="0 0 16 16"
+    aria-hidden="true"
+    className={clsx('h-5 w-5 text-primary-500', className)}
+    fill="currentColor"
+    {...props}
+  >
     <circle cx="8" cy="8" r="8" opacity="0.15" />
     <path
       fill="none"
@@ -116,7 +122,7 @@ export const em = (props: React.HTMLAttributes<HTMLSpanElement>) => (
 export const Note = ({ children }: { children: React.ReactNode }) => (
   <div className="my-8 flex items-start gap-4 rounded-lg border-l-4 border-primary-400 bg-primary-50 p-5 shadow-sm transition-shadow duration-300 hover:shadow-md">
     <InfoIcon className="mt-0.5 flex-none" />
-    <div className="prose-sm prose-blue">{children}</div>
+    <div className="prose-sm prose-blue [&>:first-child]:mt-0 [&>:last-child]:mb-0">{children}</div>
   </div>
 );
 
