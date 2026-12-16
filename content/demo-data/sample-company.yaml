@@ -604,8 +604,14 @@ opportunities:
             - Coastline Safety Group
           long_details: Coastline Safety Group offered to match pricing with 90-day payment terms.
       summary:
+        - field: metrics
+          text: Consolidating 14 suppliers into one would cut Saltbush's invoicing work across every site.
         - field: economic_buyer
           text: The CFO froze new supplier agreements until February.
+        - field: decision_process
+          text: All new supplier agreements wait for the FY27 budget review.
+        - field: competition
+          text: Coastline Safety Group offered 90-day payment terms to work around the freeze.
     bant:
       budget:
         has_budget: 'no'
