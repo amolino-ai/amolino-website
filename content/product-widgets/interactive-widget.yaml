@@ -1,0 +1,4 @@
+# Website text in the frame around every interactive widget (src/components/product/InteractiveWidget.tsx).
+# Text for one widget lives in that widget's own file in this folder.
+
+sampleDataLabel: Sample data

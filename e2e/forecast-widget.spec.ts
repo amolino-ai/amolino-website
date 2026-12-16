@@ -14,6 +14,7 @@ import {
 import { getDemoValues } from '../src/lib/demo-data/demo-values'
 import { getForecastChartCopy } from '../src/lib/demo-data/forecast-chart-copy'
 import { formatCurrencyCompact } from '../src/lib/demo-data/format'
+import { getInteractiveWidgetCopy } from '../src/lib/demo-data/interactive-widget-copy'
 import { getSampleCompany } from '../src/lib/demo-data/sample-company'
 
 const ARTICLE_PATH = '/help/pages/dashboard/forecast/understanding-the-forecast-chart'
@@ -28,13 +29,20 @@ const VIEWPORTS = {
 } as const
 
 async function loadExpectations() {
-  const [company, copy] = await Promise.all([getSampleCompany(), getForecastChartCopy()])
-  return { copy, values: getDemoValues(company) }
+  const [company, copy, frameCopy] = await Promise.all([
+    getSampleCompany(),
+    getForecastChartCopy(),
+    getInteractiveWidgetCopy(),
+  ])
+  return { copy, frameCopy, values: getDemoValues(company) }
 }
 
-/** The widget card: the element that contains the visible chart. */
-function getWidget(page: Page, chartLabel: string) {
-  return page.locator('.not-prose').filter({ has: page.getByRole('group', { name: chartLabel }) })
+/** The name the article passes to <InteractiveWidget>. */
+const WIDGET_NAME = 'forecast-chart'
+
+/** The widget's frame, as InteractiveWidget marks it. */
+function getWidget(page: Page) {
+  return page.locator(`[data-interactive-widget="${WIDGET_NAME}"]`)
 }
 
 /** How far the widget sticks out past the right edge of the screen, or its content past its own edge. */
@@ -51,12 +59,16 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     test.use({ viewport, hasTouch: name === 'phone' })
 
     test('lays out without overflow and matches the baseline', async ({ page }) => {
-      const { copy, values } = await loadExpectations()
+      const { copy, frameCopy, values } = await loadExpectations()
       await page.goto(ARTICLE_PATH)
-      const widget = getWidget(page, copy.chartLabel)
+      const widget = getWidget(page)
 
       await expect(widget).toBeVisible()
       await expect(widget).toContainText(formatCurrencyCompact(values['forecast.total']))
+      await expect(widget.getByText(frameCopy.sampleDataLabel)).toBeVisible()
+      // Phones show the chart's own hint in its details panel instead of the frame's hint.
+      const frameHint = widget.getByText(copy.hint)
+      await (name === 'phone' ? expect(frameHint).toBeHidden() : expect(frameHint).toBeVisible())
       await expect(widget.getByRole('group', { name: copy.chartLabel }).filter({ visible: true })).toHaveCount(1)
       expect(await getHorizontalOverflow(widget)).toBeLessThanOrEqual(0)
 
@@ -67,10 +79,9 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
 
 test.describe('interaction', () => {
   test('desktop: Worst case highlights the bars it includes', async ({ page }) => {
-    const { copy } = await loadExpectations()
     await page.setViewportSize(VIEWPORTS.desktop)
     await page.goto(ARTICLE_PATH)
-    const widget = getWidget(page, copy.chartLabel)
+    const widget = getWidget(page)
 
     const worstCase = widget.getByRole('button', { name: /Worst case/ }).first()
     await worstCase.click()
@@ -86,7 +97,7 @@ test.describe('interaction', () => {
     const context = await browser.newContext({ viewport: VIEWPORTS.phone, hasTouch: true })
     const page = await context.newPage()
     await page.goto(ARTICLE_PATH)
-    const widget = getWidget(page, copy.chartLabel)
+    const widget = getWidget(page)
 
     const details = widget.locator('[aria-live="polite"]').filter({ visible: true })
     await expect(details).toContainText(copy.hintPhone)
@@ -118,10 +129,9 @@ test.describe('accessibility', () => {
   })
 
   test('keyboard focus on a bar shows its category description', async ({ page }) => {
-    const { copy } = await loadExpectations()
     await page.setViewportSize(VIEWPORTS.desktop)
     await page.goto(ARTICLE_PATH)
-    const widget = getWidget(page, copy.chartLabel)
+    const widget = getWidget(page)
     const description = FORECAST_CHART_LABEL_DESCRIPTIONS[accelerator]
     const bar = widget.getByRole('button', { name: new RegExp(`^${accelerator}:`) }).filter({ visible: true })
     const tooltip = widget.getByRole('tooltip').filter({ hasText: description })
@@ -136,7 +146,6 @@ test.describe('accessibility', () => {
 })
 
 test('reference: widget next to the app screenshot, for review in the HTML report', async ({ page }, testInfo) => {
-  const { copy } = await loadExpectations()
   await page.setViewportSize(VIEWPORTS.desktop)
   await page.goto(ARTICLE_PATH)
 
@@ -145,7 +154,7 @@ test('reference: widget next to the app screenshot, for review in the HTML repor
     contentType: 'image/jpeg',
   })
   await testInfo.attach('website widget', {
-    body: await getWidget(page, copy.chartLabel).screenshot(),
+    body: await getWidget(page).screenshot(),
     contentType: 'image/png',
   })
 })

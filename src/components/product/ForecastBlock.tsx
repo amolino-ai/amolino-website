@@ -1,7 +1,5 @@
 'use client'
 
-import { Badge } from '@/components/Badge'
-import { Card } from '@/components/Card'
 import {
   FORECAST_CHART_LABEL_DESCRIPTIONS,
   FORECAST_CHART_LABELS,
@@ -29,6 +27,8 @@ import { useEffect, useId, useRef, useState, type PointerEvent } from 'react'
  *
  * From the `sm` breakpoint up it draws the app's vertical waterfall. On phones, seven columns would be about
  * 30px wide, too narrow for any label, so it draws the same waterfall sideways: one row per category.
+ *
+ * It draws only the block's content: InteractiveWidget adds the card, the Sample data badge and the hint.
  */
 
 /** The app's plot is 230px; help screenshots show it about 1.2x larger, so we match that at article width. */
@@ -108,7 +108,7 @@ export function ForecastBlock({ breakdown, copy }: ForecastBlockProps) {
   const chartProps = { bars, axis, target, selected, included, copy, onToggle: toggleSelected }
 
   return (
-    <Card padding="sm" className="not-prose my-8">
+    <>
       <div className="flex items-start justify-between gap-2.5">
         <div>
           <p className="text-base font-medium whitespace-nowrap text-neutral-600">{APP_LABELS.title}</p>
@@ -148,12 +148,7 @@ export function ForecastBlock({ breakdown, copy }: ForecastBlockProps) {
       <div className="sm:hidden">
         <HorizontalWaterfall {...chartProps} />
       </div>
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-neutral-100 pt-3">
-        <Badge variant="subtle" text={copy.sampleDataLabel} />
-        <p className="hidden text-xs text-neutral-600 sm:block">{copy.hint}</p>
-      </div>
-    </Card>
+    </>
   )
 }
 
