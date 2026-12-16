@@ -4,6 +4,7 @@ import { getInteractiveWidgetCopy } from '@/lib/demo-data/interactive-widget-cop
 import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
 import { loadForecastWidget } from './ForecastWidget'
+import { loadOpportunityIndicatorsWidget } from './opportunity-indicators/OpportunityIndicatorsWidget'
 
 /**
  * Every interactive product widget goes through this component. Articles write
@@ -37,6 +38,7 @@ type WidgetLoader = () => Promise<LoadedWidget>
 /** All interactive widgets, by the name articles use. */
 const WIDGETS = {
   'forecast-chart': loadForecastWidget,
+  'opportunity-indicators': loadOpportunityIndicatorsWidget,
 } as const satisfies Record<string, WidgetLoader>
 
 export type InteractiveWidgetName = keyof typeof WIDGETS

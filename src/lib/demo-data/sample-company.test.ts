@@ -57,6 +57,37 @@ describe('sample company data', () => {
       /amolino_forecast/,
     )
   })
+
+  it('rejects a health history that does not end at the current health score', () => {
+    const edited = withFirstOpportunity((opp) => {
+      const history = opp.health_history as { health_score: number }[]
+      history[history.length - 1].health_score = 0.5
+    })
+    expect(() => parseSampleCompany(edited)).toThrow(/last health_history point is 0.5/)
+  })
+
+  it('rejects a health history that skips a health change in forecast_history', () => {
+    const edited = withFirstOpportunity((opp) => {
+      const history = opp.health_history as { date: string }[]
+      opp.health_history = history
+        .filter((point) => point.date !== '2026-10-20')
+        .concat({
+          ...history[history.length - 1],
+          date: '2026-10-21',
+        })
+    })
+    expect(() => parseSampleCompany(edited)).toThrow(/forecast_history sets health to .* no matching point/)
+  })
+
+  it('rejects past_activity that is not exactly 30 days', () => {
+    const edited = withFirstOpportunity((opp) => (opp.past_activity = [1, 2, 3]))
+    expect(() => parseSampleCompany(edited)).toThrow(/past_activity/)
+  })
+
+  it('rejects an activity timeline that is not newest first', () => {
+    const edited = withFirstOpportunity((opp) => (opp.activity = [...(opp.activity as unknown[])].reverse()))
+    expect(() => parseSampleCompany(edited)).toThrow(/activity must be newest first/)
+  })
 })
 
 describe('forecast history', () => {
