@@ -4,6 +4,7 @@ import { loadYAML } from '../content/loaders'
 import {
   FORECAST_STATES,
   type AffiliationStatus,
+  type APITimelineItem,
   type BlockerItem,
   type CompetitorsInfo,
   type DetailedBANTAnalysis,
@@ -20,8 +21,10 @@ import {
   type OpportunityPattern,
   type ProjectActorDetails,
   type SalesOpportunityHealth,
+  type SalesOpportunityHealthScore,
 } from './app-types.generated'
 import { findHistoryMismatch } from './forecast-derive'
+import { PAST_ACTIVITY_DAYS } from './opportunity-indicators'
 
 /**
  * Loads and validates content/demo-data/sample-company.yaml, the fictional company behind every product widget.
@@ -31,6 +34,8 @@ import { findHistoryMismatch } from './forecast-derive'
 
 export const SAMPLE_COMPANY_FILE = 'demo-data/sample-company.yaml'
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+/** Length of YYYY-MM-DD, the date part of an ISO date-time. */
+const ISO_DATE_LENGTH = 10
 const MIN_SENTIMENT = -100
 const MAX_SENTIMENT = 100
 
@@ -261,6 +266,23 @@ const transitionSnapshotSchema: z.ZodType<ForecastTransitionSnapshot> = z
   })
   .strict()
 
+/** One point on the Health history chart. The app's history endpoint returns these (SalesOpportunityHealthScore). */
+export type HealthHistoryPoint = Required<Pick<SalesOpportunityHealthScore, 'date' | 'health_score' | 'description'>>
+
+const healthHistoryPointSchema: z.ZodType<HealthHistoryPoint> = z
+  .object({ date: isoDate, health_score: ratio, description: z.string() })
+  .strict()
+
+/** One entry in the Activity timeline (the app's APITimelineItem). Dates are ISO date-times with an offset. */
+const timelineItemSchema: z.ZodType<APITimelineItem> = z
+  .object({
+    id: z.string(),
+    date: z.string().datetime({ offset: true }),
+    summary: z.string().nullable(),
+    document_ids: strings,
+  })
+  .strict()
+
 const forecastHistoryEntrySchema = z
   .object({ created_at: isoDate, transition_snapshot: transitionSnapshotSchema })
   .strict()
@@ -292,6 +314,12 @@ const opportunitySchema = z
     opportunity_highlights: highlightsSchema.optional(),
     patterns: z.array(opportunityPattern),
     stakeholders: z.array(stakeholderSchema).optional(),
+    /** Oldest first. The last point is today's health, so it must equal health.health_score. */
+    health_history: z.array(healthHistoryPointSchema).nonempty().optional(),
+    /** Activity count per day for the last PAST_ACTIVITY_DAYS days, oldest first, ending on as_of. */
+    past_activity: z.array(z.number().int().nonnegative()).length(PAST_ACTIVITY_DAYS).optional(),
+    /** The Activity timeline, newest first. */
+    activity: z.array(timelineItemSchema).optional(),
   })
   .strict()
 
@@ -349,8 +377,51 @@ const sampleCompanySchema = z
       })
       const mismatch = findHistoryMismatch(opp)
       if (mismatch) fail(path, `${opp.id}: ${mismatch}`)
+
+      checkHealthHistory(opp, data.as_of, (message) => fail(path, `${opp.id}: ${message}`))
+      checkActivity(opp, data.as_of, (message) => fail(path, `${opp.id}: ${message}`))
     })
   })
+
+type RawOpportunity = z.infer<typeof opportunitySchema>
+
+/** Health history must run oldest first up to as_of, end at today's score, and agree with forecast_history. */
+function checkHealthHistory(opp: RawOpportunity, asOf: string, fail: (message: string) => void): void {
+  const history = opp.health_history
+  if (!history) return
+  history.forEach((point, index) => {
+    if (point.date > asOf) fail(`health_history point dated after as_of (${point.date})`)
+    if (index > 0 && point.date <= history[index - 1].date) fail('health_history must be oldest first, one point a day')
+  })
+  const latest = history[history.length - 1]
+  if (latest.health_score !== opp.health.health_score) {
+    fail(
+      `the last health_history point is ${latest.health_score}, but health.health_score is ${opp.health.health_score}`,
+    )
+  }
+  for (const entry of opp.forecast_history ?? []) {
+    const healthTo = entry.transition_snapshot.health?.to
+    if (healthTo === null || healthTo === undefined) continue
+    const point = history.find((p) => p.date === entry.created_at)
+    if (point?.health_score !== healthTo) {
+      fail(
+        `forecast_history sets health to ${healthTo} on ${entry.created_at}, but health_history has no matching point`,
+      )
+    }
+  }
+}
+
+/** Activity timeline entries must be newest first, not after as_of, with unique ids. */
+function checkActivity(opp: RawOpportunity, asOf: string, fail: (message: string) => void): void {
+  const items = opp.activity ?? []
+  const ids = new Set<string>()
+  items.forEach((item, index) => {
+    if (ids.has(item.id)) fail(`duplicate activity id "${item.id}"`)
+    ids.add(item.id)
+    if (item.date.slice(0, ISO_DATE_LENGTH) > asOf) fail(`activity "${item.id}" is dated after as_of`)
+    if (index > 0 && Date.parse(item.date) > Date.parse(items[index - 1].date)) fail('activity must be newest first')
+  })
+}
 
 export type SampleCompany = z.infer<typeof sampleCompanySchema>
 export type SampleOpportunity = SampleCompany['opportunities'][number]

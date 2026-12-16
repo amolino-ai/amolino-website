@@ -34,3 +34,52 @@ function abbreviateNumber(value: number): string {
 export function formatCurrencyCompact(value: number): string {
   return `${currencySymbol}${abbreviateNumber(value)}`
 }
+
+/**
+ * Date formatting that matches the app's `formatISODate` calls. Sample dates are calendar dates (YYYY-MM-DD) or
+ * UTC date-times, so we format in UTC: a reader in any timezone sees the same day the sample data says.
+ */
+const DISPLAY_TIME_ZONE = 'UTC'
+
+const dateFormatters = {
+  /** "November 30": HealthCloseDate.tsx */
+  monthDay: new Intl.DateTimeFormat(DISPLAY_LOCALE, { month: 'long', day: 'numeric', timeZone: DISPLAY_TIME_ZONE }),
+  /** "Oct 16": BlockersDrawerContent.tsx */
+  shortMonthDay: new Intl.DateTimeFormat(DISPLAY_LOCALE, {
+    month: 'short',
+    day: 'numeric',
+    timeZone: DISPLAY_TIME_ZONE,
+  }),
+  /** "Oct 05": HealthHistory.tsx axis labels */
+  axisDay: new Intl.DateTimeFormat(DISPLAY_LOCALE, { month: 'short', day: '2-digit', timeZone: DISPLAY_TIME_ZONE }),
+  /** "Oct 05, 2026": HealthHistory.tsx tooltip */
+  fullDay: new Intl.DateTimeFormat(DISPLAY_LOCALE, {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+    timeZone: DISPLAY_TIME_ZONE,
+  }),
+  /** "October 2026": the Activity timeline's month headings (ActivityDrawerContent/helpers.ts) */
+  monthYear: new Intl.DateTimeFormat(DISPLAY_LOCALE, { month: 'long', year: 'numeric', timeZone: DISPLAY_TIME_ZONE }),
+  /** "Oct 20, 14:30": Timeline/helpers.tsx formatRelativeDate, for entries older than a day */
+  dayTime: new Intl.DateTimeFormat(DISPLAY_LOCALE, {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: DISPLAY_TIME_ZONE,
+  }),
+} as const
+
+export type DateFormat = keyof typeof dateFormatters
+
+/** Formats a YYYY-MM-DD date or an ISO date-time. */
+export function formatDate(value: string, format: DateFormat): string {
+  return dateFormatters[format].format(toDate(value))
+}
+
+/** A YYYY-MM-DD date is read as midnight UTC; a date-time keeps its own offset. */
+export function toDate(value: string): Date {
+  return new Date(value.includes('T') ? value : `${value}T00:00:00Z`)
+}

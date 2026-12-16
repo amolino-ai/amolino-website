@@ -272,6 +272,64 @@ opportunities:
         - type: negative
           title: Agreement not yet with procurement
           detail: The revised master supply agreement still needs procurement review.
+    health_history:
+      - date: '2026-03-30'
+        health_score: 0.35
+        description: Opportunity created after Rachel Nguyen asked for a storage quote for three sites.
+      - date: '2026-05-12'
+        health_score: 0.42
+        description: First discovery call. Rachel described lost equipment and damaged sample crates.
+      - date: '2026-06-18'
+        health_score: 0.52
+        description: Rachel shared equipment-loss figures for the three original sites.
+      - date: '2026-07-29'
+        health_score: 0.61
+        description: Operations team joined the evaluation and asked for a site walk.
+      - date: '2026-08-26'
+        health_score: 0.68
+        description: Pricing for three sites sent. Rachel confirmed it fits the capex request.
+      - date: '2026-09-24'
+        health_score: 0.72
+        description: Procurement joined and sent the supplier onboarding form.
+      - date: '2026-10-08'
+        health_score: 0.76
+        description: Site walk at Wattle Creek. Kestrel asked to add two more sites.
+      - date: '2026-10-14'
+        health_score: 0.79
+        description: CFO Graham Hollis joined the commercial review and confirmed budget for five sites.
+      - date: '2026-10-20'
+        health_score: 0.84
+        description: Deal value rose to $640K after the scope grew to five sites.
+    past_activity: [0, 0, 2, 0, 1, 0, 0, 1, 0, 2, 0, 0, 1, 0, 0, 1, 3, 0, 1, 0, 1, 0, 2, 0, 3, 2, 0, 0, 4, 1]
+    activity:
+      - id: kestrel-activity-6
+        date: '2026-10-20T06:15:00Z'
+        summary: Jack updated the opportunity value to $640K after Kestrel added Wattle Creek and Lake Ewart.
+        document_ids: []
+      - id: kestrel-activity-5
+        date: '2026-10-17T02:30:00Z'
+        summary: Rachel Nguyen confirmed site access contacts for Wattle Creek and Lake Ewart.
+        document_ids:
+          - email_kestrel-site-access
+      - id: kestrel-activity-4
+        date: '2026-10-16T04:00:00Z'
+        summary: Meridian logistics shared delivery windows for the two new sites.
+        document_ids:
+          - file_kestrel-delivery-schedule.xlsx
+      - id: kestrel-activity-3
+        date: '2026-10-14T01:00:00Z'
+        summary: Commercial review. Graham Hollis confirmed budget for all five sites and asked for a single master agreement.
+        document_ids: []
+      - id: kestrel-activity-2
+        date: '2026-10-08T23:30:00Z'
+        summary: Site walk at Wattle Creek with Rachel Nguyen and the site safety lead.
+        document_ids: []
+      - id: kestrel-activity-1
+        date: '2026-09-24T03:00:00Z'
+        summary: Lena Fischer from procurement sent the supplier onboarding form.
+        document_ids:
+          - email_kestrel-onboarding
+          - file_kestrel-supplier-onboarding-form.pdf
     patterns: []
     stakeholders:
       - actor_id: rachel-nguyen
@@ -595,8 +653,22 @@ opportunities:
           features:
             - Price match
             - 90-day payment terms
+        - company_name: Redline Site Supplies
+          product_name: Bulk site consumables
+          features:
+            - Next-day delivery in Perth
+            - Volume discount above $500K
+        - company_name: Outback Field Gear
+          product_name: Calico sample bags
+          features:
+            - Lower price on sample bags
+        - company_name: Pilbara Industrial Supplies
+          product_name: First-aid stations
+          features:
+            - Bundled restocking service
       summary:
         - Coastline is using payment terms to work around the freeze.
+        - Redline and Outback quoted for parts of the scope only.
     next_steps:
       has_next_steps: false
       confidence: 0.7
@@ -613,6 +685,57 @@ opportunities:
         - type: negative
           title: Champion gone quiet
           detail: Mark Delaney has not replied to three emails.
+    health_history:
+      - date: '2026-04-08'
+        health_score: 0.45
+        description: Opportunity created after Mark Delaney asked for a consumables quote.
+      - date: '2026-05-20'
+        health_score: 0.55
+        description: Mark Delaney shared the list of 14 current suppliers to consolidate.
+      - date: '2026-07-01'
+        health_score: 0.63
+        description: Site managers trialled Meridian sample bags at two sites.
+      - date: '2026-08-12'
+        health_score: 0.66
+        description: Pricing for all sites sent. Saltbush asked for a master agreement.
+      - date: '2026-09-09'
+        health_score: 0.62
+        description: Close date moved from 30 November to 31 December.
+      - date: '2026-09-30'
+        health_score: 0.58
+        description: Mark Delaney asked to slow down legal review until budget planning starts.
+      - date: '2026-10-16'
+        health_score: 0.18
+        description: Saltbush announced a freeze on new supplier agreements until February.
+      - date: '2026-10-19'
+        health_score: 0.18
+        description: Mark Delaney has not replied to three emails.
+    past_activity: [1, 0, 0, 2, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0]
+    activity:
+      - id: saltbush-activity-5
+        date: '2026-10-19T02:00:00Z'
+        summary: Sofia sent a third follow-up to Mark Delaney proposing a smaller first-site agreement. No reply.
+        document_ids:
+          - email_saltbush-follow-up-3
+      - id: saltbush-activity-4
+        date: '2026-10-16T05:30:00Z'
+        summary: Claire Ashworth (CFO) announced a freeze on new supplier agreements until the FY27 budget review.
+        document_ids:
+          - email_saltbush-spending-freeze
+      - id: saltbush-activity-3
+        date: '2026-10-09T01:00:00Z'
+        summary: Mark Delaney said legal review is on hold until the budget review.
+        document_ids:
+          - email_saltbush-legal-hold
+      - id: saltbush-activity-2
+        date: '2026-09-09T03:00:00Z'
+        summary: Sofia moved the close date from 30 November to 31 December at Mark's request.
+        document_ids: []
+      - id: saltbush-activity-1
+        date: '2026-08-12T06:00:00Z'
+        summary: Sofia sent pricing for all sites and a draft master agreement.
+        document_ids:
+          - file_saltbush-master-agreement-draft.docx
     patterns:
       - gone_silent
       - next_step_missing
@@ -916,6 +1039,177 @@ opportunities:
         role: Camp Logistics Lead
         responsibility: Champion. Runs camp supply.
         sentiment: 66
+
+  # ---------------------------------------------------------------------------
+  # Missed its close date (30 September) and gone quiet. Outside Q4, so it isn't in the forecast.
+  # ---------------------------------------------------------------------------
+  - id: mulga-springs-core-yard-fitout
+    display_name: Mulga Springs – Core yard storage fit-out
+    company:
+      name: Mulga Springs Gold
+      domain: mulgasprings.example
+      industry: Gold explorer
+    owner_id: dan-okafor
+    pipeline_id: new-business
+    pipeline_stage: Quote created
+    value: 380000
+    expected_close_date: '2026-09-30'
+    crm_forecast_category: Commit
+    amolino_forecast: unlikely
+    win_probability: 0.08
+    pushed_out: 2
+    products:
+      - Galvanized storage rack
+      - Heavy-duty field crate
+      - High-vis storage bin set
+    health:
+      health_score: 0.12
+      updated_at: '2026-10-15'
+      health_explanation:
+        health_reasons_summary: The close date passed without a decision, the buyer has gone quiet and four other suppliers are quoting.
+        reasons:
+          - type: '-'
+            description: The 30 September close date has passed and no new date has been agreed.
+            action: Ask Tom Reyes for a realistic decision date, then update the close date in your CRM.
+          - type: '-'
+            description: Tom Reyes (Exploration Manager) has not replied since the quote was sent on 9 September.
+            action: Call Tom and offer a 15-minute walkthrough of the quote, line by line.
+          - type: '-'
+            description: Four other suppliers quoted for the same fit-out, and two are cheaper on racking.
+            action: Send a total cost comparison that includes delivery to site and the 5-year rack warranty.
+          - type: '-'
+            description: No one who can approve the spend has been identified.
+            action: Ask Tom who signs off capital spending above $250K and request an introduction.
+          - type: '+'
+            description: Mulga Springs still needs the core yard ready before drilling starts in March.
+      health_recommendations:
+        - Agree a new decision date with Tom Reyes.
+        - Find the person who approves capital spending.
+        - Lead with total cost and delivery, not unit price.
+    blockers:
+      - description: No decision date since the 30 September close date passed.
+        impact: The deal has no path to closing until Mulga Springs commits to a new date.
+        discovered_date: '2026-10-01'
+    competitors:
+      has_competitors: true
+      confidence: 0.85
+      competitors:
+        - company_name: Spinifex Storage Systems
+          product_name: Modular core racks
+          features:
+            - 10-year warranty
+            - Revised quote requested on 15 October
+        - company_name: Pilbara Industrial Supplies
+          product_name: Heavy-duty racking
+          features:
+            - Lower unit price on racking
+            - No bins or crates
+        - company_name: Coastline Safety Group
+          product_name: Core yard program
+          features:
+            - Installation included
+        - company_name: Redline Site Supplies
+          product_name: Galvanized racking
+          features:
+            - Next-day delivery to Kalgoorlie
+        - company_name: Outback Field Gear
+          product_name: Field crates
+          features:
+            - Lower price on crates
+      summary:
+        - Four other suppliers quoted for the fit-out. Spinifex has been asked for a revised quote.
+    opportunity_highlights:
+      from_date: '2026-10-14'
+      to_date: '2026-10-21'
+      highlights:
+        - type: negative
+          title: Asked another supplier to requote
+          detail: Tom Reyes asked Spinifex Storage Systems for a revised quote on 15 October.
+        - type: negative
+          title: No new close date
+          detail: The 30 September close date passed three weeks ago and no new date has been agreed.
+        - type: positive
+          title: Field season deadline unchanged
+          detail: Mulga Springs still needs the core yard ready before drilling starts in March.
+    patterns:
+      - past_close_date
+      - gone_silent
+    stakeholders:
+      - actor_id: tom-reyes
+        full_name: Tom Reyes
+        email_addresses:
+          - tom.reyes@mulgasprings.example
+        affiliation_status: external
+        role: Exploration Manager
+        responsibility: Asked for the quote. Owns the core yard project.
+        sentiment: -20
+      - actor_id: dan-okafor
+        full_name: Dan Okafor
+        email_addresses:
+          - dan.okafor@meridiansupply.example
+        affiliation_status: internal
+        role: Account Executive
+        responsibility: Deal owner.
+        sentiment: null
+    health_history:
+      - date: '2026-04-10'
+        health_score: 0.45
+        description: Opportunity created after Tom Reyes asked for a core yard storage quote.
+      - date: '2026-06-02'
+        health_score: 0.54
+        description: Discovery call. Tom confirmed the core yard must be ready before the March field season.
+      - date: '2026-06-30'
+        health_score: 0.55
+        description: Close date moved from 31 July to 31 August.
+      - date: '2026-07-14'
+        health_score: 0.57
+        description: Site visit at Mulga Springs. Tom shared the core yard layout.
+      - date: '2026-08-05'
+        health_score: 0.52
+        description: Close date moved from 31 August to 30 September.
+      - date: '2026-09-09'
+        health_score: 0.41
+        description: Quote sent. Tom said four other suppliers were also quoting.
+      - date: '2026-09-30'
+        health_score: 0.27
+        description: The close date passed with no decision.
+      - date: '2026-10-08'
+        health_score: 0.19
+        description: No reply to two follow-up emails.
+      - date: '2026-10-15'
+        health_score: 0.12
+        description: Mulga Springs asked another supplier for a revised quote.
+    past_activity: [1, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+    activity:
+      - id: mulga-activity-6
+        date: '2026-10-15T03:10:00Z'
+        summary: Tom Reyes told Dan that Mulga Springs has asked Spinifex Storage Systems for a revised quote.
+        document_ids:
+          - email_mulga-requote
+      - id: mulga-activity-5
+        date: '2026-10-08T01:45:00Z'
+        summary: Dan sent a second follow-up about the quote. No reply.
+        document_ids:
+          - email_mulga-follow-up-2
+      - id: mulga-activity-4
+        date: '2026-10-01T00:30:00Z'
+        summary: Dan followed up after the close date passed and asked for a new decision date. No reply.
+        document_ids:
+          - email_mulga-follow-up-1
+      - id: mulga-activity-3
+        date: '2026-09-09T05:00:00Z'
+        summary: Dan sent the quote for racking, crates and bins for the core yard.
+        document_ids:
+          - file_mulga-springs-core-yard-quote.pdf
+      - id: mulga-activity-2
+        date: '2026-09-03T06:00:00Z'
+        summary: Call with Tom Reyes. Four other suppliers are quoting, and he expects a decision by the end of September.
+        document_ids: []
+      - id: mulga-activity-1
+        date: '2026-08-05T02:20:00Z'
+        summary: Tom moved the decision to the end of September while the drilling budget is finalised.
+        document_ids:
+          - email_mulga-new-date
 
   # ---------------------------------------------------------------------------
   # Lighter records: enough for tables, lists and the forecast.

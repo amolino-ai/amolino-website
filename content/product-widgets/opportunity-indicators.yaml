@@ -1,0 +1,32 @@
+# Website text in the opportunity Indicators widget (src/components/product/opportunity-indicators/).
+# The frame around it (the Sample data badge) is in interactive-widget.yaml.
+# Labels copied from the app (Health, Blockers, "Missed close date," and so on) live in the components.
+# The numbers and text of each deal come from content/demo-data/sample-company.yaml.
+
+switcherLabel: Sample opportunity
+# The switcher's options, in this order. Each id must be an opportunity in sample-company.yaml.
+opportunities:
+  - id: kestrel-basin-storage-rollout
+    label: Healthy deal
+  - id: saltbush-consumables-agreement
+    label: Critical deal
+  - id: mulga-springs-core-yard-fitout
+    label: Missed close date
+# Shown under the widget by InteractiveWidget.
+hint: Click Health, Blockers, Competitors or Activity to see its details, as you would in Amolino.
+# Shown in the details area on wide screens until a reader picks an indicator.
+emptyPanel: Choose an indicator to see its details here.
+closePanel: Close details
+documentPreviewUnavailable: Opening emails and files isn't included in this sample.
+activityBarsLabel: Activity per day over the last 30 days
+copySummary: Copy summary
+copiedSummary: Copied
+# Screen readers get the Health history chart as a table.
+historyChartLabel: Health history chart
+historyTableDate: Date
+historyTableHealth: Health
+historyTableChange: Change
+historyTableDescription: What happened
+changeUp: Up
+changeDown: Down
+changeNone: No change

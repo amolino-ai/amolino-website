@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCurrencyCompact } from './format'
+import { formatCurrencyCompact, formatDate } from './format'
 
 describe('formatCurrencyCompact', () => {
   it.each([
@@ -23,5 +23,22 @@ describe('formatCurrencyCompact', () => {
   it('drops a trailing ".0" instead of showing it', () => {
     expect(formatCurrencyCompact(4_000_000)).toBe('$4M')
     expect(formatCurrencyCompact(4_040_000)).toBe('$4M')
+  })
+})
+
+describe('formatDate', () => {
+  it.each([
+    ['2026-11-30', 'monthDay', 'November 30'],
+    ['2026-10-16', 'shortMonthDay', 'Oct 16'],
+    ['2026-10-05', 'axisDay', 'Oct 05'],
+    ['2026-10-05', 'fullDay', 'Oct 05, 2026'],
+    ['2026-10-20T06:15:00Z', 'monthYear', 'October 2026'],
+    ['2026-10-20T06:15:00Z', 'dayTime', 'Oct 20, 06:15'],
+  ] as const)('formats %s as %s: %s', (value, format, expected) => {
+    expect(formatDate(value, format)).toBe(expected)
+  })
+
+  it('keeps a calendar date on the same day in every timezone', () => {
+    expect(formatDate('2026-01-01', 'fullDay')).toBe('Jan 01, 2026')
   })
 })
