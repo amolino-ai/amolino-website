@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCurrencyCompact, formatDate } from './format'
+import { formatCurrency, formatCurrencyCompact, formatDate } from './format'
 
 describe('formatCurrencyCompact', () => {
   it.each([
@@ -26,12 +26,20 @@ describe('formatCurrencyCompact', () => {
   })
 })
 
+describe('formatCurrency', () => {
+  it('shows whole dollars with thousands separators', () => {
+    expect(formatCurrency(1_150_000)).toBe('$1,150,000')
+    expect(formatCurrency(1_072)).toBe('$1,072')
+  })
+})
+
 describe('formatDate', () => {
   it.each([
     ['2026-11-30', 'monthDay', 'November 30'],
     ['2026-10-16', 'shortMonthDay', 'Oct 16'],
     ['2026-10-05', 'axisDay', 'Oct 05'],
     ['2026-10-05', 'fullDay', 'Oct 05, 2026'],
+    ['2026-06-07', 'mediumDate', 'Jun 7, 2026'],
     ['2026-10-20T06:15:00Z', 'monthYear', 'October 2026'],
     ['2026-10-20T06:15:00Z', 'dayTime', 'Oct 20, 06:15'],
   ] as const)('formats %s as %s: %s', (value, format, expected) => {

@@ -35,6 +35,17 @@ export function formatCurrencyCompact(value: number): string {
   return `${currencySymbol}${abbreviateNumber(value)}`
 }
 
+const currencyFormatter = new Intl.NumberFormat(DISPLAY_LOCALE, {
+  style: 'currency',
+  currency: DISPLAY_CURRENCY,
+  maximumFractionDigits: 0,
+})
+
+/** Whole-dollar amounts, as Core properties shows a deal's value (CorePropertiesBlock.tsx), e.g. "$1,150,000". */
+export function formatCurrency(value: number): string {
+  return currencyFormatter.format(value)
+}
+
 /**
  * Date formatting that matches the app's `formatISODate` calls. Sample dates are calendar dates (YYYY-MM-DD) or
  * UTC date-times, so we format in UTC: a reader in any timezone sees the same day the sample data says.
@@ -52,6 +63,13 @@ const dateFormatters = {
   }),
   /** "Oct 05": HealthHistory.tsx axis labels */
   axisDay: new Intl.DateTimeFormat(DISPLAY_LOCALE, { month: 'short', day: '2-digit', timeZone: DISPLAY_TIME_ZONE }),
+  /** "Dec 31, 2026": Core properties and Activity details dates (formatDateLabel) */
+  mediumDate: new Intl.DateTimeFormat(DISPLAY_LOCALE, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: DISPLAY_TIME_ZONE,
+  }),
   /** "Oct 05, 2026": HealthHistory.tsx tooltip */
   fullDay: new Intl.DateTimeFormat(DISPLAY_LOCALE, {
     month: 'short',
