@@ -9,6 +9,28 @@ import path from 'path';
 
 const BASE_URL = 'https://amolino.ai';
 const BUILD_DIR = '.next/server/app';
+const SITEMAP_PATH = path.join(BUILD_DIR, 'sitemap.xml.body');
+
+/** Next's build output: every app route, and every page it rendered at build time. */
+const APP_ROUTES_MANIFEST = '.next/app-path-routes-manifest.json';
+const PRERENDER_MANIFEST = '.next/prerender-manifest.json';
+
+/** Pages kept out of the sitemap on purpose (they also set robots noindex). */
+const EXCLUDED_PATHS = ['/login', '/mdx'];
+
+/** Next's internal routes, such as /_not-found, start with this. */
+const INTERNAL_ROUTE_PREFIX = '/_';
+
+/**
+ * Dynamic routes that Next renders on each request, so the build doesn't list their pages.
+ * For each, the content files that make its pages: one page per .mdx file, at the file's path under `dir`.
+ * A new route like this must be added here, or the audit fails, so no page can be missed silently.
+ */
+const ON_DEMAND_ROUTE_CONTENT: Record<string, { dir: string; urlPrefix: string }> = {
+  '/blog/[slug]': { dir: 'content/blog', urlPrefix: '/blog' },
+  '/help/[...slug]': { dir: 'content/help', urlPrefix: '/help' },
+};
+const CONTENT_PAGE_EXTENSION = '.mdx';
 
 interface AuditError {
   type: 'error' | 'warning';
@@ -31,14 +53,8 @@ function warning(message: string) {
 function auditSitemap() {
   console.log('\nAuditing sitemap...');
 
-  const sitemapPath = path.join(BUILD_DIR, 'sitemap.xml.body');
-  if (!fs.existsSync(sitemapPath)) {
-    error('Sitemap not found at ' + sitemapPath);
-    return;
-  }
-
-  const sitemap = fs.readFileSync(sitemapPath, 'utf-8');
-  const urls = sitemap.match(/<loc>(.*?)<\/loc>/g)?.map(m => m.replace(/<\/?loc>/g, '')) || [];
+  const urls = readSitemapUrls();
+  if (!urls) return;
 
   // Check for duplicates
   const seen = new Set<string>();
@@ -50,10 +66,9 @@ function auditSitemap() {
   }
 
   // Check for pages that shouldn't be in sitemap
-  const excludedPaths = ['/login', '/mdx'];
   for (const url of urls) {
     const urlPath = url.replace(BASE_URL, '');
-    for (const excluded of excludedPaths) {
+    for (const excluded of EXCLUDED_PATHS) {
       if (urlPath === excluded || urlPath.startsWith(excluded + '/')) {
         error(`Excluded page found in sitemap: ${url}`);
       }
@@ -61,6 +76,93 @@ function auditSitemap() {
   }
 
   console.log(`  Found ${urls.length} URLs in sitemap`);
+}
+
+/** The sitemap's URLs, or null (and an error) if the build didn't write one. */
+function readSitemapUrls(): string[] | null {
+  if (!fs.existsSync(SITEMAP_PATH)) {
+    error('Sitemap not found at ' + SITEMAP_PATH);
+    return null;
+  }
+  const sitemap = fs.readFileSync(SITEMAP_PATH, 'utf-8');
+  return sitemap.match(/<loc>(.*?)<\/loc>/g)?.map(m => m.replace(/<\/?loc>/g, '')) || [];
+}
+
+function readJson(file: string): unknown {
+  return JSON.parse(fs.readFileSync(file, 'utf-8'));
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Route paths ("/blog/[slug]") of every page in the build, from Next's routes manifest. */
+function readPageRoutes(): string[] {
+  const manifest = readJson(APP_ROUTES_MANIFEST);
+  if (!isRecord(manifest)) throw new Error(`Unexpected format in ${APP_ROUTES_MANIFEST}`);
+  return Object.entries(manifest)
+    .filter(([file]) => file.endsWith('/page'))
+    .map(([, route]) => String(route))
+    .filter(route => !route.startsWith(INTERNAL_ROUTE_PREFIX));
+}
+
+/** The pages each route rendered at build time, from Next's prerender manifest: route -> page paths. */
+function readPrerenderedPages(): Map<string, string[]> {
+  const manifest = readJson(PRERENDER_MANIFEST);
+  if (!isRecord(manifest) || !isRecord(manifest.routes)) {
+    throw new Error(`Unexpected format in ${PRERENDER_MANIFEST}`);
+  }
+  const pagesByRoute = new Map<string, string[]>();
+  for (const [pagePath, info] of Object.entries(manifest.routes)) {
+    if (!isRecord(info) || typeof info.srcRoute !== 'string') continue;
+    pagesByRoute.set(info.srcRoute, [...(pagesByRoute.get(info.srcRoute) ?? []), pagePath]);
+  }
+  return pagesByRoute;
+}
+
+/** One page per content file under dir, e.g. content/help/integrations/hubspot.mdx -> /help/integrations/hubspot. */
+function contentPagePaths(dir: string, urlPrefix: string): string[] {
+  return fs
+    .readdirSync(dir, { recursive: true, encoding: 'utf-8' })
+    .filter(file => file.endsWith(CONTENT_PAGE_EXTENSION))
+    .map(file => `${urlPrefix}/${file.slice(0, -CONTENT_PAGE_EXTENSION.length).split(path.sep).join('/')}`);
+}
+
+/**
+ * Check that the sitemap lists every page the site serves, and nothing else.
+ * The expected pages come from the build and the content files, not from src/app/sitemap.ts.
+ */
+function auditSitemapCoverage() {
+  console.log('\nAuditing sitemap covers every page...');
+
+  const urls = readSitemapUrls();
+  if (!urls) return;
+  const inSitemap = new Set(urls.map(url => new URL(url).pathname));
+
+  const prerendered = readPrerenderedPages();
+  const expected = new Set<string>();
+  for (const route of readPageRoutes()) {
+    if (!route.includes('[')) {
+      expected.add(route);
+    } else if (prerendered.has(route)) {
+      prerendered.get(route)!.forEach(page => expected.add(page));
+    } else if (ON_DEMAND_ROUTE_CONTENT[route]) {
+      const { dir, urlPrefix } = ON_DEMAND_ROUTE_CONTENT[route];
+      contentPagePaths(dir, urlPrefix).forEach(page => expected.add(page));
+    } else {
+      error(`Can't tell which pages ${route} serves: add its content folder to ON_DEMAND_ROUTE_CONTENT in scripts/seo-audit.ts`);
+    }
+  }
+  EXCLUDED_PATHS.forEach(excluded => expected.delete(excluded));
+
+  for (const page of [...expected].sort()) {
+    if (!inSitemap.has(page)) error(`Page missing from sitemap: ${page}`);
+  }
+  for (const page of [...inSitemap].sort()) {
+    if (!expected.has(page) && !EXCLUDED_PATHS.includes(page)) error(`Sitemap lists a URL with no page: ${page}`);
+  }
+
+  console.log(`  Checked ${expected.size} pages against ${inSitemap.size} sitemap URLs`);
 }
 
 /**
@@ -175,6 +277,7 @@ auditRootLayout();
 auditDynamicRoutes();
 auditNoIndexPages();
 auditSitemap();
+auditSitemapCoverage();
 
 // Report results
 console.log('\n' + '='.repeat(50));

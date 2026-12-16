@@ -3,6 +3,8 @@ import { defineConfig, devices } from '@playwright/test'
 const PORT = Number(process.env.E2E_PORT ?? 3000)
 const BASE_URL = `http://localhost:${PORT}`
 const SERVER_START_TIMEOUT_MS = 120_000
+/** Set by GitHub Actions. CI tests the production build (`npm run build` first); locally, the dev server. */
+const IS_CI = Boolean(process.env.CI)
 
 export default defineConfig({
   testDir: 'e2e',
@@ -18,10 +20,11 @@ export default defineConfig({
       stylePath: 'e2e/screenshot.css',
     },
   },
+  forbidOnly: IS_CI,
   webServer: {
-    command: `npm run dev -- --port ${PORT}`,
+    command: `npm run ${IS_CI ? 'start' : 'dev'} -- --port ${PORT}`,
     url: BASE_URL,
-    reuseExistingServer: true,
+    reuseExistingServer: !IS_CI,
     timeout: SERVER_START_TIMEOUT_MS,
   },
 })
