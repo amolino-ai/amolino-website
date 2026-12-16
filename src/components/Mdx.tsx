@@ -9,9 +9,9 @@ import { LinkedInLink } from './LinkedInLink';
 import { Screenshot } from './Screenshot';
 import { GuidanceCard, GuidanceCardPair } from './GuidanceCard';
 import { DemoValue } from './product/DemoValue';
-import { ForecastWidget } from './product/ForecastWidget';
+import { InteractiveWidget } from './product/InteractiveWidget';
 
-export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, ForecastWidget, DemoValue };
+export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, InteractiveWidget, DemoValue };
 
 // Re-exports
 export { Button, code, CodeGroup, pre };

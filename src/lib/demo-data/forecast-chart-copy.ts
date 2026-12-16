@@ -8,7 +8,6 @@ const forecastChartCopySchema = z
   .object({
     crmUnavailable: z.string(),
     targetShortSuffix: z.string(),
-    sampleDataLabel: z.string(),
     hint: z.string(),
     hintPhone: z.string(),
     chartLabel: z.string(),
