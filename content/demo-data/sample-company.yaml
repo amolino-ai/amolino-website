@@ -21,6 +21,8 @@ company:
 
 # "Today" for the sample. Relative labels such as "last 7 days" are measured from this date.
 as_of: '2026-10-21'
+# The CRM the sample company has connected (hubspot or salesforce).
+crm: hubspot
 current_quarter: Q4 2026
 
 quarters:
@@ -97,6 +99,24 @@ opportunities:
     amolino_forecast: expected
     win_probability: 0.82
     pushed_out: 0
+    forecast_category: Commit
+    # The deal's values in the CRM. The rep hasn't added the two extra sites to the value, or entered the date
+    # the board approval sets.
+    crm_fields:
+      value: 600000
+      expected_close_date: '2026-12-31'
+      pipeline_stage: Negotiation
+    close_date_history:
+      amolino:
+        - changed_at: '2026-03-30'
+          close_date: '2026-12-18'
+          reason: No close date had been mentioned yet, so Amolino estimated one from how long deals usually take in this pipeline.
+        - changed_at: '2026-08-26'
+          close_date: '2026-11-28'
+          reason: Rachel Nguyen said Kestrel's board approves capital requests on 24 November, and the order can be placed that week.
+      crm:
+        - changed_at: '2026-04-01'
+          close_date: '2026-12-31'
     products:
       - Galvanized storage rack
       - High-vis storage bin set
@@ -527,6 +547,29 @@ opportunities:
     amolino_forecast: unlikely
     win_probability: 0.12
     pushed_out: 1
+    forecast_category: Pipeline
+    # The deal's values in the CRM. The rep still has it at Commit, though the spending freeze has stalled it.
+    crm_fields:
+      value: 1150000
+      expected_close_date: '2026-12-31'
+      pipeline_stage: Negotiation
+    close_date_history:
+      amolino:
+        - changed_at: '2026-04-08'
+          close_date: '2026-12-11'
+          reason: No close date had been mentioned yet, so Amolino estimated one from how long deals usually take in this pipeline.
+        - changed_at: '2026-08-12'
+          close_date: '2026-11-30'
+          reason: Sofia Marchetti's pricing for all sites is valid for 90 days, so the agreement has to be signed in November or quoted again.
+        - changed_at: '2026-09-09'
+          close_date: '2026-12-31'
+          pushed_out: true
+          reason: Mark Delaney asked to move the signing to the end of December.
+      crm:
+        - changed_at: '2026-04-10'
+          close_date: '2026-11-30'
+        - changed_at: '2026-09-09'
+          close_date: '2026-12-31'
     products:
       - Calico sample bags (1000)
       - Survey marking paint (box)
@@ -1064,6 +1107,32 @@ opportunities:
     amolino_forecast: unlikely
     win_probability: 0.08
     pushed_out: 2
+    forecast_category: Pipeline
+    # The deal's values in the CRM. The rep still has the deal at Negotiation.
+    crm_fields:
+      value: 380000
+      expected_close_date: '2026-09-30'
+      pipeline_stage: Negotiation
+    close_date_history:
+      amolino:
+        - changed_at: '2026-04-10'
+          close_date: '2026-07-31'
+          reason: No close date had been mentioned yet, so Amolino estimated one from how long deals usually take in this pipeline.
+        - changed_at: '2026-06-30'
+          close_date: '2026-08-31'
+          pushed_out: true
+          reason: Tom Reyes said nothing can be ordered until after the July site visit, so the decision moved to the end of August.
+        - changed_at: '2026-08-05'
+          close_date: '2026-09-30'
+          pushed_out: true
+          reason: Tom Reyes moved the decision to the end of September while the drilling budget is finalised.
+      crm:
+        - changed_at: '2026-04-12'
+          close_date: '2026-06-30'
+        - changed_at: '2026-06-30'
+          close_date: '2026-08-31'
+        - changed_at: '2026-08-05'
+          close_date: '2026-09-30'
     products:
       - Galvanized storage rack
       - Heavy-duty field crate

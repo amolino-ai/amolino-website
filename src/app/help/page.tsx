@@ -2,7 +2,7 @@ import { Button } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { Link } from '@/components/Link';
 import { Heading, Lead, Subheading } from '@/components/Text';
-import { getHelpSections, getHelpTags } from '@/lib/content';
+import { getHelpSections, getHelpSectionTitle, getHelpTags } from '@/lib/content';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { CheckIcon, ChevronUpDownIcon, DocumentTextIcon, TagIcon } from '@heroicons/react/16/solid';
 import dayjs from 'dayjs';
@@ -28,7 +28,7 @@ async function HelpSections({ selectedSection }: { selectedSection?: string }) {
     <div className="mt-6">
       {sections.map((section) => (
         <div key={section.slug} className="mb-12">
-          <h2 className="mb-6 border-b border-neutral-200 pb-2 text-xl font-semibold capitalize">{section.title}</h2>
+          <h2 className="mb-6 border-b border-neutral-200 pb-2 text-xl font-semibold">{section.title}</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {section.articles.map((article) => (
               <div
@@ -151,6 +151,9 @@ async function FilteredHelpArticles({ tag, section }: { tag?: string; section?: 
   // If we have a tag filter, we'll need to import and use getHelpArticlesByTag
   const { getHelpArticlesByTag } = await import('@/lib/content');
   const articles = await getHelpArticlesByTag(tag);
+  const sectionTitles = new Map(
+    await Promise.all(articles.map(async (a) => [a.section, await getHelpSectionTitle(a.section)] as const)),
+  );
 
   if (articles.length === 0) {
     return (
@@ -181,8 +184,9 @@ async function FilteredHelpArticles({ tag, section }: { tag?: string; section?: 
             <div className="flex items-start gap-3">
               <DocumentTextIcon className="mt-0.5 size-5 flex-shrink-0 text-primary-600" />
               <div className="min-w-0 flex-1">
-                <div className="mb-1 text-xs text-neutral-500 capitalize">
-                  {article.section} {article.subsection && `/ ${article.subsection}`}
+                <div className="mb-1 text-xs text-neutral-500">
+                  {sectionTitles.get(article.section)}{' '}
+                  {article.subsection && <span className="capitalize">/ {article.subsection.replace(/-/g, ' ')}</span>}
                 </div>
                 <h3 className="text-base leading-6 font-medium">
                   <Link href={`/help/${article.slug}`}>

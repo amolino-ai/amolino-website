@@ -1,8 +1,9 @@
+import { CRM_LABELS, getCorePropertiesOpportunities } from '@/lib/demo-data/core-properties'
 import { getOpportunityIndicatorsCopy } from '@/lib/demo-data/opportunity-indicators-copy'
 import { getOpportunityPage, OpportunityPagePiece } from '@/lib/demo-data/opportunity-page'
 import { getOpportunityPageCopy } from '@/lib/demo-data/opportunity-page-copy'
 import { getSampleCompany } from '@/lib/demo-data/sample-company'
-import type { LoadedWidget } from '../InteractiveWidget'
+import type { LoadedWidget, WidgetEntry } from '../InteractiveWidget'
 import { OpportunityPageMap, OpportunityPagePieceMap } from './OpportunityPageMap'
 import type { PieceProps } from './pieces'
 
@@ -24,6 +25,8 @@ async function loadPieceProps(): Promise<PieceProps> {
     page: getOpportunityPage(company, copy.opportunityId),
     copy,
     activityBarsLabel: indicatorsCopy.activityBarsLabel,
+    coreProperties: getCorePropertiesOpportunities(company, [copy.opportunityId])[0]!,
+    crmLabel: CRM_LABELS[company.crm],
   }
 }
 
@@ -42,6 +45,6 @@ async function loadOpportunityPagePieceWidget(piece: OpportunityPagePiece): Prom
 export const OPPORTUNITY_PAGE_PIECE_WIDGETS = Object.fromEntries(
   Object.values(OpportunityPagePiece).map((piece) => [
     `${PIECE_WIDGET_PREFIX}${piece}`,
-    () => loadOpportunityPagePieceWidget(piece),
+    { load: () => loadOpportunityPagePieceWidget(piece) },
   ]),
-) as Record<`${typeof PIECE_WIDGET_PREFIX}${OpportunityPagePiece}`, () => Promise<LoadedWidget>>
+) as Record<`${typeof PIECE_WIDGET_PREFIX}${OpportunityPagePiece}`, WidgetEntry>

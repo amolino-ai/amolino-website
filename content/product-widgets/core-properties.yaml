@@ -1,0 +1,25 @@
+# Website text in the Core properties widget (src/components/product/core-properties/).
+# The frame around it (the Sample data badge) is in interactive-widget.yaml.
+# Labels copied from the app (Core properties, Est. close date, Close date history and so on) live in the components.
+# Each deal's values and close date history come from content/demo-data/sample-company.yaml.
+
+switcherLabel: Sample opportunity
+# The switcher's options, in this order. Each id must be an opportunity in sample-company.yaml with crm_fields
+# and close_date_history.
+opportunities:
+  - id: kestrel-basin-storage-rollout
+    label: Date moved earlier
+  - id: saltbush-consumables-agreement
+    label: Pushed out once
+  - id: mulga-springs-core-yard-fitout
+    label: Pushed out twice
+# Shown under the widget by InteractiveWidget.
+hint: Switch between Amolino and the CRM, then click the close date to see how it has changed.
+# Shown in the details area on wide screens until a reader opens the close date.
+emptyPanel: Click Est. close date to see its history here.
+closePanel: Close details
+# Screen readers get the close date chart as a table.
+chartLabel: Close date history chart
+tableUpdated: Updated on
+tableCloseDate: Close date
+tableChange: Change

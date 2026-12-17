@@ -283,6 +283,38 @@ const timelineItemSchema: z.ZodType<APITimelineItem> = z
   })
   .strict()
 
+/** The CRMs Amolino connects to (the app's primary_crm values, without the internal simulation CRM). */
+export const CRM_PROVIDERS = ['hubspot', 'salesforce'] as const
+export type CrmProvider = (typeof CRM_PROVIDERS)[number]
+
+/** The deal's values in the CRM, which can differ from Amolino's (the app's sales_opportunity.crm_fields). */
+const crmFieldsSchema = z
+  .object({ value: z.number().nonnegative(), expected_close_date: isoDate, pipeline_stage: z.string() })
+  .strict()
+
+/** One change to Amolino's close date (the app's expected_close_date_history entries, with the reason it gives). */
+const amolinoCloseDateChangeSchema = z
+  .object({
+    changed_at: isoDate,
+    close_date: isoDate,
+    reason: z.string(),
+    /** True when Amolino counted this change as the deal being pushed out (a later date on new evidence). */
+    pushed_out: z.boolean().optional(),
+  })
+  .strict()
+
+/** One change to the CRM's close date. The CRM gives no reason. */
+const crmCloseDateChangeSchema = z.object({ changed_at: isoDate, close_date: isoDate }).strict()
+
+const closeDateHistorySchema = z
+  .object({
+    /** Oldest first. The last change is today's date, so it must equal expected_close_date. */
+    amolino: z.array(amolinoCloseDateChangeSchema).nonempty(),
+    /** Oldest first. The last change must equal crm_fields.expected_close_date. */
+    crm: z.array(crmCloseDateChangeSchema).nonempty(),
+  })
+  .strict()
+
 const forecastHistoryEntrySchema = z
   .object({ created_at: isoDate, transition_snapshot: transitionSnapshotSchema })
   .strict()
@@ -320,6 +352,10 @@ const opportunitySchema = z
     past_activity: z.array(z.number().int().nonnegative()).length(PAST_ACTIVITY_DAYS).optional(),
     /** The Activity timeline, newest first. */
     activity: z.array(timelineItemSchema).optional(),
+    /** Amolino's forecast category, named as in the CRM (Core properties, Amolino tab). */
+    forecast_category: z.string().optional(),
+    crm_fields: crmFieldsSchema.optional(),
+    close_date_history: closeDateHistorySchema.optional(),
   })
   .strict()
 
@@ -329,6 +365,8 @@ const sampleCompanySchema = z
       .object({ name: z.string(), description: z.string(), domain: z.string(), currency: z.literal('USD') })
       .strict(),
     as_of: isoDate,
+    /** The CRM the sample company has connected. */
+    crm: z.enum(CRM_PROVIDERS),
     current_quarter: z.string(),
     quarters: z.array(z.object({ label: z.string(), start: isoDate, end: isoDate }).strict()).nonempty(),
     team: z
@@ -378,7 +416,11 @@ const sampleCompanySchema = z
       const mismatch = findHistoryMismatch(opp)
       if (mismatch) fail(path, `${opp.id}: ${mismatch}`)
 
+      if (opp.crm_fields && pipeline && !pipeline.stages.includes(opp.crm_fields.pipeline_stage))
+        fail(path, `${opp.id}: CRM stage "${opp.crm_fields.pipeline_stage}" is not in pipeline "${pipeline.id}"`)
+
       checkHealthHistory(opp, data.as_of, (message) => fail(path, `${opp.id}: ${message}`))
+      checkCloseDateHistory(opp, data.as_of, (message) => fail(path, `${opp.id}: ${message}`))
       checkActivity(opp, data.as_of, (message) => fail(path, `${opp.id}: ${message}`))
     })
   })
@@ -408,6 +450,51 @@ function checkHealthHistory(opp: RawOpportunity, asOf: string, fail: (message: s
         `forecast_history sets health to ${healthTo} on ${entry.created_at}, but health_history has no matching point`,
       )
     }
+  }
+}
+
+/**
+ * Close date histories must run oldest first up to as_of and end at today's dates; Amolino's must count as many
+ * pushes as pushed_out, and include every close date change in forecast_history.
+ */
+function checkCloseDateHistory(opp: RawOpportunity, asOf: string, fail: (message: string) => void): void {
+  const history = opp.close_date_history
+  if (!history) return
+  if (!opp.crm_fields) fail('close_date_history needs crm_fields, for the CRM history to end at')
+
+  for (const [source, changes] of Object.entries(history)) {
+    changes.forEach((change, index) => {
+      if (change.changed_at > asOf) fail(`close_date_history.${source} change dated after as_of (${change.changed_at})`)
+      if (index > 0 && change.changed_at <= changes[index - 1]!.changed_at)
+        fail(`close_date_history.${source} must be oldest first, one change a day`)
+    })
+  }
+
+  const amolino = history.amolino
+  if (amolino[amolino.length - 1]!.close_date !== opp.expected_close_date)
+    fail(`the last Amolino close date change must equal expected_close_date (${opp.expected_close_date})`)
+  const crm = history.crm
+  if (opp.crm_fields && crm[crm.length - 1]!.close_date !== opp.crm_fields.expected_close_date)
+    fail(`the last CRM close date change must equal crm_fields.expected_close_date`)
+
+  amolino.forEach((change, index) => {
+    if (!change.pushed_out) return
+    const previous = amolino[index - 1]
+    if (!previous || change.close_date <= previous.close_date)
+      fail(`close date change on ${change.changed_at} is marked pushed_out but doesn't move the date later`)
+  })
+  const pushes = amolino.filter((change) => change.pushed_out).length
+  if (pushes !== opp.pushed_out)
+    fail(`close_date_history has ${pushes} pushed-out changes, but pushed_out is ${opp.pushed_out}`)
+
+  for (const entry of opp.forecast_history ?? []) {
+    const closeDate = entry.transition_snapshot.expected_close_date
+    if (!closeDate?.to) continue
+    const index = amolino.findIndex((change) => change.changed_at === entry.created_at)
+    if (index < 0 || amolino[index]!.close_date !== closeDate.to || amolino[index - 1]?.close_date !== closeDate.from)
+      fail(
+        `forecast_history moves the close date on ${entry.created_at}, but close_date_history has no matching change`,
+      )
   }
 }
 

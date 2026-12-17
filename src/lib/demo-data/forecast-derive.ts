@@ -14,7 +14,7 @@ import type { ForecastHistoryEntry, SampleCompany, SampleOpportunity } from './s
 
 /** The "last 7 days" delta shown next to the forecast. */
 export const FORECAST_DELTA_DAYS = 7
-const MS_PER_DAY = 24 * 60 * 60 * 1000
+export const MS_PER_DAY = 24 * 60 * 60 * 1000
 
 /** States that count toward the forecast total (booked + expected + vulnerable). */
 const FORECAST_TOTAL_STATES: ReadonlySet<ForecastState> = new Set(FORECAST_CHART_BACKEND_MAP[ForecastChartKey.FORECAST])
@@ -78,6 +78,11 @@ export function getOpportunitySnapshot(opp: SampleOpportunity, date: string): Op
 
 export function addDays(date: string, days: number): string {
   return new Date(Date.parse(`${date}T00:00:00Z`) + days * MS_PER_DAY).toISOString().slice(0, 10)
+}
+
+/** Whole days from one YYYY-MM-DD date to another: positive when `to` is later. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / MS_PER_DAY)
 }
 
 interface ForecastScope {

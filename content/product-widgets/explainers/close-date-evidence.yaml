@@ -1,0 +1,99 @@
+# The "What counts as evidence?" explainer: messages on a deal, and what Amolino does with each one's dates.
+# Shown by <InteractiveWidget name="explainer-close-date-evidence" />. The widget is src/components/product/explainer/.
+# These follow Amolino's close date rules: buyer timelines, approval and budget schedules and quote expiry count;
+# delivery dates, hopes and messages with no new information don't.
+
+# Sets the scene above the messages.
+intro: >-
+  Amolino's estimate for this deal is December 18, from how long deals usually take, because no one has
+  mentioned a date yet. Here's what it would do with each of these messages.
+listLabel: Messages on the deal
+emptyText: Choose a message to see what Amolino does with it.
+closeLabel: Close
+# Shown under the widget by InteractiveWidget.
+hint: Click a message to see whether Amolino uses it, and what it does to the close date.
+
+items:
+  - id: board-sign-off
+    source: Email from the buyer
+    text: Our board signs off capital spending on 14 November. Once that's through we can place the order the same week.
+    verdict:
+      tone: used
+      label: Counts as evidence
+    facts:
+      - label: New close date
+        value: November 20, 2026
+      - label: Counts as
+        value: A refinement
+    explanation: >-
+      The buyer has described their own approval schedule, and the order follows it. Amolino moves the date to the
+      end of that week. Moving the date earlier on new evidence is a refinement, not a warning sign.
+
+  - id: quote-valid
+    source: Quote sent on October 21
+    text: Prices in this quote are valid for 30 days.
+    verdict:
+      tone: used
+      label: Counts as evidence
+    facts:
+      - label: New close date
+        value: November 30, 2026
+      - label: Counts as
+        value: A refinement
+    explanation: >-
+      The quote expires on November 20, and buyers usually sign before prices change. Amolino uses the end of the
+      month the quote expires in.
+
+  - id: approval-slipped
+    source: Call with the buyer
+    text: Finance has moved our approval to the January board meeting on the 19th, so nothing can be signed before then.
+    verdict:
+      tone: used
+      label: Counts as evidence
+    facts:
+      - label: New close date
+        value: January 22, 2027
+      - label: Counts as
+        value: Pushed out
+    explanation: >-
+      The buyer has given a new, later approval date. A later date backed by new evidence counts as the deal being
+      pushed out, and deals that keep getting pushed are less likely to close.
+
+  - id: delivery-date
+    source: Purchase order draft
+    text: 'Required by: 3 December'
+    verdict:
+      tone: ignored
+      label: Not used
+    facts:
+      - label: Close date
+        value: Stays December 18
+    explanation: >-
+      A delivery date says when the buyer needs the goods, not when they'll sign. Amolino ignores required-by and
+      deliver-by dates.
+
+  - id: hoping
+    source: Email from the buyer
+    text: We're hoping to wrap this up before the holidays.
+    verdict:
+      tone: ignored
+      label: Not used
+    facts:
+      - label: Close date
+        value: Stays December 18
+    explanation: >-
+      A hope isn't a schedule. Amolino waits for a date tied to something concrete, like an approval meeting, a
+      budget cycle or a go-live.
+
+  - id: checking-in
+    source: Email from your rep
+    text: Just checking in. Any update on your side?
+    verdict:
+      tone: ignored
+      label: Not used
+    facts:
+      - label: Close date
+        value: Stays December 18
+    explanation: >-
+      There's no date and nothing new about the buyer's plans. The day an email was sent doesn't count unless the
+      email records a decision.

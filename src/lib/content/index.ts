@@ -148,6 +148,7 @@ export {
   getAllHelpArticles,
   getHelpArticle,
   getHelpArticleContent,
+  getHelpSectionTitle,
   getHelpSections,
   getHelpArticlesBySection,
   getHelpArticlesByTag,
