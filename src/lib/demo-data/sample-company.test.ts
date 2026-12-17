@@ -88,6 +88,39 @@ describe('sample company data', () => {
     const edited = withFirstOpportunity((opp) => (opp.activity = [...(opp.activity as unknown[])].reverse()))
     expect(() => parseSampleCompany(edited)).toThrow(/activity must be newest first/)
   })
+
+  // The first opportunity (Kestrel) has a close date history with no pushes.
+  type CloseDateHistory = { amolino: { close_date: string; pushed_out?: boolean }[]; crm: { close_date: string }[] }
+
+  it("rejects an Amolino close date history that doesn't end at expected_close_date", () => {
+    const edited = withFirstOpportunity((opp) => {
+      const history = opp.close_date_history as CloseDateHistory
+      history.amolino.at(-1)!.close_date = '2027-01-15'
+    })
+    expect(() => parseSampleCompany(edited)).toThrow(/last Amolino close date change must equal expected_close_date/)
+  })
+
+  it("rejects a CRM close date history that doesn't end at the CRM's close date", () => {
+    const edited = withFirstOpportunity((opp) => {
+      const history = opp.close_date_history as CloseDateHistory
+      history.crm.at(-1)!.close_date = '2027-01-15'
+    })
+    expect(() => parseSampleCompany(edited)).toThrow(/last CRM close date change/)
+  })
+
+  it('rejects a history whose pushes disagree with pushed_out', () => {
+    const edited = withFirstOpportunity((opp) => (opp.pushed_out = 1))
+    expect(() => parseSampleCompany(edited)).toThrow(/0 pushed-out changes, but pushed_out is 1/)
+  })
+
+  it("rejects a push that doesn't move the date later", () => {
+    const edited = withFirstOpportunity((opp) => {
+      const history = opp.close_date_history as CloseDateHistory
+      history.amolino.at(-1)!.pushed_out = true
+      opp.pushed_out = 1
+    })
+    expect(() => parseSampleCompany(edited)).toThrow(/marked pushed_out but doesn't move the date later/)
+  })
 })
 
 describe('forecast history', () => {

@@ -1,0 +1,103 @@
+---
+title: "Estimate when an opportunity will close, independently of your team's forecast"
+excerpt: "Find Amolino's own close date for any opportunity, see how it has changed, and check it against what your team entered in the CRM."
+seoTitle: 'Get an Independent Close Date Estimate for Any Deal'
+seoDescription: "Find AmolinoAI's own estimate of when an opportunity will close, worked out from emails and meetings, and compare it with the close date your team entered in the CRM."
+publishedAt: '2026-12-17'
+lastUpdated: '2026-12-17'
+order: 1
+tags: ['how-do-i', 'close-date', 'forecast', 'opportunity-details']
+---
+
+The close dates in your CRM are the ones your reps entered. Amolino keeps its own estimate for every opportunity, worked out from the deal's emails, meetings and files rather than typed in by hand. Use it to sanity-check a rep's date, or to spot deals that are quietly slipping.
+
+## Find Amolino's estimate
+
+1. Open the opportunity. See [Opening an opportunity](/help/pages/opportunity-details#opening-an-opportunity).
+2. In the **Details** column, find **Core properties**. The **Amolino** tab is selected, and **Est. close date** is Amolino's estimate.
+3. To see the date your team entered, select the tab with your CRM's name (**HubSpot** or **Salesforce**) next to **Amolino**. The tab appears when your CRM is connected.
+
+If the two dates differ, that difference is worth a conversation with the deal's owner.
+
+Try it on a sample deal below. Switch between **Amolino** and **HubSpot** to compare the two dates, then click the close date to see how it has changed.
+
+<InteractiveWidget name="core-properties" />
+
+## See how the estimate has changed
+
+Click **Est. close date** to open **Close date history**. At the top:
+
+| Figure | What it shows |
+| ------ | ------------- |
+| **Original close** | The first close date on record for the deal. |
+| **Current close** | The close date now. |
+| **Net slip** | How far the close date has moved since the original date. |
+| **Revisions** | How many times the date has changed. Not shown on phones. |
+
+Below the figures:
+
+- **The chart** plots each change. Changes are marked as **Pushed-out** (later) or **Pulled-in** (earlier). Tick **Trend line** to see the overall direction.
+- **The switch above the chart** moves between Amolino's history and your CRM's, so you can compare how each date has moved. It's unavailable when one of them has no history yet.
+- **The list of changes** shows who made each change. For Amolino's changes, it also shows the reason, such as a delay the buyer mentioned in an email.
+
+Here's the history open for a sample deal. Point at a dot on the chart to see that change, and pick a different deal to see a date that was pushed out.
+
+<InteractiveWidget name="core-properties" open="close-date-history" />
+
+## Check whether the date is realistic
+
+A close date is only useful if the deal can make it. Open the deal's **Health** indicator: the banner at the top compares health with the close date and tells you whether the deal is **on track**, **likely to miss** or has **missed** it. See [The close-date banner](/help/pages/opportunity-details/health-indicators#the-close-date-banner).
+
+Switch between the sample deals below to see each banner.
+
+<InteractiveWidget name="opportunity-indicators" open="health" />
+
+## Do it across all your deals
+
+The opportunity list on the Forecast dashboard gives you the same independent view for every deal at once:
+
+- The **Amolino forecast** column shows whether Amolino expects each deal to close this quarter, such as **Confident** or **Unlikely**. See [Forecast categories](/help/pages/dashboard/forecast/understanding-the-forecast-chart#forecast-categories).
+- Filter by **CRM forecast** and **Amolino forecast** together to find deals where your team and Amolino disagree. For example, a deal a rep marked **Commit** that Amolino rates **Unlikely**.
+- Use the **Pushed** filter to find deals whose close date keeps moving.
+
+See [Opportunities and filters](/help/pages/dashboard/forecast/opportunities-and-filters) for how to filter and sort the list.
+
+## How Amolino arrives at its date
+
+Amolino re-estimates the close date every time a new conversation is added to the deal.
+
+**What counts as evidence.** Amolino looks for dates the buyer is working towards, such as:
+
+- decision timelines the buyer has stated
+- procurement, legal, security or approval schedules
+- contract renewal or expiry dates
+- implementation or go-live deadlines
+- budget cycles
+- quote or proposal expiry dates
+
+A quote that expires at the end of a month is a hard limit, because the deal has to close by then or be renegotiated. Amolino uses the end of that month.
+
+**What doesn't count.** Amolino ignores weak signals and dates that aren't about the decision:
+
+- routine follow-ups, meeting invitations and general interest
+- delivery dates and "required by" dates, which are about when goods arrive, not when the buyer decides
+- the date an email was sent. The exception is an email that records the decision itself, such as the buyer accepting, rejecting or awarding the contract.
+
+To see what this means in practice, click each message below.
+
+<InteractiveWidget name="explainer-close-date-evidence" />
+
+**When there's no evidence yet.** For a new deal with no stated dates, Amolino starts from how long deals usually take in that pipeline at your company, counted from when the opportunity was created. As soon as a conversation gives a real date, that date takes over.
+
+**When the date moves.** Amolino keeps its estimate until a conversation gives a concrete reason to change it, and records the reason when it does. It also tells two kinds of change apart:
+
+- a later date backed by concrete new evidence, such as a delay the buyer announced, a stalled approval or a rescheduled milestone, counts as the deal being **pushed out**
+- any other change, such as an earlier date or a small re-estimate, is only a refinement, and doesn't count against the deal
+
+For more on how Amolino builds its view of a deal, see [How Amolino tracks sales opportunities](/help/concepts/how-amolino-tracks-sales-opportunities).
+
+## Next steps
+
+- [Opportunity details overview](/help/pages/opportunity-details)
+- [How Amolino tracks sales opportunities](/help/concepts/how-amolino-tracks-sales-opportunities)
+- [Health indicators](/help/pages/opportunity-details/health-indicators)

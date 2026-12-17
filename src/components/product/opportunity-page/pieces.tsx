@@ -4,7 +4,8 @@ import {
   INDICATOR_ROW_TARGET_CLASS,
 } from '@/components/product/opportunity-indicators/indicator-row-display'
 import { APP_LABELS, INDICATOR_ORDER } from '@/components/product/opportunity-indicators/labels'
-import { formatCurrency, formatDate } from '@/lib/demo-data/format'
+import { DataSource, type CorePropertiesOpportunity } from '@/lib/demo-data/core-properties'
+import { formatDate } from '@/lib/demo-data/format'
 import { OpportunityPagePiece, type OpportunityPage } from '@/lib/demo-data/opportunity-page'
 import type { OpportunityPageCopy } from '@/lib/demo-data/opportunity-page-copy'
 import {
@@ -27,6 +28,7 @@ import {
 } from '@heroicons/react/20/solid'
 import { clsx } from 'clsx'
 import type { JSX } from 'react'
+import { CorePropertiesDisplay } from '../core-properties/CorePropertiesDisplay'
 import { PAGE_LABELS } from './labels'
 import {
   DetailsSection,
@@ -52,6 +54,9 @@ export interface PieceProps {
   copy: OpportunityPageCopy
   /** Screen-reader text for the Activity row's bars, from the Indicators widget's text. */
   activityBarsLabel: string
+  coreProperties: CorePropertiesOpportunity
+  /** The CRM tab's label in Core properties. */
+  crmLabel: string
 }
 
 /** The page title, the previous/next opportunity picker, Mark as and ⋮ (OpportunityDetailsHeader, ManageOpportunity). */
@@ -131,20 +136,13 @@ function IndicatorsPiece({ page, activityBarsLabel }: PieceProps) {
 }
 
 /** Details/CorePropertiesContent. */
-function CorePropertiesPiece({ page, copy }: PieceProps) {
+function CorePropertiesPiece({ coreProperties, crmLabel }: PieceProps) {
   return (
-    <DetailsSection label={PAGE_LABELS.sections.coreProperties}>
-      <span className="flex justify-center rounded-md py-1 text-xs font-medium text-neutral-700 ring-1 ring-neutral-200">
-        {PAGE_LABELS.amolinoSource}
-      </span>
-      <Properties
-        rows={[
-          [PAGE_LABELS.value, formatCurrency(page.value)],
-          [PAGE_LABELS.estCloseDate, formatDate(page.closeDate, 'mediumDate')],
-          [PAGE_LABELS.forecastCategory, copy.forecastCategory],
-        ]}
-      />
-    </DetailsSection>
+    <CorePropertiesDisplay
+      activeSource={DataSource.Amolino}
+      properties={coreProperties.sources[DataSource.Amolino]}
+      crmLabel={crmLabel}
+    />
   )
 }
 

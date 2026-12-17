@@ -4,7 +4,13 @@ import { Link } from '@/components/Link';
 import * as mdxComponents from '@/components/Mdx';
 import { Screenshot } from '@/components/Screenshot';
 import { Heading, Lead, Subheading } from '@/components/Text';
-import { getHelpArticle, getHelpArticleContent, getAllHelpArticles, getHelpArticlesBySection } from '@/lib/content';
+import {
+  getHelpArticle,
+  getHelpArticleContent,
+  getAllHelpArticles,
+  getHelpArticlesBySection,
+  getHelpSectionTitle,
+} from '@/lib/content';
 import type { HelpArticle } from '@/lib/content/types';
 import { 
   ChevronRightIcon,
@@ -64,6 +70,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 interface BreadcrumbItem {
   label: string;
   href?: string;
+  /** Folder names are lower case, so they're shown capitalised; the section's display name is shown as written. */
+  capitalize: boolean;
 }
 
 /**
@@ -74,14 +82,15 @@ interface BreadcrumbItem {
 async function getBreadcrumbItems(article: HelpArticle): Promise<BreadcrumbItem[]> {
   const folders = article.slug.split('/').slice(0, -1);
   const articleSlugs = new Set((await getAllHelpArticles()).map((a) => a.slug));
+  const sectionTitle = await getHelpSectionTitle(article.section);
 
   return folders.map((folder, index) => {
-    const label = folder.replace(/-/g, ' ');
     if (index === 0) {
-      return { label, href: `/help?section=${folder}` };
+      return { label: sectionTitle, href: `/help?section=${folder}`, capitalize: false };
     }
+    const label = folder.replace(/-/g, ' ');
     const folderPath = folders.slice(0, index + 1).join('/');
-    return { label, href: articleSlugs.has(folderPath) ? `/help/${folderPath}` : undefined };
+    return { label, href: articleSlugs.has(folderPath) ? `/help/${folderPath}` : undefined, capitalize: true };
   });
 }
 
@@ -97,11 +106,14 @@ async function Breadcrumb({ article }: { article: HelpArticle }) {
         <Fragment key={item.label}>
           <ChevronRightIcon className="size-4 text-neutral-400" />
           {item.href ? (
-            <Link href={item.href} className="hover:text-neutral-900 transition-colors capitalize">
+            <Link
+              href={item.href}
+              className={clsx('hover:text-neutral-900 transition-colors', item.capitalize && 'capitalize')}
+            >
               {item.label}
             </Link>
           ) : (
-            <span className="capitalize">{item.label}</span>
+            <span className={clsx(item.capitalize && 'capitalize')}>{item.label}</span>
           )}
         </Fragment>
       ))}
@@ -254,6 +266,7 @@ export default async function HelpArticlePage({ params }: Props) {
   }
   
   const crumbs = await getBreadcrumbItems(article);
+  const sectionTitle = await getHelpSectionTitle(article.section);
   const jsonLd = articleJsonLd({
     type: 'TechArticle',
     path: `/help/${slug}`,
@@ -299,9 +312,9 @@ export default async function HelpArticlePage({ params }: Props) {
                     <span>Section:</span>
                     <Link 
                       href={`/help?section=${article.section}`}
-                      className="font-medium text-primary-600 hover:text-primary-800 capitalize"
+                      className="font-medium text-primary-600 hover:text-primary-800"
                     >
-                      {article.section}
+                      {sectionTitle}
                     </Link>
                   </div>
                 </div>

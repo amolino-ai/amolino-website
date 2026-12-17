@@ -120,8 +120,7 @@ export function countSources(timeline: readonly APITimelineItem[]): SourceCounts
 export interface OpportunityPage {
   /** The Indicators section, built the same way as the Health indicators widget. */
   indicators: IndicatorOpportunity
-  value: number
-  closeDate: string
+  // Core properties come from core-properties.ts, shared with the Core properties widget.
   ownerName: string
   pipelineName: string
   products: string[]
@@ -152,8 +151,6 @@ export function getOpportunityPage(company: SampleCompany, id: string): Opportun
 
   return {
     indicators: indicators!,
-    value: opp.value,
-    closeDate: opp.expected_close_date,
     ownerName: owner.name,
     pipelineName: pipeline.name,
     products: opp.products ?? [],

@@ -22,12 +22,7 @@ export const PAGE_LABELS = {
     activityDetails: 'Activity details',
     channelPartners: 'Channel partners',
   },
-  /** Details/CorePropertiesContent/CorePropertiesContent.tsx: the data source tab */
-  amolinoSource: 'Amolino',
-  /** Details/CorePropertiesContent/CorePropertiesBlock/CorePropertiesBlock.tsx */
-  value: 'Value',
-  estCloseDate: 'Est. close date',
-  forecastCategory: 'Forecast category',
+  // Core properties' own labels are in core-properties/labels.ts.
   /** Details/MetaContent/MetaContent.tsx */
   owner: 'Owner',
   pipeline: 'Pipeline',

@@ -1,0 +1,3 @@
+# Display names for help sections: the top-level folders in content/help.
+# A section that isn't listed is shown as its folder name with a capital first letter (e.g. concepts -> Concepts).
+how-do-i: How do I...?

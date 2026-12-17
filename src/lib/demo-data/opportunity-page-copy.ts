@@ -26,7 +26,6 @@ const opportunityPageCopySchema = z
       z.nativeEnum(OpportunityPagePiece),
       z.object({ href: z.string().startsWith(HELP_PATH_PREFIX), label: z.string() }).strict(),
     ),
-    forecastCategory: z.string(),
     summary: z.string(),
     closingStrategies: z.array(z.string()).nonempty(),
     actionPlan: z

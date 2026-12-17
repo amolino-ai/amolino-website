@@ -1,5 +1,25 @@
-import { getContentFromPath, getMDXContent, getSingleContent, HELP_PATH } from './loaders';
+import { cache } from 'react';
+import { z } from 'zod';
+import { getContentFromPath, getMDXContent, getSingleContent, HELP_PATH, loadYAML } from './loaders';
 import type { HelpArticle, HelpSection, FrontmatterData } from './types';
+
+const HELP_SECTION_TITLES_FILE = 'help/sections.yaml';
+const helpSectionTitlesSchema = z.record(z.string(), z.string().min(1));
+
+/** Display names for help sections that need more than a capitalised folder name, from content/help/sections.yaml. */
+const getHelpSectionTitles = cache(async (): Promise<Record<string, string>> => {
+  const result = helpSectionTitlesSchema.safeParse(await loadYAML<unknown>(HELP_SECTION_TITLES_FILE));
+  if (!result.success) {
+    throw new Error(`Invalid help section names in content/${HELP_SECTION_TITLES_FILE}: ${result.error.message}`);
+  }
+  return result.data;
+});
+
+/** A help section's display name: its entry in content/help/sections.yaml, or its folder name capitalised. */
+export async function getHelpSectionTitle(section: string): Promise<string> {
+  const titles = await getHelpSectionTitles();
+  return titles[section] ?? section.charAt(0).toUpperCase() + section.slice(1);
+}
 
 const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle => {
   // Extract section and subsection from slug path
@@ -58,9 +78,9 @@ export async function getHelpSections(): Promise<HelpSection[]> {
   });
 
   // Convert to HelpSection array
-  return Array.from(sectionsMap.entries())
-    .map(([slug, articles]) => ({
-      title: slug.charAt(0).toUpperCase() + slug.slice(1), // Capitalize first letter
+  const sections = await Promise.all(
+    Array.from(sectionsMap.entries()).map(async ([slug, articles]) => ({
+      title: await getHelpSectionTitle(slug),
       slug,
       articles: articles.sort((a, b) => {
         if (a.order !== b.order) {
@@ -68,8 +88,9 @@ export async function getHelpSections(): Promise<HelpSection[]> {
         }
         return a.title.localeCompare(b.title);
       }),
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title));
+    })),
+  );
+  return sections.sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export async function getHelpArticlesBySection(section: string): Promise<HelpArticle[]> {
