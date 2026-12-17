@@ -1,0 +1,118 @@
+---
+title: 'How Amolino tracks sales opportunities'
+excerpt: 'How Amolino builds its own picture of every deal from your conversations, and how that picture sits alongside your CRM.'
+seoTitle: 'How AmolinoAI Tracks Sales Opportunities'
+seoDescription: 'How AmolinoAI reads emails, meetings, messages and files, matches each one to the right deal, updates health and next steps, and works alongside your CRM.'
+publishedAt: '2026-12-17'
+lastUpdated: '2026-12-17'
+order: 1
+tags: ['concepts', 'opportunities', 'crm']
+---
+
+Your CRM holds what your team types into it. Amolino builds its own picture of every deal from the conversations themselves: the emails, meetings, messages and files where the deal actually happens. This page explains how that works and why Amolino's view of a deal can differ from your CRM's.
+
+## The short version
+
+Every time something new comes in, Amolino does four things:
+
+1. **Reads it.** Amolino works out who is involved, which companies and products are mentioned, and what was said or agreed.
+2. **Finds the deal it belongs to.** It matches the conversation to the right opportunity, even when company names are written in different ways.
+3. **Updates the deal.** It refreshes everything it knows about that opportunity: the summary, the people, next steps, risks, its own estimates of value and close date, and health.
+4. **Compares with your CRM.** It keeps its view next to the values in your CRM, so you can see where they disagree.
+
+The rest of this page goes through each step.
+
+## What Amolino reads
+
+Amolino reads conversations from the accounts your team connects:
+
+- **Emails** in your team's Google or Microsoft mailboxes.
+- **Meetings**, from their recordings, which Amolino turns into transcripts.
+- **Slack messages.**
+- **Files** your team uploads, such as proposals and quotes.
+
+Not everything in a mailbox is about a sale. Amolino first checks whether a conversation is about selling something, and sets aside the rest, such as newsletters and automated notifications.
+
+## How Amolino reads a conversation
+
+For each conversation, Amolino builds a small map of who and what it's about.
+
+**What was said.** Amolino boils each email down to its key points, keeping names, dates and commitments, so that what matters isn't lost in long threads and signatures. For meetings, it also notes what each person contributed and how long they spoke.
+
+**Who is involved.** It identifies each person in the conversation, which company they work for, whether they're on your side or the customer's, and how central they are to this conversation. Someone who leads a meeting counts for more than someone copied on an email.
+
+**Who is selling what to whom.** Most important of all, it works out the relationships between the companies and products mentioned. Amolino calls this the deal's **sales chain**:
+
+- the **end customer**, who is buying
+- the **products** being sold
+- any **manufacturer**, **distributor** or **reseller** in between, including your own company
+
+For example, take an email saying "Coastline Safety asked us to quote calico sample bags for all of Saltbush Civil's sites". From it, Amolino learns that Saltbush Civil is the customer, Coastline Safety is a distributor and calico sample bags are the product.
+
+## How Amolino finds the right deal
+
+A conversation is only useful once it's attached to the right opportunity. Amolino matches it in three stages.
+
+1. **Collect clues.** Amolino gathers every clue the conversation offers about which companies it involves: the companies named in it, the relationships it found, and the email domains of the people taking part. An email from someone at `@saltbushcm.example` points to Saltbush Civil even if the company is never named. Your own company is left out, since it's part of every deal.
+2. **Shortlist candidates.** It finds the open opportunities that involve any of those companies, then ranks them by how many clues they match and how strong those clues are. A company named as the buyer is a stronger clue than one mentioned in passing.
+3. **Judge each candidate.** An AI model reads the conversation alongside each opportunity on the shortlist and judges how relevant it really is. The conversation is added to every opportunity that clears the bar.
+
+This approach copes with the messy company records most CRMs build up over time. If the same customer appears as "ACME Inc" and "ACME Inc (Australia)", the email domains and the AI's judgement let Amolino see that they're the same business.
+
+A conversation can belong to more than one opportunity. For example, a meeting with a customer might cover two separate deals.
+
+## What Amolino learns from each conversation
+
+When a conversation is added to an opportunity, Amolino reads it together with what it already knew about the deal. That's how it notices what changed rather than starting from scratch each time. It updates:
+
+| What | How it's kept up to date |
+| ---- | ------------------------ |
+| **Summary and timeline** | The story of the deal so far, and a dated list of what happened. |
+| **Activity** | When the deal was last active, and how many messages went back and forth with the customer. |
+| **People** | Everyone involved, their role in the deal (for example, decision maker or champion) and how positive they seem about it. |
+| **MEDDPICC and BANT** | The evidence for each qualification criterion, such as who the economic buyer is or whether there's a budget, and which ones are at risk. |
+| **Next steps** | What you and the customer have agreed to do, by when, and whether it's done. |
+| **Competitors** | Other vendors in the deal, with what they're offering. |
+| **Blockers** | Problems standing in the way of the deal, such as a spending freeze or a missing approval. |
+| **Value, close date and stage** | Amolino's own estimates, each with the reason behind it and the conversations it came from. |
+| **Weekly highlights** | The most important good and bad news from the past week. |
+
+Amolino distinguishes between a close date that moves because of genuinely new information and one it simply estimated more precisely. Only the first counts as the deal being **pushed out**. A deal that keeps getting pushed is a warning sign. A refined estimate isn't.
+
+## How health is worked out
+
+**Health** is Amolino's estimate of how likely a deal is to close won by its expected close date. Amolino combines two things to work it out:
+
+- a model trained on how sales deals typically progress, which recognises the patterns of deals that go on to win or lose
+- an AI reading of this deal's conversations, which also explains the result as the reasons you see in the deal's Health panel
+
+Three points about health surprise people:
+
+- **New deals start healthy.** Health deliberately ignores how often your team usually wins, so a new deal isn't marked down because of past results. It falls only when the deal itself shows warning signs.
+- **Silence counts.** Health is updated with every new conversation, and also regularly in between. As the close date gets closer with no progress, health drops even if nothing new has been said.
+- **Your forecast does use your win rate.** To estimate what you'll actually close, the forecast combines each deal's health with your team's historical win rate.
+
+See [Health indicators](/help/pages/opportunity-details/health-indicators) for how health appears on an opportunity, and [Understanding the forecast chart](/help/pages/dashboard/forecast/understanding-the-forecast-chart) for how deals add up to your forecast.
+
+## Working with your CRM
+
+Amolino works alongside HubSpot or Salesforce rather than replacing them.
+
+**Two views, side by side.** For every opportunity, Amolino keeps its own value, close date and stage, and also the values in your CRM. You can compare them in **Core properties** on the opportunity's page. Where the two disagree is often the most useful thing to know. For example, the CRM might still show a March close while the customer has just said their budget is frozen until the new financial year.
+
+**Who decides what.**
+
+- Your **CRM decides when a deal closes**. When a deal is marked closed won or closed lost there, or reopened, Amolino follows.
+- While a deal is open, **Amolino moves it through the stages** based on what's happening in the conversations. Your CRM's own stage stays visible next to it.
+
+**Linking deals.** Amolino links each opportunity to its deal in your CRM: by the deal's CRM record once they're linked, and before that by the customer.
+
+**What Amolino writes back.** Amolino adds its summary and timeline to the deal in your CRM, so people who work in the CRM can see what Amolino found without leaving it.
+
+**Staying in step.** Amolino syncs with your CRM regularly, so changes your team makes there show up in Amolino too.
+
+## Next steps
+
+- [Opportunity details overview](/help/pages/opportunity-details): where everything Amolino learns appears on an opportunity's page
+- [Health indicators](/help/pages/opportunity-details/health-indicators)
+- [Understanding the forecast chart](/help/pages/dashboard/forecast/understanding-the-forecast-chart)
