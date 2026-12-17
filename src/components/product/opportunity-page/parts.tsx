@@ -1,7 +1,5 @@
-import { Link } from '@/components/Link'
 import type { MEDDPICCFieldKey } from '@/lib/demo-data/app-types.generated'
 import type { OpportunityPage } from '@/lib/demo-data/opportunity-page'
-import type { SectionLink } from '@/lib/demo-data/opportunity-page-copy'
 import {
   ArrowRightIcon,
   ChevronDownIcon,
@@ -14,45 +12,14 @@ import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
 import { MEDDPICC_LETTERS, MEDDPICC_NAMES, PAGE_LABELS, QUALIFICATION_STYLES } from './labels'
 
-/** Building blocks the opportunity page wireframe's columns share (see columns.tsx). */
+/** Building blocks the opportunity page wireframe's pieces share (see pieces.tsx). */
 
 type HeroIcon = typeof DocumentIcon
 
-/** One column of the Compass tab, drawn as its own card: its title, then its sections (CompassTab/CompassTab.tsx). */
-export function ColumnCard({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="min-w-0 overflow-hidden rounded-lg bg-white text-neutral-900 ring-1 ring-neutral-200">
-      <p className="border-b border-neutral-200 px-4 py-2.5 text-base font-semibold">{title}</p>
-      <div className="flex flex-col gap-5 p-4">{children}</div>
-    </div>
-  )
-}
-
-/**
- * A part of the page. When it has a help page, it is highlighted and ends with a link to that page, so readers
- * can see at a glance which parts they can learn more about.
- */
-export function Block({ link, className, children }: { link?: SectionLink; className?: string; children: ReactNode }) {
-  return (
-    <div className={clsx(link && '-m-2 rounded-lg bg-primary-50/60 p-2 ring-1 ring-primary-200', className)}>
-      {children}
-      {link && (
-        <Link
-          href={link.href}
-          className="mt-3 inline-flex items-center gap-1 rounded text-xs font-medium text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-primary-500"
-        >
-          {link.label}
-          <ArrowRightIcon aria-hidden="true" className="size-3.5" />
-        </Link>
-      )}
-    </div>
-  )
-}
-
 /** A Details section's header: its name in capitals, a collapse arrow and a drag handle (Details/SortableSection). */
-export function DetailsSection({ label, link, children }: { label: string; link?: SectionLink; children: ReactNode }) {
+export function DetailsSection({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Block link={link}>
+    <>
       <div className="flex items-center gap-2 text-neutral-600">
         <span className="text-xs font-semibold tracking-wide uppercase">{label}</span>
         <ChevronUpIcon aria-hidden="true" className="size-4" />
@@ -60,7 +27,7 @@ export function DetailsSection({ label, link, children }: { label: string; link?
         <EllipsisVerticalIcon aria-hidden="true" className="size-4 text-neutral-400" />
       </div>
       <div className="mt-3 flex flex-col gap-3">{children}</div>
-    </Block>
+    </>
   )
 }
 
@@ -98,16 +65,16 @@ export function SourceCount({ icon: Icon, count }: { icon: HeroIcon; count: numb
 }
 
 /** A Feed entry: its title, then text cut to a few lines with "Read more" (Feed/Summary, Health, Qualifications). */
-export function FeedItem({ title, link, children }: { title: string; link?: SectionLink; children: ReactNode }) {
+export function FeedItem({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Block link={link}>
+    <>
       <p className="text-sm text-neutral-600">{title}</p>
       <p className="mt-1.5 line-clamp-4 text-sm">{children}</p>
       <p className="mt-1 flex items-center justify-end gap-1 text-xs font-medium text-primary-700">
         {PAGE_LABELS.readMore}
         <ChevronDownIcon aria-hidden="true" className="size-3.5" />
       </p>
-    </Block>
+    </>
   )
 }
 

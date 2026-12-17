@@ -7,6 +7,12 @@ import { QualificationStatus } from '@/lib/demo-data/opportunity-page'
  * website-only text live in content/product-widgets/opportunity-page.yaml.
  */
 export const PAGE_LABELS = {
+  /** OpportunityDetailsHeader/OpportunityPrevNextPicker/OpportunityPrevNextPicker.tsx */
+  opportunities: 'Opportunities',
+  /** OpportunityDetails.tsx: tabs */
+  tabs: { compass: 'Compass', strategies: 'Strategies', people: 'People' },
+  /** ManageOpportunity/ManageOpportunity.tsx */
+  markAs: 'Mark as',
   /** CompassTab/CompassTab.tsx: column titles */
   columns: { details: 'Details', feed: 'Feed', playbook: 'Playbook' },
   /** CompassTab/Details/Details.tsx: section labels (shown in capitals). Indicators comes from the Indicators widget. */

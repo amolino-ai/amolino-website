@@ -1,5 +1,6 @@
 /**
- * Data for the Opportunity details overview: a labelled wireframe of the app's opportunity page (Compass tab).
+ * Data for the Opportunity details overview: a labelled wireframe of the app's opportunity page (Compass tab),
+ * drawn as separate pieces.
  * Pure and client-safe: it takes the loaded sample company and returns plain data.
  */
 import type { APITimelineItem, MEDDPICCFieldKey, MEDDPICCFullState } from './app-types.generated'
@@ -12,10 +13,15 @@ import {
 import type { SampleCompany } from './sample-company'
 
 /**
- * The parts of the Compass tab a help page can explain. A section is linked to its help page in
- * content/product-widgets/opportunity-page.yaml (sectionLinks), and its box in the wireframe becomes a link.
+ * The parts of an opportunity page that the wireframe draws as separate boxes, in page order. Each is a widget of its
+ * own in InteractiveWidget (`opportunity-page-<piece>`), and `opportunity-page` puts them all together like the app.
+ * A piece links to its help page through pieceLinks in content/product-widgets/opportunity-page.yaml.
  */
-export enum OpportunityPageSection {
+export enum OpportunityPagePiece {
+  Header = 'header',
+  CompassTab = 'compass-tab',
+  StrategiesTab = 'strategies-tab',
+  PeopleTab = 'people-tab',
   Indicators = 'indicators',
   CoreProperties = 'core-properties',
   Meta = 'meta',
@@ -32,19 +38,41 @@ export enum OpportunityPageSection {
   Meetings = 'meetings',
 }
 
-/**
- * What one opportunity page widget shows: the whole Compass tab (its three columns side by side), or one column on
- * its own, for the article section about that column. Each has its own name in InteractiveWidget.
- */
-export enum OpportunityPageView {
-  Overview = 'overview',
+/** The areas of the page the pieces sit in: the header row, the tabs row, and the Compass tab's three columns. */
+export enum OpportunityPageArea {
+  Header = 'header',
+  Tabs = 'tabs',
   Details = 'details',
   Feed = 'feed',
   Playbook = 'playbook',
 }
 
-/** The views that show a single column. */
-export type OpportunityPageColumnView = Exclude<OpportunityPageView, OpportunityPageView.Overview>
+/** Which area each piece sits in (OpportunityDetails.tsx and CompassTab/CompassTab.tsx in the app). */
+export const PIECE_AREAS: Record<OpportunityPagePiece, OpportunityPageArea> = {
+  [OpportunityPagePiece.Header]: OpportunityPageArea.Header,
+  [OpportunityPagePiece.CompassTab]: OpportunityPageArea.Tabs,
+  [OpportunityPagePiece.StrategiesTab]: OpportunityPageArea.Tabs,
+  [OpportunityPagePiece.PeopleTab]: OpportunityPageArea.Tabs,
+  [OpportunityPagePiece.Indicators]: OpportunityPageArea.Details,
+  [OpportunityPagePiece.CoreProperties]: OpportunityPageArea.Details,
+  [OpportunityPagePiece.Meta]: OpportunityPageArea.Details,
+  [OpportunityPagePiece.ActivityDetails]: OpportunityPageArea.Details,
+  [OpportunityPagePiece.ChannelPartners]: OpportunityPageArea.Details,
+  [OpportunityPagePiece.Summary]: OpportunityPageArea.Feed,
+  [OpportunityPagePiece.Health]: OpportunityPageArea.Feed,
+  [OpportunityPagePiece.Meddpicc]: OpportunityPageArea.Feed,
+  [OpportunityPagePiece.WeeklyHighlights]: OpportunityPageArea.Feed,
+  [OpportunityPagePiece.MutualNextSteps]: OpportunityPageArea.Feed,
+  [OpportunityPagePiece.Qualifications]: OpportunityPageArea.Playbook,
+  [OpportunityPagePiece.ClosingStrategies]: OpportunityPageArea.Playbook,
+  [OpportunityPagePiece.ActionPlan]: OpportunityPageArea.Playbook,
+  [OpportunityPagePiece.Meetings]: OpportunityPageArea.Playbook,
+}
+
+/** The pieces in one area, in page order. */
+export function getPiecesInArea(area: OpportunityPageArea): OpportunityPagePiece[] {
+  return Object.values(OpportunityPagePiece).filter((piece) => PIECE_AREAS[piece] === area)
+}
 
 /** MEDDPICC fields in the order the Playbook's Qualifications badges show them (QualificationCriterionCard/helpers.tsx). */
 export const MEDDPICC_FIELD_ORDER: readonly MEDDPICCFieldKey[] = [
@@ -108,6 +136,8 @@ export interface OpportunityPage {
   meddpiccNotes: { field: MEDDPICCFieldKey; text: string }[]
   /** Mutual next steps: what's agreed and by when. */
   nextSteps: { action: string; dueDate: string }[]
+  /** The People tab's count. */
+  peopleCount: number
 }
 
 /** Builds the wireframe's data for one sample opportunity. Throws on an unknown id or a missing owner or pipeline. */
@@ -137,5 +167,6 @@ export function getOpportunityPage(company: SampleCompany, id: string): Opportun
     })),
     meddpiccNotes: (opp.meddpicc?.summary ?? []).filter((note) => note.text.trim().length > 0),
     nextSteps: (opp.next_steps?.actions ?? []).map((step) => ({ action: step.action, dueDate: step.due_date })),
+    peopleCount: opp.stakeholders?.length ?? 0,
   }
 }

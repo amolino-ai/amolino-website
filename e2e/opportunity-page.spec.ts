@@ -4,27 +4,17 @@
  * Update the baselines after an intended visual change with: npm run test:e2e -- --update-snapshots
  */
 import { expect, test, type Locator } from '@playwright/test'
-import { APP_LABELS, INDICATOR_ORDER } from '../src/components/product/opportunity-indicators/labels'
-import { OpportunityPageSection } from '../src/lib/demo-data/opportunity-page'
+import { OpportunityPagePiece } from '../src/lib/demo-data/opportunity-page'
 import { getOpportunityPageCopy } from '../src/lib/demo-data/opportunity-page-copy'
 
 const OVERVIEW_PATH = '/help/pages/opportunity-details'
 const WIDGET_NAME = 'opportunity-page'
-/** The overview, then each column on its own, in the order the article shows them. */
-const WIDGET_NAMES = [WIDGET_NAME, 'opportunity-page-details', 'opportunity-page-feed', 'opportunity-page-playbook']
 
 const VIEWPORTS = {
   phone: { width: 375, height: 812 },
   tablet: { width: 768, height: 1024 },
   desktop: { width: 1280, height: 900 },
 } as const
-
-async function getIndicatorsLink() {
-  const copy = await getOpportunityPageCopy()
-  const link = copy.sectionLinks[OpportunityPageSection.Indicators]
-  if (!link) throw new Error('opportunity-page.yaml has no sectionLinks.indicators')
-  return link
-}
 
 /** How far the widget sticks out past the right edge of the screen, or its content past its own edge. */
 async function getHorizontalOverflow(widget: Locator): Promise<number> {
@@ -36,61 +26,68 @@ async function getHorizontalOverflow(widget: Locator): Promise<number> {
 }
 
 for (const [name, viewport] of Object.entries(VIEWPORTS)) {
-  test(`at ${name} width (${viewport.width}px): every wireframe lays out without overflow and matches its baseline`, async ({
+  test(`at ${name} width (${viewport.width}px): lays out without overflow and matches the baseline`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport)
     await page.goto(OVERVIEW_PATH)
+    const widget = page.locator(`[data-interactive-widget="${WIDGET_NAME}"]`)
 
-    for (const widgetName of WIDGET_NAMES) {
-      const widget = page.locator(`[data-interactive-widget="${widgetName}"]`)
-      await expect(widget).toBeVisible()
-      expect(await getHorizontalOverflow(widget), widgetName).toBeLessThanOrEqual(0)
-      // The single columns look the same at every width they fit, so one baseline each is enough.
-      if (widgetName === WIDGET_NAME || name === 'desktop') {
-        await expect(widget).toHaveScreenshot(`${widgetName}-${name}.png`)
-      }
-    }
+    await expect(widget).toBeVisible()
+    expect(await getHorizontalOverflow(widget)).toBeLessThanOrEqual(0)
+    await expect(widget).toHaveScreenshot(`opportunity-page-${name}.png`)
   })
 }
 
-test('in the overview and the Details column, each Indicators row links to its own heading on the Health indicators page', async ({
-  page,
-}) => {
-  const link = await getIndicatorsLink()
+test('draws every piece in its own box, and only pieces with a help page are links', async ({ page }) => {
+  const copy = await getOpportunityPageCopy()
   await page.goto(OVERVIEW_PATH)
+  const widget = page.locator(`[data-interactive-widget="${WIDGET_NAME}"]`)
 
-  for (const widgetName of [WIDGET_NAME, 'opportunity-page-details']) {
-    const widget = page.locator(`[data-interactive-widget="${widgetName}"]`)
-    for (const key of INDICATOR_ORDER) {
-      await expect(widget.getByRole('link', { name: new RegExp(`^${APP_LABELS.indicators[key]}`) })).toHaveAttribute(
-        'href',
-        `${link.href}#${key}`,
-      )
+  for (const piece of Object.values(OpportunityPagePiece)) {
+    const link = copy.pieceLinks[piece]
+    const box = widget.locator(`[data-piece="${piece}"]`)
+    await expect(box, piece).toBeVisible()
+    if (link) {
+      await expect(box, piece).toHaveAttribute('href', link.href)
+      await expect(box, piece).toHaveAccessibleName(link.label)
+    } else {
+      await expect(box, piece).toHaveRole('group')
+      await expect(box, piece).toHaveAccessibleName(copy.pieceNames[piece])
     }
-    await expect(widget.getByRole('link', { name: link.label })).toHaveAttribute('href', link.href)
   }
-
-  await page.goto(link.href)
-  for (const key of INDICATOR_ORDER) {
-    await expect(page.locator(`h2#${key}`)).toHaveText(APP_LABELS.indicators[key])
-  }
+  // Nothing inside a piece is interactive: the only links and buttons are the linked boxes themselves.
+  await expect(widget.getByRole('link')).toHaveCount(Object.keys(copy.pieceLinks).length)
+  await expect(widget.getByRole('button')).toHaveCount(0)
 })
 
-test('clicking the Health row opens the Health section of the Health indicators page', async ({ page }) => {
-  const link = await getIndicatorsLink()
+test('a piece without a help page still highlights on hover', async ({ page }) => {
+  await page.goto(OVERVIEW_PATH)
+  const box = page.locator(`[data-interactive-widget="${WIDGET_NAME}"] [data-piece="${OpportunityPagePiece.Meta}"]`)
+  const background = () => box.evaluate((element) => getComputedStyle(element).backgroundColor)
+
+  const before = await background()
+  await box.hover()
+  await expect.poll(background).not.toBe(before)
+})
+
+test('clicking the Indicators box opens the Health indicators page', async ({ page }) => {
+  const copy = await getOpportunityPageCopy()
+  const link = copy.pieceLinks[OpportunityPagePiece.Indicators]
+  if (!link) throw new Error('opportunity-page.yaml has no pieceLinks.indicators')
+
   await page.goto(OVERVIEW_PATH)
   await page
-    .locator(`[data-interactive-widget="${WIDGET_NAME}"]`)
-    .getByRole('link', { name: new RegExp(`^${APP_LABELS.indicators.health}`) })
+    .locator(`[data-interactive-widget="${WIDGET_NAME}"] [data-piece="${OpportunityPagePiece.Indicators}"]`)
     .click()
-
-  await expect(page).toHaveURL(new RegExp(`${link.href}#health$`))
-  await expect(page.locator('h2#health')).toBeInViewport()
+  await expect(page).toHaveURL(new RegExp(`${link.href}$`))
 })
 
 test('the Health indicators breadcrumb links back to this overview', async ({ page }) => {
-  const link = await getIndicatorsLink()
+  const copy = await getOpportunityPageCopy()
+  const link = copy.pieceLinks[OpportunityPagePiece.Indicators]
+  if (!link) throw new Error('opportunity-page.yaml has no pieceLinks.indicators')
+
   await page.goto(link.href)
   await expect(
     page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: /opportunity details/i }),

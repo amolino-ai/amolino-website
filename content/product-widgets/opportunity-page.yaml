@@ -1,34 +1,48 @@
-# Text for the wireframes of the opportunity page (Compass tab) on the Opportunity details help page:
-# the overview (all three columns) and the Details, Feed and Playbook columns on their own.
+# Text for the wireframe of an opportunity page on the Opportunity details help page. The page is drawn as
+# separate pieces (the header, each tab, and each section of the Compass tab's Details, Feed and Playbook columns).
+# The whole page is <InteractiveWidget name="opportunity-page" />; each piece is also a widget of its own,
+# <InteractiveWidget name="opportunity-page-<piece>" />, for a help page about that piece (e.g. opportunity-page-meta).
 # Values such as owner, health, highlights and MEDDPICC come from content/demo-data/sample-company.yaml;
-# this file holds the sample text that the sample data doesn't have yet, and which sections link to help pages.
+# this file holds the sample text that the sample data doesn't have yet, and which pieces link to help pages.
 
 # The sample opportunity the wireframe shows (an id from sample-company.yaml).
 opportunityId: saltbush-consumables-agreement
 
-# One entry per widget: the overview of the Compass tab, and each column on its own.
-# label: the widget's accessible name. hint (optional): the line under it telling readers what they can click.
-views:
-  overview:
-    label: Wireframe of the Compass tab of an opportunity page in Amolino, showing its Details, Feed and Playbook columns
-    hint: Click Indicators to read about each one. Other sections link to their own help pages as we publish them.
-  details:
-    label: Wireframe of the Details column of an opportunity page in Amolino
-    hint: Click an indicator to read about it.
-  feed:
-    label: Wireframe of the Feed column of an opportunity page in Amolino
-  playbook:
-    label: Wireframe of the Playbook column of an opportunity page in Amolino
+# Accessible name for the whole page, and the line under it.
+label: Wireframe of an opportunity page in Amolino, drawn as separate pieces
+hint: Each box is one part of the page. Click a box with a link to read about that part; more help pages are on the way.
 
-# Help pages for parts of the page. Add a section here when its help page is published, and its box becomes a link.
-# Keys: indicators, core-properties, meta, activity-details, channel-partners, summary, health, meddpicc,
-# weekly-highlights, mutual-next-steps, qualifications, closing-strategies, action-plan, meetings.
-sectionLinks:
+# Accessible name for a piece shown on its own. {piece} is replaced with the piece's name below.
+pieceLabel: 'Wireframe of part of an opportunity page in Amolino: {piece}'
+
+# Each piece's name, read out by screen readers. Keys are the piece ids.
+pieceNames:
+  header: Page header
+  compass-tab: Compass tab
+  strategies-tab: Strategies tab
+  people-tab: People tab
+  indicators: Indicators
+  core-properties: Core properties
+  meta: Meta
+  activity-details: Activity details
+  channel-partners: Channel partners
+  summary: What is this opportunity about?
+  health: Health
+  meddpicc: MEDDPICC
+  weekly-highlights: Weekly highlights
+  mutual-next-steps: Mutual next steps
+  qualifications: Qualifications
+  closing-strategies: Closing strategies
+  action-plan: Action plan
+  meetings: Meetings
+
+# Help pages for pieces. Add a piece here when its help page is published, and its box becomes a link to it.
+pieceLinks:
   indicators:
     href: /help/pages/opportunity-details/health-indicators
     label: Read about Health indicators
 
-# Sample text for sections the sample data doesn't cover yet.
+# Sample text for pieces the sample data doesn't cover yet.
 forecastCategory: Pipeline
 summary: >-
   Saltbush Civil & Mining wants to replace its 14 site consumables suppliers with one master agreement.

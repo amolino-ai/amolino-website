@@ -1,12 +1,11 @@
 import { Badge } from '@/components/Badge'
 import { Card } from '@/components/Card'
 import { getInteractiveWidgetCopy } from '@/lib/demo-data/interactive-widget-copy'
-import { OpportunityPageView } from '@/lib/demo-data/opportunity-page'
 import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
 import { loadForecastWidget } from './ForecastWidget'
 import { loadOpportunityIndicatorsWidget } from './opportunity-indicators/OpportunityIndicatorsWidget'
-import { loadOpportunityPageWidget } from './opportunity-page/OpportunityPageWidget'
+import { loadOpportunityPageWidget, OPPORTUNITY_PAGE_PIECE_WIDGETS } from './opportunity-page/OpportunityPageWidget'
 
 /**
  * Every interactive product widget goes through this component. Articles write
@@ -41,10 +40,8 @@ type WidgetLoader = () => Promise<LoadedWidget>
 const WIDGETS = {
   'forecast-chart': loadForecastWidget,
   'opportunity-indicators': loadOpportunityIndicatorsWidget,
-  'opportunity-page': () => loadOpportunityPageWidget(OpportunityPageView.Overview),
-  'opportunity-page-details': () => loadOpportunityPageWidget(OpportunityPageView.Details),
-  'opportunity-page-feed': () => loadOpportunityPageWidget(OpportunityPageView.Feed),
-  'opportunity-page-playbook': () => loadOpportunityPageWidget(OpportunityPageView.Playbook),
+  'opportunity-page': loadOpportunityPageWidget,
+  ...OPPORTUNITY_PAGE_PIECE_WIDGETS,
 } as const satisfies Record<string, WidgetLoader>
 
 export type InteractiveWidgetName = keyof typeof WIDGETS

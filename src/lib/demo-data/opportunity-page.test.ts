@@ -4,8 +4,11 @@ import type { APITimelineItem } from './app-types.generated'
 import {
   countSources,
   getOpportunityPage,
+  getPiecesInArea,
   getQualificationStatus,
   MEDDPICC_FIELD_ORDER,
+  OpportunityPageArea,
+  OpportunityPagePiece,
   QualificationStatus,
 } from './opportunity-page'
 import { parseSampleCompany, SAMPLE_COMPANY_FILE, type SampleCompany } from './sample-company'
@@ -23,6 +26,15 @@ describe('getQualificationStatus', () => {
     expect(getQualificationStatus('negative')).toBe(QualificationStatus.Risk)
     expect(getQualificationStatus('neutral')).toBe(QualificationStatus.Unknown)
     expect(getQualificationStatus(undefined)).toBe(QualificationStatus.Unknown)
+  })
+})
+
+describe('getPiecesInArea', () => {
+  it('puts every piece in exactly one area, in page order', () => {
+    const areas = Object.values(OpportunityPageArea).map(getPiecesInArea)
+    expect(areas.flat()).toEqual(Object.values(OpportunityPagePiece))
+    expect(getPiecesInArea(OpportunityPageArea.Header)).toEqual([OpportunityPagePiece.Header])
+    expect(getPiecesInArea(OpportunityPageArea.Details)[0]).toBe(OpportunityPagePiece.Indicators)
   })
 })
 
@@ -53,6 +65,7 @@ describe('getOpportunityPage', () => {
     expect(page.createdDate).toBe(company.opportunities.find((o) => o.id === SALTBUSH)!.health_history![0].date)
     expect(page.qualifications.map((q) => q.field)).toEqual(MEDDPICC_FIELD_ORDER)
     expect(page.indicators.id).toBe(SALTBUSH)
+    expect(page.peopleCount).toBe(company.opportunities.find((o) => o.id === SALTBUSH)!.stakeholders?.length ?? 0)
   })
 
   it('throws on an unknown opportunity', () => {

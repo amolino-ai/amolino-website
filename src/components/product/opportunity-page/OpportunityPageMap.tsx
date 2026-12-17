@@ -1,64 +1,135 @@
+import { Link } from '@/components/Link'
 import {
-  OpportunityPageView,
-  type OpportunityPage,
-  type OpportunityPageColumnView,
+  getPiecesInArea,
+  OpportunityPageArea,
+  OpportunityPagePiece,
+  PIECE_AREAS,
 } from '@/lib/demo-data/opportunity-page'
-import type { OpportunityPageCopy } from '@/lib/demo-data/opportunity-page-copy'
+import { PIECE_NAME_PLACEHOLDER, type PieceLink } from '@/lib/demo-data/opportunity-page-copy'
+import { ArrowRightIcon } from '@heroicons/react/20/solid'
 import { clsx } from 'clsx'
-import { DetailsColumn, FeedColumn, PlaybookColumn, type ColumnProps } from './columns'
+import { PAGE_LABELS } from './labels'
+import { PIECES, type PieceProps } from './pieces'
 
-interface OpportunityPageMapProps {
-  view: OpportunityPageView
-  page: OpportunityPage
-  copy: OpportunityPageCopy
-  /** Screen-reader text for the Activity row's bars, from the Indicators widget's text. */
-  activityBarsLabel: string
+/** The Compass tab's three columns, left to right, with their titles (CompassTab/CompassTab.tsx). */
+const COLUMNS = [
+  { area: OpportunityPageArea.Details, title: PAGE_LABELS.columns.details },
+  { area: OpportunityPageArea.Feed, title: PAGE_LABELS.columns.feed },
+  { area: OpportunityPageArea.Playbook, title: PAGE_LABELS.columns.playbook },
+] as const
+
+/** Space inside a piece's box: the header and tabs are single rows, the columns' sections are blocks. */
+const PIECE_PADDING: Record<OpportunityPageArea, string> = {
+  [OpportunityPageArea.Header]: 'px-4 py-3',
+  [OpportunityPageArea.Tabs]: 'px-3 py-2',
+  [OpportunityPageArea.Details]: 'p-4',
+  [OpportunityPageArea.Feed]: 'p-4',
+  [OpportunityPageArea.Playbook]: 'p-4',
 }
 
-/** Each column's component, for the views that show one column on its own. */
-const COLUMNS: Record<OpportunityPageColumnView, (props: ColumnProps) => React.JSX.Element> = {
-  [OpportunityPageView.Details]: DetailsColumn,
-  [OpportunityPageView.Feed]: FeedColumn,
-  [OpportunityPageView.Playbook]: PlaybookColumn,
+/** How wide a piece is when shown on its own: about its width in the app, so it reads as that part of the page. */
+const PIECE_ALONE_WIDTH: Record<OpportunityPageArea, string> = {
+  [OpportunityPageArea.Header]: 'w-full',
+  [OpportunityPageArea.Tabs]: 'w-fit',
+  [OpportunityPageArea.Details]: 'max-w-sm',
+  [OpportunityPageArea.Feed]: 'max-w-xl',
+  [OpportunityPageArea.Playbook]: 'max-w-sm',
 }
+
+const BOX_CLASS = 'block min-w-0 rounded-lg bg-white text-neutral-900 ring-1'
+const HOVER_CLASS = 'transition-colors hover:bg-primary-50/50 hover:ring-primary-300'
 
 /**
- * How wide a column is when shown on its own: about its width in the app, a little wider, so it reads as that
- * column rather than a full page. Feed is the app's wide middle column.
+ * A labelled wireframe of an opportunity page, using one sample opportunity, drawn as separate pieces laid out like
+ * the app: the header, the tabs, then the Compass tab's Details, Feed and Playbook columns (side by side on wide
+ * cards, stacked on narrow ones). Nothing inside a piece is interactive. Every piece highlights on hover, and a piece
+ * with a help page (pieceLinks in content/product-widgets/opportunity-page.yaml) is one link to that page.
  */
-const SINGLE_COLUMN_WIDTH: Record<OpportunityPageColumnView, string> = {
-  [OpportunityPageView.Details]: 'max-w-sm',
-  [OpportunityPageView.Feed]: 'max-w-xl',
-  [OpportunityPageView.Playbook]: 'max-w-sm',
-}
+export function OpportunityPageMap(props: PieceProps) {
+  const { copy } = props
+  const box = (piece: OpportunityPagePiece) => (
+    <PieceBox key={piece} piece={piece} name={copy.pieceNames[piece]} link={copy.pieceLinks[piece]} {...props} />
+  )
 
-/**
- * A labelled wireframe of the app's opportunity page, Compass tab, using one sample opportunity; it shows what's
- * where and is not a working copy of the page. The overview draws the Details, Feed and Playbook columns as three
- * separate cards: side by side on wide cards, as on a desktop screen, and stacked on narrow ones (the app uses tabs
- * on phones, which the article explains). The other views draw one column on its own.
- */
-export function OpportunityPageMap({ view, ...columnProps }: OpportunityPageMapProps) {
-  const label = columnProps.copy.views[view].label
-
-  if (view === OpportunityPageView.Overview) {
-    return (
-      <div role="group" aria-label={label} className="@container">
-        <div className="grid gap-4 @3xl:grid-cols-[18.5rem_minmax(0,1fr)_13rem]">
-          <DetailsColumn {...columnProps} />
-          <FeedColumn {...columnProps} />
-          <PlaybookColumn {...columnProps} />
+  return (
+    <div role="group" aria-label={copy.label} className="@container">
+      <div className="flex flex-col gap-3">
+        {getPiecesInArea(OpportunityPageArea.Header).map(box)}
+        <div className="flex flex-wrap gap-2">{getPiecesInArea(OpportunityPageArea.Tabs).map(box)}</div>
+        <div className="mt-2 grid gap-4 @3xl:grid-cols-[18.5rem_minmax(0,1fr)_13rem]">
+          {COLUMNS.map(({ area, title }) => (
+            <div key={area} className="flex min-w-0 flex-col gap-3">
+              <p className="px-1 text-sm font-semibold text-neutral-600">{title}</p>
+              {getPiecesInArea(area).map(box)}
+            </div>
+          ))}
         </div>
+      </div>
+    </div>
+  )
+}
+
+/** One piece in its box, highlighted on hover. With a help page, the whole box is a link to it. */
+function PieceBox({
+  piece,
+  name,
+  link,
+  ...pieceProps
+}: PieceProps & { piece: OpportunityPagePiece; name: string; link?: PieceLink }) {
+  const Piece = PIECES[piece]
+  const padding = PIECE_PADDING[PIECE_AREAS[piece]]
+
+  if (!link) {
+    return (
+      <div
+        role="group"
+        aria-label={name}
+        data-piece={piece}
+        className={clsx(BOX_CLASS, HOVER_CLASS, 'ring-neutral-200', padding)}
+      >
+        <Piece {...pieceProps} />
       </div>
     )
   }
-
-  const Column = COLUMNS[view]
-  // A size container, like the overview, so the column's content can't push the article wider than a phone screen.
   return (
-    <div role="group" aria-label={label} className="@container">
-      <div className={clsx('mx-auto', SINGLE_COLUMN_WIDTH[view])}>
-        <Column {...columnProps} />
+    <Link
+      href={link.href}
+      aria-label={link.label}
+      data-piece={piece}
+      className={clsx(
+        BOX_CLASS,
+        HOVER_CLASS,
+        'group ring-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500',
+        padding,
+      )}
+    >
+      <Piece {...pieceProps} />
+      {/* Always shown, so readers on touch screens (no hover) can see which pieces open a help page. */}
+      <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary-700 group-hover:underline">
+        {link.label}
+        <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+      </span>
+    </Link>
+  )
+}
+
+/**
+ * One piece on its own, for a help page about that part of the page. It isn't a link: the reader is already on
+ * that piece's page.
+ */
+export function OpportunityPagePieceMap({ piece, ...pieceProps }: PieceProps & { piece: OpportunityPagePiece }) {
+  const { copy } = pieceProps
+  const area = PIECE_AREAS[piece]
+  const Piece = PIECES[piece]
+  // A size container, so the piece's content can't push the article wider than a phone screen.
+  return (
+    <div
+      role="group"
+      aria-label={copy.pieceLabel.replace(PIECE_NAME_PLACEHOLDER, copy.pieceNames[piece])}
+      className="@container"
+    >
+      <div className={clsx('mx-auto', BOX_CLASS, 'ring-neutral-200', PIECE_ALONE_WIDTH[area], PIECE_PADDING[area])}>
+        <Piece {...pieceProps} />
       </div>
     </div>
   )
