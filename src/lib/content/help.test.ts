@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildHelpArticleTree, getHelpSectionTitle, getHelpSections } from './help'
+import { buildHelpArticleTree, getHelpSectionTitle, getHelpSections, getRelatedHelpArticles } from './help'
+import { NO_HELP_LINKS } from './help-relations'
 import type { HelpArticle, HelpArticleNode } from './types'
 
 describe('getHelpSectionTitle', () => {
@@ -15,7 +16,7 @@ describe('getHelpSectionTitle', () => {
 
 function article(slug: string, order: number, title = slug): HelpArticle {
   const [section, subsection] = slug.split('/')
-  return { slug, title, excerpt: '', publishedAt: '2026-01-01', section, subsection, order }
+  return { slug, title, excerpt: '', publishedAt: '2026-01-01', section, subsection, order, links: NO_HELP_LINKS }
 }
 
 /** The tree as nested slugs, so a test can compare the whole shape at once. */
@@ -106,5 +107,31 @@ describe('getHelpSections', () => {
     for (const section of await getHelpSections()) {
       expect(countNodes(section.tree)).toBe(section.articles.length)
     }
+  })
+})
+
+describe('getRelatedHelpArticles', () => {
+  const boxes = async (slug: string) =>
+    (await getRelatedHelpArticles(slug)).map((group) => [group.title, group.articles.map((a) => a.slug)])
+
+  it('shows a page its concepts, and the workflows of those concepts', async () => {
+    expect(await boxes('pages/opportunity-details')).toEqual([
+      ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities']],
+      ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
+    ])
+  })
+
+  it('shows a concept the pages that use it and its workflows', async () => {
+    expect(await boxes('concepts/how-amolino-tracks-sales-opportunities')).toEqual([
+      ['Related pages', ['pages/opportunity-details', 'pages/opportunity-details/health-indicators']],
+      ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
+    ])
+  })
+
+  it('shows a workflow its pages and concepts', async () => {
+    expect(await boxes('how-do-i/estimate-when-an-opportunity-will-close')).toEqual([
+      ['Related pages', ['pages/opportunity-details', 'pages/opportunity-details/health-indicators']],
+      ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities']],
+    ])
   })
 })

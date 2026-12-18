@@ -1,13 +1,17 @@
 # The Help Center's tabs, in the order they appear. Each slug is a top-level folder in content/help.
 # title: optional; without it the folder name is shown with a capital first letter (concepts -> Concepts).
+# related_title: the heading of this section's box of related links on an article (Related pages).
 # icon: one of light-bulb, window, question-mark-circle, puzzle-piece, document-text.
 # A folder that isn't listed here still gets a tab, after these, with the document-text icon.
 - slug: pages
   icon: window
+  related_title: Related pages
 - slug: concepts
   icon: light-bulb
+  related_title: Related concepts
 - slug: how-do-i
   title: How do I...?
   icon: question-mark-circle
+  related_title: Related workflows
 - slug: integrations
   icon: puzzle-piece

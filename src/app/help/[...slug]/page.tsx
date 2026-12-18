@@ -8,8 +8,8 @@ import {
   getHelpArticle,
   getHelpArticleContent,
   getAllHelpArticles,
-  getHelpArticlesBySection,
   getHelpSectionTitle,
+  getRelatedHelpArticles,
 } from '@/lib/content';
 import type { HelpArticle } from '@/lib/content/types';
 import { 
@@ -125,54 +125,36 @@ async function Breadcrumb({ article }: { article: HelpArticle }) {
   );
 }
 
-async function RelatedArticles({ article }: { article: HelpArticle }) {
-  // Get other articles from the same section
-  const sectionArticles = await getHelpArticlesBySection(article.section);
-  const relatedArticles = sectionArticles
-    .filter(a => a.slug !== article.slug)
-    .slice(0, 3);
-
-  if (relatedArticles.length === 0) {
-    return null;
-  }
-
+/** A titled box in the article's sidebar: "On this page", and each box of related links. */
+function SidebarBox({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mt-16 border-t border-neutral-200 pt-16">
-      <h2 className="text-xl font-semibold mb-6">Related Articles</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {relatedArticles.map((relatedArticle) => (
-          <div
-            key={relatedArticle.slug}
-            className="relative flex flex-col rounded-lg bg-neutral-50 p-6 hover:bg-neutral-100 transition-colors"
-          >
-            <h3 className="text-base font-medium leading-6">
-              <Link href={`/help/${relatedArticle.slug}`}>
-                <span className="absolute inset-0" />
-                {relatedArticle.title}
-              </Link>
-            </h3>
-            <p className="mt-2 text-sm text-neutral-600 line-clamp-2">
-              {relatedArticle.excerpt}
-            </p>
-            
-            {relatedArticle.tags && relatedArticle.tags.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1">
-                {relatedArticle.tags.slice(0, 2).map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1 px-2 py-1 bg-white text-neutral-700 text-xs rounded-md"
-                  >
-                    <TagIcon className="size-3" />
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
+    <section aria-label={title} className="rounded-lg bg-neutral-50 p-6">
+      <h2 className="text-sm font-semibold text-neutral-900 mb-4">{title}</h2>
+      {children}
+    </section>
   );
+}
+
+/** One box per kind of related article (Related pages, Related concepts, Related workflows), from the frontmatter. */
+async function RelatedLinks({ article }: { article: HelpArticle }) {
+  const groups = await getRelatedHelpArticles(article.slug);
+
+  return groups.map((group) => (
+    <SidebarBox key={group.section} title={group.title}>
+      <ul role="list" className="space-y-2">
+        {group.articles.map((related) => (
+          <li key={related.slug}>
+            <Link
+              href={`/help/${related.slug}`}
+              className="block text-sm text-neutral-700 hover:text-neutral-900 transition-colors"
+            >
+              {related.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </SidebarBox>
+  ));
 }
 
 const TOC_MIN_LEVEL = 2;
@@ -226,27 +208,22 @@ async function TableOfContents({ content }: { content: string }) {
   }
 
   return (
-    <div className="lg:sticky lg:top-8">
-      <div className="rounded-lg bg-neutral-50 p-6">
-        <h3 className="text-sm font-semibold text-neutral-900 mb-4">
-          On this page
-        </h3>
-        <nav className="space-y-1">
-          {headings.map((heading, index) => (
-            <a
-              key={index}
-              href={`#${heading.id}`}
-              className={clsx(
-                'block text-sm hover:text-neutral-900 transition-colors',
-                heading.level === TOC_MIN_LEVEL ? 'text-neutral-700' : 'text-neutral-600 pl-4',
-              )}
-            >
-              {heading.text}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </div>
+    <SidebarBox title="On this page">
+      <nav className="space-y-1">
+        {headings.map((heading, index) => (
+          <a
+            key={index}
+            href={`#${heading.id}`}
+            className={clsx(
+              'block text-sm hover:text-neutral-900 transition-colors',
+              heading.level === TOC_MIN_LEVEL ? 'text-neutral-700' : 'text-neutral-600 pl-4',
+            )}
+          >
+            {heading.text}
+          </a>
+        ))}
+      </nav>
+    </SidebarBox>
   );
 }
 
@@ -359,12 +336,13 @@ export default async function HelpArticlePage({ params }: Props) {
                   Back to Help Center
                 </Link>
               </div>
-              
-              <RelatedArticles article={article} />
             </article>
-            
+
             <aside className="lg:order-last">
-              <TableOfContents content={content} />
+              <div className="space-y-6 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
+                <TableOfContents content={content} />
+                <RelatedLinks article={article} />
+              </div>
             </aside>
           </div>
         </div>
