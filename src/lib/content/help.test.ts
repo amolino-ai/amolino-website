@@ -114,8 +114,9 @@ describe('getRelatedHelpArticles', () => {
   const boxes = async (slug: string) =>
     (await getRelatedHelpArticles(slug)).map((group) => [group.title, group.articles.map((a) => a.slug)])
 
-  it('shows a page its concepts, and the workflows of those concepts', async () => {
+  it('shows a page its related pages, its concepts, and the workflows of those concepts', async () => {
     expect(await boxes('pages/opportunity-details')).toEqual([
+      ['Related pages', ['pages/dashboard/forecast/opportunities-and-filters']],
       ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities']],
       ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
     ])
@@ -123,14 +124,30 @@ describe('getRelatedHelpArticles', () => {
 
   it('shows a concept the pages that use it and its workflows', async () => {
     expect(await boxes('concepts/how-amolino-tracks-sales-opportunities')).toEqual([
-      ['Related pages', ['pages/opportunity-details', 'pages/opportunity-details/health-indicators']],
+      [
+        'Related pages',
+        [
+          'pages/opportunity-details',
+          'pages/opportunity-details/health-indicators',
+          'pages/dashboard/forecast/understanding-the-forecast-chart',
+          'pages/dashboard/forecast/opportunities-and-filters',
+        ],
+      ],
       ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
     ])
   })
 
   it('shows a workflow its pages and concepts', async () => {
     expect(await boxes('how-do-i/estimate-when-an-opportunity-will-close')).toEqual([
-      ['Related pages', ['pages/opportunity-details', 'pages/opportunity-details/health-indicators']],
+      [
+        'Related pages',
+        [
+          'pages/opportunity-details',
+          'pages/opportunity-details/health-indicators',
+          'pages/dashboard/forecast/understanding-the-forecast-chart',
+          'pages/dashboard/forecast/opportunities-and-filters',
+        ],
+      ],
       ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities']],
     ])
   })
