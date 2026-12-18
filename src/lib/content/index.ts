@@ -9,6 +9,7 @@ export type {
   HelpArticle,
   HelpArticleNode,
   HelpSection,
+  HelpSectionIcon,
   HeroContent,
   HeroStat,
   HeroCTAs,

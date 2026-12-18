@@ -69,9 +69,22 @@ export interface HelpArticleNode {
   children: HelpArticleNode[];
 }
 
+/** Icons a help section's tab can show, named after their Heroicons; chosen in content/help/sections.yaml. */
+export const HELP_SECTION_ICONS = [
+  'light-bulb',
+  'window',
+  'question-mark-circle',
+  'puzzle-piece',
+  'document-text',
+] as const;
+export type HelpSectionIcon = (typeof HELP_SECTION_ICONS)[number];
+/** The icon for a section that content/help/sections.yaml doesn't list. */
+export const DEFAULT_HELP_SECTION_ICON: HelpSectionIcon = 'document-text';
+
 export interface HelpSection {
   title: string;
   slug: string;
+  icon: HelpSectionIcon;
   articles: HelpArticle[];
   /** The section's articles as a tree: top-level articles, each with its children. */
   tree: HelpArticleNode[];

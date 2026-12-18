@@ -76,7 +76,7 @@ interface BreadcrumbItem {
 
 /**
  * One crumb per folder in the article's path, then the article itself.
- * The first folder links to its section on /help; deeper folders link to the article
+ * The first folder links to its section's tab on /help; deeper folders link to the article
  * of the same name if there is one (e.g. pages/dashboard/forecast.mdx).
  */
 async function getBreadcrumbItems(article: HelpArticle): Promise<BreadcrumbItem[]> {
@@ -86,7 +86,7 @@ async function getBreadcrumbItems(article: HelpArticle): Promise<BreadcrumbItem[
 
   return folders.map((folder, index) => {
     if (index === 0) {
-      return { label: sectionTitle, href: `/help?section=${folder}`, capitalize: false };
+      return { label: sectionTitle, href: `/help#${folder}`, capitalize: false };
     }
     const label = folder.replace(/-/g, ' ');
     const folderPath = folders.slice(0, index + 1).join('/');
@@ -311,7 +311,7 @@ export default async function HelpArticlePage({ params }: Props) {
                   <div className="flex items-center gap-1">
                     <span>Section:</span>
                     <Link 
-                      href={`/help?section=${article.section}`}
+                      href={`/help#${article.section}`}
                       className="font-medium text-primary-600 hover:text-primary-800"
                     >
                       {sectionTitle}
