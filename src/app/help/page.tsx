@@ -3,16 +3,52 @@ import { Container } from '@/components/Container';
 import { Link } from '@/components/Link';
 import { Heading, Lead, Subheading } from '@/components/Text';
 import { getHelpSections, getHelpSectionTitle, getHelpTags } from '@/lib/content';
+import type { HelpArticle, HelpArticleNode } from '@/lib/content';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { CheckIcon, ChevronUpDownIcon, DocumentTextIcon, TagIcon } from '@heroicons/react/16/solid';
-import dayjs from 'dayjs';
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { getPageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 export const revalidate = 0;
 
 export const metadata: Metadata = getPageMetadata('/help');
+
+/** One article in a list: its title as a link, with its excerpt below. The whole row is clickable. */
+function HelpArticleRow({ article, label }: { article: HelpArticle; label?: ReactNode }) {
+  return (
+    <div className="group relative flex items-start gap-3 rounded-md px-3 py-3 transition-colors hover:bg-neutral-50">
+      <DocumentTextIcon className="mt-1 size-4 flex-shrink-0 text-primary-600" />
+      <div className="min-w-0">
+        {label && <div className="mb-0.5 text-xs text-neutral-500">{label}</div>}
+        <Link href={`/help/${article.slug}`} className="font-medium text-neutral-950 group-hover:text-primary-700">
+          <span className="absolute inset-0" />
+          {article.title}
+        </Link>
+        <p className="mt-1 text-sm text-neutral-600">{article.excerpt}</p>
+      </div>
+    </div>
+  );
+}
+
+/** A section's articles as a list, with each article's children indented beneath it, to any depth. */
+function HelpArticleTree({ nodes, nested = false }: { nodes: HelpArticleNode[]; nested?: boolean }) {
+  return (
+    <ul role="list" className={nested ? undefined : 'divide-y divide-neutral-200'}>
+      {nodes.map((node) => (
+        <li key={node.article.slug} className={nested ? undefined : 'py-1'}>
+          <HelpArticleRow article={node.article} />
+          {node.children.length > 0 && (
+            <div className="ml-5 border-l border-neutral-200 pl-3">
+              <HelpArticleTree nodes={node.children} nested />
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 async function HelpSections({ selectedSection }: { selectedSection?: string }) {
   const allSections = await getHelpSections();
@@ -25,53 +61,17 @@ async function HelpSections({ selectedSection }: { selectedSection?: string }) {
   }
 
   return (
-    <div className="mt-6">
+    <div className="mt-6 max-w-3xl">
       {sections.map((section) => (
-        <div key={section.slug} className="mb-12">
-          <h2 className="mb-6 border-b border-neutral-200 pb-2 text-xl font-semibold">{section.title}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {section.articles.map((article) => (
-              <div
-                key={article.slug}
-                className="relative flex flex-col rounded-lg bg-white p-6 shadow-sm ring-1 ring-neutral-200 transition-shadow hover:shadow-md"
-              >
-                <div className="flex items-start gap-3">
-                  <DocumentTextIcon className="mt-0.5 size-5 flex-shrink-0 text-primary-600" />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-base leading-6 font-medium">
-                      <Link href={`/help/${article.slug}`}>
-                        <span className="absolute inset-0" />
-                        {article.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-sm text-neutral-600">{article.excerpt}</p>
-
-                    {article.tags && article.tags.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-1">
-                        {article.tags.slice(0, 3).map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex items-center gap-1 rounded-md bg-neutral-100 px-2 py-1 text-xs text-neutral-700"
-                          >
-                            <TagIcon className="size-3" />
-                            {tag}
-                          </span>
-                        ))}
-                        {article.tags.length > 3 && (
-                          <span className="text-xs text-neutral-500">+{article.tags.length - 3} more</span>
-                        )}
-                      </div>
-                    )}
-
-                    <div className="mt-4 text-xs text-neutral-500">
-                      Last updated: {dayjs(article.lastUpdated).format('MMM D, YYYY')}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <section key={section.slug} aria-labelledby={`help-section-${section.slug}`} className="mb-12">
+          <h2
+            id={`help-section-${section.slug}`}
+            className="mb-2 border-b border-neutral-200 pb-2 text-xl font-semibold"
+          >
+            {section.title}
+          </h2>
+          <HelpArticleTree nodes={section.tree} />
+        </section>
       ))}
     </div>
   );
@@ -171,58 +171,25 @@ async function FilteredHelpArticles({ tag, section }: { tag?: string; section?: 
   }
 
   return (
-    <div className="mt-6">
-      <h2 className="mb-6 border-b border-neutral-200 pb-2 text-xl font-semibold">
+    <div className="mt-6 max-w-3xl">
+      <h2 className="mb-2 border-b border-neutral-200 pb-2 text-xl font-semibold">
         Articles tagged with &ldquo;{tag}&rdquo;
       </h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul role="list" className="divide-y divide-neutral-200">
         {articles.map((article) => (
-        <div
-            key={article.slug}
-            className="relative flex flex-col rounded-lg bg-white p-6 shadow-sm ring-1 ring-neutral-200 transition-shadow hover:shadow-md"
-          >
-            <div className="flex items-start gap-3">
-              <DocumentTextIcon className="mt-0.5 size-5 flex-shrink-0 text-primary-600" />
-              <div className="min-w-0 flex-1">
-                <div className="mb-1 text-xs text-neutral-500">
+          <li key={article.slug} className="py-1">
+            <HelpArticleRow
+              article={article}
+              label={
+                <>
                   {sectionTitles.get(article.section)}{' '}
                   {article.subsection && <span className="capitalize">/ {article.subsection.replace(/-/g, ' ')}</span>}
-                </div>
-                <h3 className="text-base leading-6 font-medium">
-                  <Link href={`/help/${article.slug}`}>
-                    <span className="absolute inset-0" />
-                    {article.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm text-neutral-600">{article.excerpt}</p>
-
-                {article.tags && article.tags.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1">
-                    {article.tags.slice(0, 3).map((articleTag) => (
-                      <span
-                        key={articleTag}
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs ${
-                          articleTag === tag ? 'bg-primary-100 text-primary-700' : 'bg-neutral-100 text-neutral-700'
-                        }`}
-                      >
-                        <TagIcon className="size-3" />
-                        {articleTag}
-                      </span>
-                    ))}
-                    {article.tags.length > 3 && (
-                      <span className="text-xs text-neutral-500">+{article.tags.length - 3} more</span>
-                    )}
-                  </div>
-                )}
-
-                <div className="mt-4 text-xs text-neutral-500">
-                  Last updated: {dayjs(article.lastUpdated).format('MMM D, YYYY')}
-                </div>
-              </div>
-            </div>
-          </div>
+                </>
+              }
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
