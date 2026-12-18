@@ -10,6 +10,5 @@ listing:
   description: "Short, plain definitions of the terms revenue teams use every day, and what each one means in Amolino."
 
 term:
-  subheading: "Glossary"
   breadcrumbLabel: "Glossary"
   backLabel: "Back to the glossary"
