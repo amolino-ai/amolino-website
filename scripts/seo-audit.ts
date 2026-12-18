@@ -29,6 +29,7 @@ const INTERNAL_ROUTE_PREFIX = '/_';
 const ON_DEMAND_ROUTE_CONTENT: Record<string, { dir: string; urlPrefix: string }> = {
   '/blog/[slug]': { dir: 'content/blog', urlPrefix: '/blog' },
   '/help/[...slug]': { dir: 'content/help', urlPrefix: '/help' },
+  '/glossary/[slug]': { dir: 'content/glossary', urlPrefix: '/glossary' },
 };
 const CONTENT_PAGE_EXTENSION = '.mdx';
 
