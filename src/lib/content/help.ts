@@ -1,9 +1,10 @@
 import { cache } from 'react';
 import { z } from 'zod';
 import { getContentFromPath, getMDXContent, getSingleContent, HELP_PATH, loadYAML } from './loaders';
-import type { HelpArticle, HelpSection, FrontmatterData } from './types';
+import type { HelpArticle, HelpArticleNode, HelpSection, FrontmatterData } from './types';
 
 const HELP_SECTION_TITLES_FILE = 'help/sections.yaml';
+const SLUG_SEPARATOR = '/';
 const helpSectionTitlesSchema = z.record(z.string(), z.string().min(1));
 
 /** Display names for help sections that need more than a capitalised folder name, from content/help/sections.yaml. */
@@ -41,6 +42,46 @@ const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle 
     lastUpdated: data.lastUpdated || data.publishedAt || new Date().toISOString(),
   };
 };
+
+/** Reading order within a section, or among an article's children: by `order`, then by title. */
+function compareHelpArticles(a: HelpArticle, b: HelpArticle): number {
+  if (a.order !== b.order) {
+    return (a.order || 0) - (b.order || 0);
+  }
+  return a.title.localeCompare(b.title);
+}
+
+/** The nearest URL above this slug that is itself an article, or undefined if there is none. */
+function findParentSlug(slug: string, articleSlugs: ReadonlySet<string>): string | undefined {
+  const parts = slug.split(SLUG_SEPARATOR);
+  for (let length = parts.length - 1; length > 0; length--) {
+    const candidate = parts.slice(0, length).join(SLUG_SEPARATOR);
+    if (articleSlugs.has(candidate)) {
+      return candidate;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Nests articles by URL: an article's parent is the nearest article whose URL sits above its own.
+ * A folder without an article of its own (pages/dashboard) adds no level, so its articles join the
+ * nearest article above them, or the top level. Each level is in reading order.
+ */
+export function buildHelpArticleTree(articles: HelpArticle[]): HelpArticleNode[] {
+  const articleSlugs = new Set(articles.map((article) => article.slug));
+  const nodes = new Map<string, HelpArticleNode>(
+    [...articles].sort(compareHelpArticles).map((article) => [article.slug, { article, children: [] }]),
+  );
+  const roots: HelpArticleNode[] = [];
+
+  for (const node of nodes.values()) {
+    const parentSlug = findParentSlug(node.article.slug, articleSlugs);
+    const parent = parentSlug === undefined ? undefined : nodes.get(parentSlug);
+    (parent ? parent.children : roots).push(node);
+  }
+  return roots;
+}
 
 export async function getAllHelpArticles(): Promise<HelpArticle[]> {
   // Help uses nested structure (**/*.mdx) - supports folder hierarchy
@@ -82,12 +123,8 @@ export async function getHelpSections(): Promise<HelpSection[]> {
     Array.from(sectionsMap.entries()).map(async ([slug, articles]) => ({
       title: await getHelpSectionTitle(slug),
       slug,
-      articles: articles.sort((a, b) => {
-        if (a.order !== b.order) {
-          return (a.order || 0) - (b.order || 0);
-        }
-        return a.title.localeCompare(b.title);
-      }),
+      articles: articles.sort(compareHelpArticles),
+      tree: buildHelpArticleTree(articles),
     })),
   );
   return sections.sort((a, b) => a.title.localeCompare(b.title));

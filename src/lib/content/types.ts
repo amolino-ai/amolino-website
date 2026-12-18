@@ -60,10 +60,21 @@ export interface HelpArticle extends BaseContent {
   lastUpdated?: string;
 }
 
+/**
+ * A help article and the articles nested under it. An article's children are the articles whose
+ * URLs sit beneath its URL (pages/dashboard/forecast is the parent of pages/dashboard/forecast/forecast-targets).
+ */
+export interface HelpArticleNode {
+  article: HelpArticle;
+  children: HelpArticleNode[];
+}
+
 export interface HelpSection {
   title: string;
   slug: string;
   articles: HelpArticle[];
+  /** The section's articles as a tree: top-level articles, each with its children. */
+  tree: HelpArticleNode[];
 }
 
 // Hero content interfaces
