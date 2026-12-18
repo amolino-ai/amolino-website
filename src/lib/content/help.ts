@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getContentFromPath, getMDXContent, getSingleContent, HELP_PATH, loadYAML } from './loaders';
 import { DEFAULT_HELP_SECTION_ICON, HELP_SECTION_ICONS } from './types';
 import { buildHelpRelations, parseHelpArticleLinks } from './help-relations';
+import { parseHelpArticleReview } from './help-review';
 import type { HelpArticle, HelpArticleNode, HelpSection, FrontmatterData, RelatedHelpArticles } from './types';
 
 const HELP_SECTIONS_FILE = 'help/sections.yaml';
@@ -56,6 +57,7 @@ const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle 
   const section = pathParts[0] || '';
   const subsection = pathParts[1] || undefined;
   const { links, error: linkError } = parseHelpArticleLinks(data);
+  const { review, error: reviewError } = parseHelpArticleReview(data);
 
   return {
     slug,
@@ -71,6 +73,8 @@ const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle 
     lastUpdated: data.lastUpdated || data.publishedAt || new Date().toISOString(),
     links,
     linkError,
+    review,
+    reviewError,
   };
 };
 
@@ -117,6 +121,12 @@ export function buildHelpArticleTree(articles: HelpArticle[]): HelpArticleNode[]
 export async function getAllHelpArticles(): Promise<HelpArticle[]> {
   // Help uses nested structure (**/*.mdx) - supports folder hierarchy
   const articles = await getContentFromPath(HELP_PATH, '**/*.mdx', transformHelpArticle);
+  const reviewErrors = articles.filter((article) => article.reviewError);
+  if (reviewErrors.length > 0) {
+    throw new Error(
+      `Invalid review fields in content/help:\n- ${reviewErrors.map((a) => `${a.slug}: ${a.reviewError}`).join('\n- ')}`,
+    );
+  }
   return articles.sort((a, b) => {
     // Sort by section, then by order, then by title
     if (a.section !== b.section) {

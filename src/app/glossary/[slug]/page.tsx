@@ -2,7 +2,7 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Container } from '@/components/Container';
 import { Link } from '@/components/Link';
 import * as mdxComponents from '@/components/Mdx';
-import { Heading, Lead, Subheading } from '@/components/Text';
+import { Heading, Lead } from '@/components/Text';
 import { getAllGlossaryTerms, getGlossaryPageContent, getGlossaryTerm } from '@/lib/content';
 import { absoluteUrl, buildMetadata, toJsonLdScript } from '@/lib/seo';
 import type { JsonLdObject } from '@/lib/seo';
@@ -83,8 +83,7 @@ export default async function GlossaryTermPage({ params }: Props) {
         />
         <article className="mt-12 max-w-3xl pb-24">
           <header className="mb-8 border-b border-neutral-200 pb-8">
-            <Subheading>{pageContent.term.subheading}</Subheading>
-            <Heading as="h1" className="mt-2">
+            <Heading as="h1">
               {term.title}
             </Heading>
             <Lead className="mt-6">{term.excerpt}</Lead>

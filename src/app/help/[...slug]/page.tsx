@@ -14,6 +14,7 @@ import {
 import type { HelpArticle } from '@/lib/content/types';
 import { 
   ChevronRightIcon,
+  CheckBadgeIcon,
   ClockIcon,
   ArrowLeftIcon,
 } from '@heroicons/react/16/solid';
@@ -295,6 +296,15 @@ export default async function HelpArticlePage({ params }: Props) {
                       Last updated {dayjs(article.lastUpdated).format('MMMM D, YYYY')}
                     </span>
                   </div>
+
+                  {article.review && (
+                    <div className="flex items-center gap-1">
+                      <CheckBadgeIcon className="size-4" />
+                      <span>
+                        Reviewed {dayjs(article.review.reviewedOn).format('MMMM D, YYYY')} by {article.review.reviewedBy}
+                      </span>
+                    </div>
+                  )}
 
                   <div className="flex items-center gap-1">
                     <span>Section:</span>
