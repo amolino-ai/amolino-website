@@ -1,3 +1,13 @@
-# Display names for help sections: the top-level folders in content/help.
-# A section that isn't listed is shown as its folder name with a capital first letter (e.g. concepts -> Concepts).
-how-do-i: How do I...?
+# The Help Center's tabs, in the order they appear. Each slug is a top-level folder in content/help.
+# title: optional; without it the folder name is shown with a capital first letter (concepts -> Concepts).
+# icon: one of light-bulb, window, question-mark-circle, puzzle-piece, document-text.
+# A folder that isn't listed here still gets a tab, after these, with the document-text icon.
+- slug: pages
+  icon: window
+- slug: concepts
+  icon: light-bulb
+- slug: how-do-i
+  title: How do I...?
+  icon: question-mark-circle
+- slug: integrations
+  icon: puzzle-piece

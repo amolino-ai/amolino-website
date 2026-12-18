@@ -88,6 +88,17 @@ describe('buildHelpArticleTree', () => {
 })
 
 describe('getHelpSections', () => {
+  it('lists sections in the tab order of content/help/sections.yaml, with their icons', async () => {
+    const sections = await getHelpSections()
+
+    expect(sections.map((section) => [section.slug, section.icon])).toEqual([
+      ['pages', 'window'],
+      ['concepts', 'light-bulb'],
+      ['how-do-i', 'question-mark-circle'],
+      ['integrations', 'puzzle-piece'],
+    ])
+  })
+
   it('includes every article in its section tree exactly once', async () => {
     const countNodes = (nodes: HelpArticleNode[]): number =>
       nodes.reduce((total, node) => total + 1 + countNodes(node.children), 0)

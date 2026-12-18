@@ -1,11 +1,11 @@
 import { Button } from '@/components/Button';
 import { Container } from '@/components/Container';
+import { HelpSectionTabs } from '@/components/help/HelpSectionTabs';
 import { Link } from '@/components/Link';
 import { Heading, Lead, Subheading } from '@/components/Text';
-import { getHelpSections, getHelpSectionTitle, getHelpTags } from '@/lib/content';
+import { getHelpSections, getHelpSectionTitle } from '@/lib/content';
 import type { HelpArticle, HelpArticleNode } from '@/lib/content';
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
-import { CheckIcon, ChevronUpDownIcon, DocumentTextIcon, TagIcon } from '@heroicons/react/16/solid';
+import { DocumentTextIcon, TagIcon } from '@heroicons/react/16/solid';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { getPageMetadata } from '@/lib/seo';
@@ -50,102 +50,28 @@ function HelpArticleTree({ nodes, nested = false }: { nodes: HelpArticleNode[]; 
   );
 }
 
-async function HelpSections({ selectedSection }: { selectedSection?: string }) {
-  const allSections = await getHelpSections();
-  const sections = selectedSection
-    ? allSections.filter((section) => section.slug === selectedSection)
-    : allSections;
-
-  if (sections.length === 0) {
-    return <p className="mt-6 text-neutral-500">No help articles found for this section.</p>;
-  }
+/** Each section's articles in its own tab, in the order content/help/sections.yaml gives. */
+async function HelpSections() {
+  const sections = await getHelpSections();
 
   return (
-    <div className="mt-6 max-w-3xl">
-      {sections.map((section) => (
-        <section key={section.slug} aria-labelledby={`help-section-${section.slug}`} className="mb-12">
-          <h2
-            id={`help-section-${section.slug}`}
-            className="mb-2 border-b border-neutral-200 pb-2 text-xl font-semibold"
-          >
-            {section.title}
-          </h2>
-          <HelpArticleTree nodes={section.tree} />
-        </section>
-      ))}
+    <div className="max-w-3xl">
+      <HelpSectionTabs
+        tabs={sections.map((section) => ({
+          slug: section.slug,
+          title: section.title,
+          icon: section.icon,
+          count: section.articles.length,
+          panel: <HelpArticleTree nodes={section.tree} />,
+        }))}
+      />
     </div>
   );
 }
 
-async function HelpFilters({
-  selectedTag,
-  selectedSection,
-}: {
-  selectedTag?: string;
-  selectedSection?: string;
-}) {
-  const tags = await getHelpTags();
-
-  if (tags.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <Menu>
-        <MenuButton className="flex items-center justify-between gap-2 font-medium">
-          {selectedTag
-            ? `Tagged: ${selectedTag}`
-            : selectedSection
-            ? `Section: ${selectedSection}`
-            : 'All topics'}
-          <ChevronUpDownIcon className="size-4 fill-neutral-900" />
-        </MenuButton>
-        <MenuItems
-          anchor="bottom start"
-          className="max-h-60 min-w-40 overflow-y-auto rounded-lg bg-white p-1 shadow-lg ring-1 ring-neutral-200 [--anchor-gap:6px] [--anchor-offset:-4px] [--anchor-padding:10px]"
-        >
-          <MenuItem>
-            <Link
-              href="/help"
-              data-selected={selectedTag === undefined ? true : undefined}
-              className="group grid grid-cols-[1rem_1fr] items-center gap-2 rounded-md px-2 py-1 data-focus:bg-neutral-950/5"
-            >
-              <CheckIcon className="hidden size-4 group-data-selected:block" />
-              <p className="col-start-2 text-sm/6">All topics</p>
-            </Link>
-          </MenuItem>
-          {tags.map((tag) => (
-            <MenuItem key={tag}>
-              <Link
-                href={`/help?tag=${tag}`}
-                data-selected={tag === selectedTag ? true : undefined}
-                className="group grid grid-cols-[16px_1fr] items-center gap-2 rounded-md px-2 py-1 data-focus:bg-neutral-950/5"
-              >
-                <CheckIcon className="hidden size-4 group-data-selected:block" />
-                <p className="col-start-2 text-sm/6">{tag}</p>
-              </Link>
-            </MenuItem>
-          ))}
-        </MenuItems>
-      </Menu>
-
-      <div className="flex gap-2">
-        <Button
-          variant="outline"
-          href={selectedTag || selectedSection ? '/help' : '/help?section=integrations'}
-          className="gap-1"
-        >
-          {selectedTag || selectedSection ? 'View all help' : 'Browse integrations'}
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-async function FilteredHelpArticles({ tag, section }: { tag?: string; section?: string }) {
+async function FilteredHelpArticles({ tag }: { tag?: string }) {
   if (!tag) {
-    return <HelpSections selectedSection={section} />;
+    return <HelpSections />;
   }
 
   // If we have a tag filter, we'll need to import and use getHelpArticlesByTag
@@ -200,7 +126,6 @@ export default async function HelpCenter(props: {
   const searchParams = await props.searchParams;
 
   const selectedTag = typeof searchParams.tag === 'string' ? searchParams.tag : undefined;
-  const selectedSection = typeof searchParams.section === 'string' ? searchParams.section : undefined;
 
   return (
     <main className="overflow-hidden">
@@ -216,8 +141,7 @@ export default async function HelpCenter(props: {
       </Container>
 
       <Container className="mt-16 pb-24">
-        <HelpFilters selectedTag={selectedTag} selectedSection={selectedSection} />
-        <FilteredHelpArticles tag={selectedTag} section={selectedSection} />
+        <FilteredHelpArticles tag={selectedTag} />
       </Container>
 
     </main>

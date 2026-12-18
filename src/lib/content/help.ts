@@ -1,25 +1,45 @@
 import { cache } from 'react';
 import { z } from 'zod';
 import { getContentFromPath, getMDXContent, getSingleContent, HELP_PATH, loadYAML } from './loaders';
+import { DEFAULT_HELP_SECTION_ICON, HELP_SECTION_ICONS } from './types';
 import type { HelpArticle, HelpArticleNode, HelpSection, FrontmatterData } from './types';
 
-const HELP_SECTION_TITLES_FILE = 'help/sections.yaml';
+const HELP_SECTIONS_FILE = 'help/sections.yaml';
 const SLUG_SEPARATOR = '/';
-const helpSectionTitlesSchema = z.record(z.string(), z.string().min(1));
 
-/** Display names for help sections that need more than a capitalised folder name, from content/help/sections.yaml. */
-const getHelpSectionTitles = cache(async (): Promise<Record<string, string>> => {
-  const result = helpSectionTitlesSchema.safeParse(await loadYAML<unknown>(HELP_SECTION_TITLES_FILE));
+const helpSectionsSchema = z
+  .array(
+    z.object({
+      slug: z.string().min(1),
+      title: z.string().min(1).optional(),
+      icon: z.enum(HELP_SECTION_ICONS),
+    }),
+  )
+  .superRefine((sections, ctx) => {
+    const seen = new Set<string>();
+    sections.forEach((section, index) => {
+      if (seen.has(section.slug)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: [index, 'slug'], message: `${section.slug} is listed twice` });
+      }
+      seen.add(section.slug);
+    });
+  });
+
+type HelpSectionConfig = z.infer<typeof helpSectionsSchema>[number];
+
+/** The Help Center's tab order, titles and icons, from content/help/sections.yaml. */
+const getHelpSectionConfigs = cache(async (): Promise<HelpSectionConfig[]> => {
+  const result = helpSectionsSchema.safeParse(await loadYAML<unknown>(HELP_SECTIONS_FILE));
   if (!result.success) {
-    throw new Error(`Invalid help section names in content/${HELP_SECTION_TITLES_FILE}: ${result.error.message}`);
+    throw new Error(`Invalid help sections in content/${HELP_SECTIONS_FILE}: ${result.error.message}`);
   }
   return result.data;
 });
 
-/** A help section's display name: its entry in content/help/sections.yaml, or its folder name capitalised. */
+/** A help section's display name: its title in content/help/sections.yaml, or its folder name capitalised. */
 export async function getHelpSectionTitle(section: string): Promise<string> {
-  const titles = await getHelpSectionTitles();
-  return titles[section] ?? section.charAt(0).toUpperCase() + section.slice(1);
+  const config = (await getHelpSectionConfigs()).find((entry) => entry.slug === section);
+  return config?.title ?? section.charAt(0).toUpperCase() + section.slice(1);
 }
 
 const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle => {
@@ -118,16 +138,22 @@ export async function getHelpSections(): Promise<HelpSection[]> {
     sectionsMap.get(article.section)!.push(article);
   });
 
-  // Convert to HelpSection array
+  // Convert to HelpSection array, in the order content/help/sections.yaml lists them; unlisted sections follow by title
+  const configs = await getHelpSectionConfigs();
   const sections = await Promise.all(
     Array.from(sectionsMap.entries()).map(async ([slug, articles]) => ({
       title: await getHelpSectionTitle(slug),
       slug,
+      icon: configs.find((config) => config.slug === slug)?.icon ?? DEFAULT_HELP_SECTION_ICON,
       articles: articles.sort(compareHelpArticles),
       tree: buildHelpArticleTree(articles),
     })),
   );
-  return sections.sort((a, b) => a.title.localeCompare(b.title));
+  const position = (slug: string): number => {
+    const index = configs.findIndex((config) => config.slug === slug);
+    return index === -1 ? configs.length : index;
+  };
+  return sections.sort((a, b) => position(a.slug) - position(b.slug) || a.title.localeCompare(b.title));
 }
 
 export async function getHelpArticlesBySection(section: string): Promise<HelpArticle[]> {
