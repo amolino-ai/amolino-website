@@ -86,6 +86,8 @@ test.describe('interaction', () => {
     const worstCase = widget.getByRole('button', { name: /Worst case/ }).first()
     await worstCase.click()
     await expect(worstCase).toHaveAttribute('aria-pressed', 'true')
+    // Move the pointer off the chart, so a bar it happens to rest on after scrolling doesn't show its tooltip.
+    await page.mouse.move(0, 0)
     await expect(widget).toHaveScreenshot('forecast-widget-desktop-worst-case.png')
 
     await worstCase.click()

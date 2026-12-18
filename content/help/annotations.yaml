@@ -1,0 +1,12 @@
+# Text for <Annotation> links (to help articles and glossary terms): the popup that opens on hover or focus.
+# types: the line under the linked article's title, by the annotation's type.
+# labels: the row labels in the popup.
+types:
+  concept: Concept
+  page: Page
+  integration: Integration
+  workflow: Workflow
+  glossary: Glossary term
+labels:
+  summary: Summary
+  updated: Updated

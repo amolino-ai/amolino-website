@@ -3,7 +3,7 @@ import { Container } from '@/components/Container';
 import { Link } from '@/components/Link';
 import * as mdxComponents from '@/components/Mdx';
 import { Screenshot } from '@/components/Screenshot';
-import { Heading, Lead, Subheading } from '@/components/Text';
+import { Heading, Lead } from '@/components/Text';
 import {
   getHelpArticle,
   getHelpArticleContent,
@@ -14,7 +14,6 @@ import {
 import type { HelpArticle } from '@/lib/content/types';
 import { 
   ChevronRightIcon,
-  TagIcon,
   ClockIcon,
   ArrowLeftIcon,
 } from '@heroicons/react/16/solid';
@@ -263,55 +262,16 @@ export default async function HelpArticlePage({ params }: Props) {
       <script type="application/ld+json" {...toJsonLdScript(jsonLd)} />
       <script type="application/ld+json" {...toJsonLdScript(breadcrumbLd)} />
       <Container>
-        <div className="mt-16">
+        <div className="mt-16 pb-24">
           <Breadcrumb article={article} />
           
           <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
             <article>
-              <header className="mb-8">
-                <Subheading className="mb-4">Help Article</Subheading>
+              <header className="mb-8 border-b border-neutral-200 pb-6">
                 <Heading as="h1" className="mb-4">
                   {article.title}
                 </Heading>
-                <Lead className="mb-6">
-                  {article.excerpt}
-                </Lead>
-                
-                <div className="flex flex-wrap items-center gap-4 text-sm text-neutral-600 border-b border-neutral-200 pb-6">
-                  <div className="flex items-center gap-1">
-                    <ClockIcon className="size-4" />
-                    <span>
-                      Last updated {dayjs(article.lastUpdated).format('MMMM D, YYYY')}
-                    </span>
-                  </div>
-                  
-                  <div className="flex items-center gap-1">
-                    <span>Section:</span>
-                    <Link 
-                      href={`/help#${article.section}`}
-                      className="font-medium text-primary-600 hover:text-primary-800"
-                    >
-                      {sectionTitle}
-                    </Link>
-                  </div>
-                </div>
-                
-                {article.tags && article.tags.length > 0 && (
-                  <div className="mt-6">
-                    <div className="flex flex-wrap gap-2">
-                      {article.tags.map((tag) => (
-                        <Link
-                          key={tag}
-                          href={`/help?tag=${tag}`}
-                          className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-800 text-sm rounded-full hover:bg-primary-200 transition-colors"
-                        >
-                          <TagIcon className="size-3" />
-                          {tag}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <Lead>{article.excerpt}</Lead>
               </header>
               
               <div className="prose prose-lg max-w-none prose-headings:scroll-mt-8">
@@ -328,6 +288,25 @@ export default async function HelpArticlePage({ params }: Props) {
               </div>
               
               <div className="mt-12 pt-8 border-t border-neutral-200">
+                <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-neutral-600">
+                  <div className="flex items-center gap-1">
+                    <ClockIcon className="size-4" />
+                    <span>
+                      Last updated {dayjs(article.lastUpdated).format('MMMM D, YYYY')}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <span>Section:</span>
+                    <Link
+                      href={`/help#${article.section}`}
+                      className="font-medium text-primary-600 hover:text-primary-800"
+                    >
+                      {sectionTitle}
+                    </Link>
+                  </div>
+                </div>
+
                 <Link
                   href="/help"
                   className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 hover:text-primary-800 transition-colors"

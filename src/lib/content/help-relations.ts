@@ -15,6 +15,7 @@ import type { HelpArticle, HelpArticleLinks } from './types';
 export const PAGES_SECTION = 'pages';
 export const CONCEPTS_SECTION = 'concepts';
 export const WORKFLOWS_SECTION = 'how-do-i';
+export const INTEGRATIONS_SECTION = 'integrations';
 
 /** The frontmatter lists that hold related links. */
 export enum HelpLinkKey {
