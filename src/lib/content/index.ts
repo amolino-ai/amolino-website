@@ -161,6 +161,15 @@ export {
   getHelpTags,
 } from './help';
 
+// Glossary functions
+export {
+  getAllGlossaryTerms,
+  getGlossaryTerm,
+  getGlossaryPageContent,
+  getGlossaryLetter,
+} from './glossary';
+export type { GlossaryTerm, GlossaryPageContent } from './glossary';
+
 // Page content functions
 export {
   getHeroContent,

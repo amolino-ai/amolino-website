@@ -1,0 +1,15 @@
+# Text for the glossary: the /glossary page, and the parts of each term's page that aren't in its .mdx file.
+# Terms themselves are content/glossary/<term>.mdx, one file per term; the file name is the term's URL.
+metadata:
+  title: "Sales & Revenue Glossary"
+  description: "Plain-language definitions of the sales, pipeline and forecasting terms used across AmolinoAI, from sales opportunity to forecast and close date."
+
+listing:
+  subheading: "Glossary"
+  heading: "Sales terms, explained."
+  description: "Short, plain definitions of the terms revenue teams use every day, and what each one means in Amolino."
+
+term:
+  subheading: "Glossary"
+  breadcrumbLabel: "Glossary"
+  backLabel: "Back to the glossary"
