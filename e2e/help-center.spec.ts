@@ -1,10 +1,10 @@
 /**
  * The Help Center's section tabs: their order, switching between them, links that open a tab (/help#pages),
- * and nested child articles. Sections and articles come from the same loader the page uses, so adding
+ * and nested child articles. Also the related-link boxes in an article's sidebar. Sections and articles come from the same loader the page uses, so adding
  * articles or sections doesn't break these tests.
  */
 import { expect, test, type Page } from '@playwright/test'
-import { getHelpSections } from '../src/lib/content/help'
+import { getHelpSections, getRelatedHelpArticles } from '../src/lib/content/help'
 import type { HelpSection } from '../src/lib/content/types'
 
 const HELP_PATH = '/help'
@@ -90,4 +90,27 @@ test('the tabs fit a phone without making the page scroll sideways', async ({ pa
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)
+})
+
+test('an article shows its related links in sidebar boxes, and they lead to articles that link back', async ({ page }) => {
+  const pageSlug = 'pages/opportunity-details'
+  const groups = await getRelatedHelpArticles(pageSlug)
+  expect(groups.length).toBeGreaterThan(0)
+
+  await page.goto(`${HELP_PATH}/${pageSlug}`)
+  for (const group of groups) {
+    const box = page.getByRole('region', { name: group.title })
+    for (const related of group.articles) {
+      await expect(box.getByRole('link', { name: related.title, exact: true })).toBeVisible()
+    }
+  }
+
+  const [first] = groups
+  await page.getByRole('region', { name: first.title }).getByRole('link', { name: first.articles[0].title }).click()
+  await expect(page).toHaveURL(new RegExp(`/help/${first.articles[0].slug}$`))
+  const backLinks = await getRelatedHelpArticles(first.articles[0].slug)
+  const pagesBox = backLinks.find((group) => group.articles.some((a) => a.slug === pageSlug))
+  expect(pagesBox).toBeDefined()
+  if (!pagesBox) return
+  await expect(page.getByRole('region', { name: pagesBox.title }).getByRole('link', { name: /Opportunity Details/ })).toBeVisible()
 })

@@ -52,12 +52,32 @@ export interface BlogCategory {
 }
 
 // Help article interfaces
+/** An article's related links, as written in its frontmatter: paths after /help/ (see help-relations.ts). */
+export interface HelpArticleLinks {
+  /** On a page: the concepts it uses. */
+  concepts: string[];
+  /** On a concept: the workflows that use it. */
+  workflows: string[];
+  /** Articles of the same kind (page to page, concept to concept, ...). */
+  related: string[];
+}
+
 export interface HelpArticle extends BaseContent {
   section: string; // e.g., "integrations", "product"
   subsection?: string; // e.g., "microsoft", "features"
   order?: number; // for ordering within sections
   tags?: string[];
   lastUpdated?: string;
+  links: HelpArticleLinks;
+  /** Why the frontmatter's related links couldn't be read; reported when the site builds. */
+  linkError?: string;
+}
+
+/** One box of related links on an article: the related articles from one section. */
+export interface RelatedHelpArticles {
+  section: string;
+  title: string;
+  articles: HelpArticle[];
 }
 
 /**

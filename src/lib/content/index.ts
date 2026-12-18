@@ -8,6 +8,8 @@ export type {
   BlogCategory,
   HelpArticle,
   HelpArticleNode,
+  HelpArticleLinks,
+  RelatedHelpArticles,
   HelpSection,
   HelpSectionIcon,
   HeroContent,
@@ -155,6 +157,7 @@ export {
   getHelpSections,
   getHelpArticlesBySection,
   getHelpArticlesByTag,
+  getRelatedHelpArticles,
   getHelpTags,
 } from './help';
 

@@ -2,7 +2,8 @@ import { cache } from 'react';
 import { z } from 'zod';
 import { getContentFromPath, getMDXContent, getSingleContent, HELP_PATH, loadYAML } from './loaders';
 import { DEFAULT_HELP_SECTION_ICON, HELP_SECTION_ICONS } from './types';
-import type { HelpArticle, HelpArticleNode, HelpSection, FrontmatterData } from './types';
+import { buildHelpRelations, parseHelpArticleLinks } from './help-relations';
+import type { HelpArticle, HelpArticleNode, HelpSection, FrontmatterData, RelatedHelpArticles } from './types';
 
 const HELP_SECTIONS_FILE = 'help/sections.yaml';
 const SLUG_SEPARATOR = '/';
@@ -13,6 +14,7 @@ const helpSectionsSchema = z
       slug: z.string().min(1),
       title: z.string().min(1).optional(),
       icon: z.enum(HELP_SECTION_ICONS),
+      related_title: z.string().min(1).optional(),
     }),
   )
   .superRefine((sections, ctx) => {
@@ -36,6 +38,12 @@ const getHelpSectionConfigs = cache(async (): Promise<HelpSectionConfig[]> => {
   return result.data;
 });
 
+/** A section's place in the tab order; sections that content/help/sections.yaml doesn't list come last. */
+function sectionPosition(configs: HelpSectionConfig[], section: string): number {
+  const index = configs.findIndex((config) => config.slug === section);
+  return index === -1 ? configs.length : index;
+}
+
 /** A help section's display name: its title in content/help/sections.yaml, or its folder name capitalised. */
 export async function getHelpSectionTitle(section: string): Promise<string> {
   const config = (await getHelpSectionConfigs()).find((entry) => entry.slug === section);
@@ -47,6 +55,7 @@ const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle 
   const pathParts = slug.split('/');
   const section = pathParts[0] || '';
   const subsection = pathParts[1] || undefined;
+  const { links, error: linkError } = parseHelpArticleLinks(data);
 
   return {
     slug,
@@ -60,6 +69,8 @@ const transformHelpArticle = (slug: string, data: FrontmatterData): HelpArticle 
     order: data.order || 0,
     tags: data.tags || [],
     lastUpdated: data.lastUpdated || data.publishedAt || new Date().toISOString(),
+    links,
+    linkError,
   };
 };
 
@@ -149,11 +160,9 @@ export async function getHelpSections(): Promise<HelpSection[]> {
       tree: buildHelpArticleTree(articles),
     })),
   );
-  const position = (slug: string): number => {
-    const index = configs.findIndex((config) => config.slug === slug);
-    return index === -1 ? configs.length : index;
-  };
-  return sections.sort((a, b) => position(a.slug) - position(b.slug) || a.title.localeCompare(b.title));
+  return sections.sort(
+    (a, b) => sectionPosition(configs, a.slug) - sectionPosition(configs, b.slug) || a.title.localeCompare(b.title),
+  );
 }
 
 export async function getHelpArticlesBySection(section: string): Promise<HelpArticle[]> {
@@ -175,4 +184,35 @@ export async function getHelpTags(): Promise<string[]> {
   });
 
   return Array.from(tagsSet).sort();
+}
+
+/** Every article's related links, both ends, checked once per build; invalid links throw and fail the build. */
+const getHelpRelations = cache(async () => buildHelpRelations(await getAllHelpArticles()));
+
+/**
+ * The related-link boxes for an article: one per section that has related articles, in tab order,
+ * titled from content/help/sections.yaml (related_title), each box in reading order.
+ */
+export async function getRelatedHelpArticles(slug: string): Promise<RelatedHelpArticles[]> {
+  const [relations, articles, configs] = await Promise.all([
+    getHelpRelations(),
+    getAllHelpArticles(),
+    getHelpSectionConfigs(),
+  ]);
+  const bySlug = new Map(articles.map((article) => [article.slug, article]));
+  const bySection = relations.get(slug) ?? new Map<string, Set<string>>();
+
+  return Promise.all(
+    [...bySection.entries()]
+      .sort(([a], [b]) => sectionPosition(configs, a) - sectionPosition(configs, b) || a.localeCompare(b))
+      .map(async ([section, slugs]) => ({
+        section,
+        title:
+          configs.find((config) => config.slug === section)?.related_title ?? (await getHelpSectionTitle(section)),
+        articles: [...slugs]
+          .map((related) => bySlug.get(related))
+          .filter((article): article is HelpArticle => article !== undefined)
+          .sort(compareHelpArticles),
+      })),
+  );
 }
