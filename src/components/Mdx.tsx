@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Link from 'next/link';
+import NextLink from 'next/link';
 import Image from 'next/image';
 import { Button } from './Button';
 import { Code as code, CodeGroup, Pre as pre } from './Code';
@@ -10,11 +10,27 @@ import { Screenshot } from './Screenshot';
 import { GuidanceCard, GuidanceCardPair } from './GuidanceCard';
 import { DemoValue } from './product/DemoValue';
 import { InteractiveWidget } from './product/InteractiveWidget';
+import { Annotation } from './annotation/Annotation';
 
-export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, InteractiveWidget, DemoValue };
+export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, InteractiveWidget, DemoValue, Annotation };
 
 // Re-exports
 export { Button, code, CodeGroup, pre };
+
+// Styled internal link component available directly in MDX
+export const Link = ({
+  href,
+  children,
+  ...props
+}: React.ComponentProps<typeof NextLink>) => (
+  <NextLink
+    href={href}
+    className="text-primary-600 underline hover:text-primary-800 transition-colors"
+    {...props}
+  >
+    {children}
+  </NextLink>
+);
 
 // Link component with styling and external link handling
 export const a = ({
@@ -41,7 +57,6 @@ export const a = ({
   return (
     <Link
       href={href || '#'}
-      className="text-primary-600 underline hover:text-primary-800 transition-colors"
       {...props}
     >
       {children}
