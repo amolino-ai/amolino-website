@@ -1,0 +1,142 @@
+---
+title: 'Opportunity health'
+excerpt: "Health of an opportunity is an indicator of how likely the deal is going to by by its expected close date"
+seoTitle: 'Opportunity Health: How AmolinoAI Scores Every Deal'
+seoDescription: 'How AmolinoAI works out the health of each sales opportunity from deal signals and conversations, what the four health levels mean, and how health reasons and suggested actions are chosen.'
+publishedAt: '2026-12-22'
+lastUpdated: '2026-12-22'
+order: 2
+tags: ['concepts', 'health', 'opportunities']
+workflows: ['how-do-i/estimate-when-an-opportunity-will-close']
+related: ['concepts/how-amolino-tracks-sales-opportunities']
+---
+
+Amolino gives every open <Annotation type="glossary" to="sales-opportunity">sales opportunity</Annotation> it tracks a **Health** score. To see it, open the  [Opportunity Details](/help/pages/opportunity-details) page and look at the **Indicators** section.
+
+## What Health measures
+
+The opportunity owner provides the expected close date and amount. **Health** is Amolino's confidence in how likely an open opportunity is to close by its expected close date and for its expected amount.
+
+<InteractiveWidget name="health" />
+
+## An example: picking up a friend at the airport
+
+Imagine you are picking up a friend who is flying from New York to San Francisco. The airline says the flight will land at 11:00 AM. Should you plan to be at the airport at that time?
+
+You check what is actually happening:
+
+- The plane took off on time and the weather is clear.You have high confidence in 11:00 AM, so you plan around it.
+- It is 9:00 AM and the plane is still at the gate in New York. The airline's page still says 11:00 AM, but you have low confidence in it. You check for updates before you leave home.
+
+The Health Score is similar in concept. Amolino independently analyzes all the data sources about the opporunity to find hidden risks, traps and blockers that are not factored in by the opportunity owner in the expected close date and amount. 
+
+An opportunity's health can be **Healthy**, **Progressing**, **At risk** or **Critical**. The Health panel shows the level and the reasons for it, along with suggested actions to improve it.
+
+<InteractiveWidget name="health-level" />
+
+## What comes with the score
+
+
+- **Reasons:** a short list of what is helping or hurting the opportunity's Health. <InteractiveWidget name="health-reasons" />
+- **Suggested actions:** what you can do about the reasons that are hurting it. <InteractiveWidget name="health-actions" />
+
+For example, suppose an opportunity is expected to close in two weeks, but the buyer has not replied in three weeks. The silence is a reason for lower Health. A suggested action might be to contact another person on the buying team.
+
+{/* TODO: replace with a real reason and action from the product */}
+
+## How to read Health
+
+{/* TODO: add the scale (number, bands, or colors) and what each level means */}
+
+- **High Health** means the evidence supports the expected close date and amount.
+- **Low Health** means the evidence does not support the date, the amount, or both. Read the reasons to find out why.
+
+## What Health does not tell you
+
+- **Low Health does not mean the deal is lost.** The deal may still close, but later or for a different amount.
+- **High Health is not a guarantee.** It reflects what Amolino can see. A conversation that was never recorded in a connected system cannot affect the score.
+- **Health does not grade the opportunity owner.** It describes the deal, not the person working it.
+
+## When Health changes
+
+Health can change as the deal changes. It can also change when the owner updates the expected close date or amount, because Amolino is then assessing a different estimate.
+
+{/* TODO: confirm this behavior and state how often Health is recalculated */}
+
+## Health levels
+
+Health is a score on a scale from low to high. Amolino shows it as one of four levels:
+
+| Level | Where it sits on the scale | What it means |
+| ----- | -------------------------- | ------------- |
+| **Healthy** | Top quarter | The deal is on course to close. |
+| **Progressing** | Second quarter from the top | The deal is moving forward, with some gaps to close. |
+| **At risk** | Second quarter from the bottom | There are warning signs, such as a quiet buyer or a missing decision maker. |
+| **Critical** | Bottom quarter | The deal is unlikely to close without a change of course. |
+
+The level bar in the Health panel shows where the deal sits on the scale, so you can tell a deal that has only just become At risk from one that is close to Critical.
+
+## What goes into health
+
+Amolino combines two independent views of the deal.
+
+### Deal signals
+
+Most of the score comes from a model trained on how sales deals typically progress. It recognises the patterns of deals that go on to win or lose, using signals such as these:
+
+- **Recent activity**: whether anything happened on the deal in the last seven days.
+- **Meetings**: whether there has been a recent meeting with the customer.
+- **Qualification**: whether the customer's **budget**, **authority**, **need** and **timeline** have been confirmed, are missing, or haven't come up yet. These are the four BANT criteria Amolino tracks for every deal.
+- **Timing**: how old the deal is and how long is left until its close date, both compared with how long your team's deals usually take. Until Amolino has enough of your history, it assumes a typical sales cycle of 60 days.
+
+### What was said
+
+An AI model also reads the deal's summary and its most recent conversations, such as emails and meeting transcripts, and makes its own judgement of how the deal is going. This picks up things the signals can't, such as a customer who sounds hesitant or a competitor who has just been mentioned. It adjusts the score rather than deciding it.
+
+### Things that surprise people
+
+- **New deals start healthy.** Health deliberately ignores how often your team usually wins, so a new deal isn't marked down because of past results. It falls only when the deal itself shows warning signs.
+- **Silence counts.** A deal with no recent activity loses health even if nothing bad has been said.
+- **Time counts.** As a deal gets older than your usual sales cycle, or its close date gets closer without progress, health drops.
+- **Your forecast does use your win rate.** To estimate what you'll actually close, the forecast combines each deal's health with your team's historical win rate. See [Understanding the forecast chart](/help/pages/dashboard/forecast/understanding-the-forecast-chart).
+
+## When health changes
+
+Amolino updates health as new conversations come in, and at least once a week even when nothing new has happened, so that silence and the passing of time show up.
+
+Every update is kept, which is what the **health history** chart shows. When health moves a long way in a short time, by about a fifth of the scale or more within ten days or so, Amolino also writes a short explanation of what changed. That explanation is what you see when you point at the chart. Smaller day-to-day movements don't get one.
+
+## Health reasons
+
+Each time health is updated, Amolino explains the score with a short list of **reasons**, usually four:
+
+- **Two come from the deal signals**, such as recent activity, meetings, qualification and timing.
+- **Two come from what was said** in the recent conversations and the deal summary.
+
+Each reason either helps the deal (a green double arrow up) or hurts it (a red double arrow down). The mix follows the score:
+
+| Health | Reasons you'll see |
+| ------ | ------------------ |
+| Near the top of the scale | Only reasons that help. |
+| In the middle | Two that help and two that hurt. |
+| In the lower part of the scale | Only reasons that hurt. |
+
+Reasons are based only on the deal's own data and conversations. If a reason surprises you, the deal's **Activity** panel lists the conversations Amolino has read.
+
+### Suggested actions
+
+For each reason that hurts, Amolino suggests **three specific steps** to fix it. They draw on the deal's context, such as who is involved and what has been discussed, and on sales best practice. In the Health panel, click the blue ⚡ button next to a reason to see them.
+
+For example, if the reason is that no decision maker has been involved, the suggested actions might be to ask your champion who signs off on the purchase, to offer that person a short call, and to share a one-page summary they can approve.
+
+## Using health
+
+- **Start with the reasons that hurt.** They're the ones with suggested actions, and fixing them is what moves health up.
+- **Watch the close-date banner.** A deal that is At risk or Critical is marked **Likely to miss** its close date. If the date has already passed, agree a new one with the customer and update it in your CRM.
+- **Look at the trend, not just the level.** A Progressing deal that has fallen from Healthy in a week needs more attention than one that has been steady for a month.
+
+## Next steps
+
+- <Annotation type="page" to="pages/opportunity-details/health-indicators">Opportunity Health Indicators</Annotation>: how health, blockers, competitors and activity appear on an opportunity
+- <Annotation type="concept" to="concepts/how-amolino-tracks-sales-opportunities">How Amolino tracks sales opportunities</Annotation>: how Amolino reads conversations and keeps each deal up to date
+- <Annotation type="workflow" to="how-do-i/estimate-when-an-opportunity-will-close">Estimate when an opportunity will close</Annotation>
