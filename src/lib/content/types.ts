@@ -62,6 +62,13 @@ export interface HelpArticleLinks {
   related: string[];
 }
 
+/** Who reviewed an article and when, from its reviewedOn and reviewedBy frontmatter. */
+export interface HelpArticleReview {
+  /** YYYY-MM-DD. */
+  reviewedOn: string;
+  reviewedBy: string;
+}
+
 export interface HelpArticle extends BaseContent {
   section: string; // e.g., "integrations", "product"
   subsection?: string; // e.g., "microsoft", "features"
@@ -71,6 +78,10 @@ export interface HelpArticle extends BaseContent {
   links: HelpArticleLinks;
   /** Why the frontmatter's related links couldn't be read; reported when the site builds. */
   linkError?: string;
+  /** Set once the article has been reviewed. */
+  review?: HelpArticleReview;
+  /** Why the frontmatter's review fields couldn't be read; reported when the site builds. */
+  reviewError?: string;
 }
 
 /** One box of related links on an article: the related articles from one section. */

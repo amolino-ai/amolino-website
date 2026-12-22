@@ -19,7 +19,8 @@
     "postbuild": "npx tsx scripts/seo-audit.ts",
     "eval:status-audit": "npx tsx src/lib/evals/datasets/status-audit/run.ts",
     "check:app-types": "npx tsx scripts/sync-app-types.ts --check",
-    "sync:app-types": "npx tsx scripts/sync-app-types.ts"
+    "sync:app-types": "npx tsx scripts/sync-app-types.ts",
+    "review:status": "npx tsx scripts/review-status.ts"
   },
   "dependencies": {
     "@algolia/autocomplete-core": "^1.18.1",

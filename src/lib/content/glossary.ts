@@ -31,7 +31,7 @@ export interface GlossaryTerm extends GlossaryTermFrontmatter {
 const glossaryPageContentSchema = z.object({
   metadata: z.object({ title: z.string().min(1), description: z.string().min(1) }),
   listing: z.object({ subheading: z.string().min(1), heading: z.string().min(1), description: z.string().min(1) }),
-  term: z.object({ subheading: z.string().min(1), breadcrumbLabel: z.string().min(1), backLabel: z.string().min(1) }),
+  term: z.object({ breadcrumbLabel: z.string().min(1), backLabel: z.string().min(1) }),
 });
 
 export type GlossaryPageContent = z.infer<typeof glossaryPageContentSchema>;
