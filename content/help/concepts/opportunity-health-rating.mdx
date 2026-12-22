@@ -17,7 +17,7 @@ Amolino gives every open <Annotation type="glossary" to="sales-opportunity">sale
 
 The opportunity owner provides the expected close date and amount. **Health** is Amolino's confidence in how likely an open opportunity is to close by its expected close date and for its expected amount.
 
-<InteractiveWidget name="health" />
+<InteractiveWidget name="health-level" />
 
 ## An example: picking up a friend at the airport
 
@@ -32,21 +32,7 @@ The Health Score is similar in concept. Amolino independently analyzes all the d
 
 An opportunity's health can be **Healthy**, **Progressing**, **At risk** or **Critical**. The Health panel shows the level and the reasons for it, along with suggested actions to improve it.
 
-<InteractiveWidget name="health-level" />
-
-## What comes with the score
-
-
-- **Reasons:** a short list of what is helping or hurting the opportunity's Health. <InteractiveWidget name="health-reasons" />
-- **Suggested actions:** what you can do about the reasons that are hurting it. <InteractiveWidget name="health-actions" />
-
-For example, suppose an opportunity is expected to close in two weeks, but the buyer has not replied in three weeks. The silence is a reason for lower Health. A suggested action might be to contact another person on the buying team.
-
-{/* TODO: replace with a real reason and action from the product */}
-
 ## How to read Health
-
-{/* TODO: add the scale (number, bands, or colors) and what each level means */}
 
 - **High Health** means the evidence supports the expected close date and amount.
 - **Low Health** means the evidence does not support the date, the amount, or both. Read the reasons to find out why.
@@ -60,21 +46,6 @@ For example, suppose an opportunity is expected to close in two weeks, but the b
 ## When Health changes
 
 Health can change as the deal changes. It can also change when the owner updates the expected close date or amount, because Amolino is then assessing a different estimate.
-
-{/* TODO: confirm this behavior and state how often Health is recalculated */}
-
-## Health levels
-
-Health is a score on a scale from low to high. Amolino shows it as one of four levels:
-
-| Level | Where it sits on the scale | What it means |
-| ----- | -------------------------- | ------------- |
-| **Healthy** | Top quarter | The deal is on course to close. |
-| **Progressing** | Second quarter from the top | The deal is moving forward, with some gaps to close. |
-| **At risk** | Second quarter from the bottom | There are warning signs, such as a quiet buyer or a missing decision maker. |
-| **Critical** | Bottom quarter | The deal is unlikely to close without a change of course. |
-
-The level bar in the Health panel shows where the deal sits on the scale, so you can tell a deal that has only just become At risk from one that is close to Critical.
 
 ## What goes into health
 
