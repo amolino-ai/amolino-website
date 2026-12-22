@@ -8,8 +8,8 @@ import { OpportunityPageMap, OpportunityPagePieceMap } from './OpportunityPageMa
 import type { PieceProps } from './pieces'
 
 /**
- * The opportunity page widgets in InteractiveWidget's list: the whole page (`opportunity-page`), and each piece on
- * its own (`opportunity-page-meta` and so on), for a help page about that piece.
+ * The opportunity page widgets in InteractiveWidget's list: the whole page (`opportunity-details_wireframe`), and each piece on
+ * its own (`opportunity-details_meta_wireframe` and so on), for a help page about that piece.
  */
 
 async function loadPieceProps(): Promise<PieceProps> {

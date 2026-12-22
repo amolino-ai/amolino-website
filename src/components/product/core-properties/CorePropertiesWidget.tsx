@@ -9,9 +9,9 @@ const CLOSE_DATE_HISTORY = 'close-date-history'
 type CorePropertiesOpenValue = typeof CLOSE_DATE_HISTORY
 
 /**
- * The `core-properties` entry in InteractiveWidget's list: Core properties and its Close date history, for the
- * sample opportunities the widget's text file lists. Articles use `<InteractiveWidget name="core-properties" />`,
- * not this directly.
+ * The `opportunity-details_core-properties` entry in InteractiveWidget's list: Core properties and its Close date
+ * history, for the sample opportunities the widget's text file lists. Articles use
+ * `<InteractiveWidget name="opportunity-details_core-properties" />`, not this directly.
  */
 async function loadCorePropertiesWidget(open?: CorePropertiesOpenValue): Promise<LoadedWidget> {
   const [company, copy] = await Promise.all([getSampleCompany(), getCorePropertiesCopy()])

@@ -8,5 +8,5 @@ async function loadExplainerWidget(name: ExplainerName): Promise<LoadedWidget> {
   return { content: <Explainer content={content} />, hint: content.hint }
 }
 
-/** `<InteractiveWidget name="explainer-close-date-evidence" />` */
+/** `<InteractiveWidget name="opportunity-details_core-properties_close-date-evidence" />` */
 export const CLOSE_DATE_EVIDENCE_WIDGET: WidgetEntry = { load: () => loadExplainerWidget('close-date-evidence') }

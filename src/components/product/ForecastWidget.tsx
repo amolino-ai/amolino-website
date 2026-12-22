@@ -5,8 +5,8 @@ import { ForecastBlock } from './ForecastBlock'
 import type { LoadedWidget, WidgetEntry } from './InteractiveWidget'
 
 /**
- * The `forecast-chart` entry in InteractiveWidget's list: the Forecast block for the sample company's current
- * quarter. Articles use `<InteractiveWidget name="forecast-chart" />`, not this directly.
+ * The `dashboard_forecast-chart` entry in InteractiveWidget's list: the Forecast block for the sample company's current
+ * quarter. Articles use `<InteractiveWidget name="dashboard_forecast-chart" />`, not this directly.
  */
 async function loadForecastWidget(): Promise<LoadedWidget> {
   const [company, copy] = await Promise.all([getSampleCompany(), getForecastChartCopy()])

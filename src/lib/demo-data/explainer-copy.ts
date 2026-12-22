@@ -7,8 +7,8 @@ export { VerdictTone }
 
 /**
  * Explainers: a list of examples (messages, events) and what Amolino does with each, all written in a YAML file in
- * content/product-widgets/explainers/. To add one, write its file and add its name to EXPLAINERS; it becomes
- * `<InteractiveWidget name="explainer-<name>" />`.
+ * content/product-widgets/explainers/. To add one, write its file, add its name to EXPLAINERS, and give it a widget
+ * constant and an entry in InteractiveWidget's WIDGETS list.
  */
 export const EXPLAINERS = ['close-date-evidence'] as const
 export type ExplainerName = (typeof EXPLAINERS)[number]

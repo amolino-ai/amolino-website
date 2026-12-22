@@ -15,7 +15,7 @@ import { getOpportunityIndicatorsCopy } from '../src/lib/demo-data/opportunity-i
 import { getSampleCompany } from '../src/lib/demo-data/sample-company'
 
 const ARTICLE_PATH = '/help/pages/opportunity-details/health-indicators'
-const WIDGET_NAME = 'opportunity-indicators'
+const WIDGET_NAME = 'opportunity-details_health-indicators'
 
 /** Either side of the point where the details move beside the rows, plus a phone. */
 const VIEWPORTS = {

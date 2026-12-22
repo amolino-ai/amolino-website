@@ -39,7 +39,8 @@ const MONTHS_IN_HALF_YEAR = 6
 
 /**
  * Parts of the Indicators widget that an article can show on their own, each with the sample deal switcher:
- * `<InteractiveWidget name="health-reasons" />`. Each is also the widget's name.
+ * `<InteractiveWidget name="opportunity-details_health-indicators_health-reasons" />`. These are the parts' own ids;
+ * the widget names are in InteractiveWidget's WIDGETS list.
  */
 export const INDICATOR_PARTS = [
   'health',

@@ -42,12 +42,12 @@ import {
 
 /**
  * Every interactive product widget goes through this component. Articles write
- * `<InteractiveWidget name="forecast-chart" />`; the name picks an entry from WIDGETS below, and this component
- * draws the shared frame around it: the card, the "Sample data" badge and the widget's hint.
+ * `<InteractiveWidget name="dashboard_forecast-chart" />`; the name picks an entry from WIDGETS below, and this
+ * component draws the shared frame around it: the card, the "Sample data" badge and the widget's hint.
  *
  * Some widgets can start in a given state, so one widget can show the right thing wherever an article uses it:
- * `<InteractiveWidget name="opportunity-indicators" open="health" />` starts with the Health details open. A widget
- * lists the `open` values it accepts in its WIDGETS entry.
+ * `<InteractiveWidget name="opportunity-details_health-indicators" open="health" />` starts with the Health details
+ * open. A widget lists the `open` values it accepts in its WIDGETS entry.
  *
  * To add a widget: build its content in this folder (no card, badge or hint of its own), write a loader that
  * returns a LoadedWidget, and add it to WIDGETS. An unknown name or `open` value throws, which fails the build, so a
@@ -85,43 +85,53 @@ export interface OpenableWidgetEntry<OpenValue extends string> {
   openValues: readonly OpenValue[]
 }
 
-/** All interactive widgets, by the name articles use. */
+/**
+ * All interactive widgets, by the name articles use. Names follow `page_section_widget`: the app page, the section
+ * on it (left out when the widget is the whole section) and the widget. Underscores separate the parts; hyphens join
+ * words within a part. See docs/interactive_widget_naming.md.
+ */
 const WIDGETS = {
-  'core-properties': CORE_PROPERTIES_WIDGET,
-  'forecast-chart': FORECAST_CHART_WIDGET,
-  'opportunity-indicators': OPPORTUNITY_INDICATORS_WIDGET,
-  'opportunity-page': OPPORTUNITY_PAGE_WIDGET,
+  // Dashboard
+  'dashboard_forecast-chart': FORECAST_CHART_WIDGET,
 
-  'opportunity-page-header': OPPORTUNITY_PAGE_HEADER_WIDGET,
-  'opportunity-page-compass-tab': OPPORTUNITY_PAGE_COMPASS_TAB_WIDGET,
-  'opportunity-page-strategies-tab': OPPORTUNITY_PAGE_STRATEGIES_TAB_WIDGET,
-  'opportunity-page-people-tab': OPPORTUNITY_PAGE_PEOPLE_TAB_WIDGET,
-  'opportunity-page-indicators': OPPORTUNITY_PAGE_INDICATORS_WIDGET,
-  'opportunity-page-core-properties': OPPORTUNITY_PAGE_CORE_PROPERTIES_WIDGET,
-  'opportunity-page-meta': OPPORTUNITY_PAGE_META_WIDGET,
-  'opportunity-page-activity-details': OPPORTUNITY_PAGE_ACTIVITY_DETAILS_WIDGET,
-  'opportunity-page-channel-partners': OPPORTUNITY_PAGE_CHANNEL_PARTNERS_WIDGET,
-  'opportunity-page-summary': OPPORTUNITY_PAGE_SUMMARY_WIDGET,
-  'opportunity-page-health': OPPORTUNITY_PAGE_HEALTH_WIDGET,
-  'opportunity-page-meddpicc': OPPORTUNITY_PAGE_MEDDPICC_WIDGET,
-  'opportunity-page-weekly-highlights': OPPORTUNITY_PAGE_WEEKLY_HIGHLIGHTS_WIDGET,
-  'opportunity-page-mutual-next-steps': OPPORTUNITY_PAGE_MUTUAL_NEXT_STEPS_WIDGET,
-  'opportunity-page-qualifications': OPPORTUNITY_PAGE_QUALIFICATIONS_WIDGET,
-  'opportunity-page-closing-strategies': OPPORTUNITY_PAGE_CLOSING_STRATEGIES_WIDGET,
-  'opportunity-page-action-plan': OPPORTUNITY_PAGE_ACTION_PLAN_WIDGET,
-  'opportunity-page-meetings': OPPORTUNITY_PAGE_MEETINGS_WIDGET,
+  // Opportunity details: whole sections
+  'opportunity-details_health-indicators': OPPORTUNITY_INDICATORS_WIDGET,
+  'opportunity-details_core-properties': CORE_PROPERTIES_WIDGET,
 
-  health: HEALTH_WIDGET,
-  'health-banner': HEALTH_BANNER_WIDGET,
-  'health-level': HEALTH_LEVEL_WIDGET,
-  'health-history': HEALTH_HISTORY_WIDGET,
-  'health-reasons': HEALTH_REASONS_WIDGET,
-  'health-actions': HEALTH_ACTIONS_WIDGET,
-  'indicators-blockers': INDICATORS_BLOCKERS_WIDGET,
-  'indicators-competitors': INDICATORS_COMPETITORS_WIDGET,
-  'indicators-activity': INDICATORS_ACTIVITY_WIDGET,
+  // Opportunity details: Health indicators, one part at a time
+  'opportunity-details_health-indicators_health-rating': HEALTH_WIDGET,
+  'opportunity-details_health-indicators_close-date-banner': HEALTH_BANNER_WIDGET,
+  'opportunity-details_health-indicators_health-level': HEALTH_LEVEL_WIDGET,
+  'opportunity-details_health-indicators_health-history': HEALTH_HISTORY_WIDGET,
+  'opportunity-details_health-indicators_health-reasons': HEALTH_REASONS_WIDGET,
+  'opportunity-details_health-indicators_suggested-actions': HEALTH_ACTIONS_WIDGET,
+  'opportunity-details_health-indicators_blockers': INDICATORS_BLOCKERS_WIDGET,
+  'opportunity-details_health-indicators_competitors': INDICATORS_COMPETITORS_WIDGET,
+  'opportunity-details_health-indicators_activity': INDICATORS_ACTIVITY_WIDGET,
 
-  'explainer-close-date-evidence': CLOSE_DATE_EVIDENCE_WIDGET,
+  // Opportunity details: Core properties explainers
+  'opportunity-details_core-properties_close-date-evidence': CLOSE_DATE_EVIDENCE_WIDGET,
+
+  // Opportunity details: wireframe of the whole page, and of each piece
+  'opportunity-details_wireframe': OPPORTUNITY_PAGE_WIDGET,
+  'opportunity-details_header_wireframe': OPPORTUNITY_PAGE_HEADER_WIDGET,
+  'opportunity-details_compass-tab_wireframe': OPPORTUNITY_PAGE_COMPASS_TAB_WIDGET,
+  'opportunity-details_strategies-tab_wireframe': OPPORTUNITY_PAGE_STRATEGIES_TAB_WIDGET,
+  'opportunity-details_people-tab_wireframe': OPPORTUNITY_PAGE_PEOPLE_TAB_WIDGET,
+  'opportunity-details_health-indicators_wireframe': OPPORTUNITY_PAGE_INDICATORS_WIDGET,
+  'opportunity-details_core-properties_wireframe': OPPORTUNITY_PAGE_CORE_PROPERTIES_WIDGET,
+  'opportunity-details_meta_wireframe': OPPORTUNITY_PAGE_META_WIDGET,
+  'opportunity-details_activity-details_wireframe': OPPORTUNITY_PAGE_ACTIVITY_DETAILS_WIDGET,
+  'opportunity-details_channel-partners_wireframe': OPPORTUNITY_PAGE_CHANNEL_PARTNERS_WIDGET,
+  'opportunity-details_summary_wireframe': OPPORTUNITY_PAGE_SUMMARY_WIDGET,
+  'opportunity-details_health_wireframe': OPPORTUNITY_PAGE_HEALTH_WIDGET,
+  'opportunity-details_meddpicc_wireframe': OPPORTUNITY_PAGE_MEDDPICC_WIDGET,
+  'opportunity-details_weekly-highlights_wireframe': OPPORTUNITY_PAGE_WEEKLY_HIGHLIGHTS_WIDGET,
+  'opportunity-details_mutual-next-steps_wireframe': OPPORTUNITY_PAGE_MUTUAL_NEXT_STEPS_WIDGET,
+  'opportunity-details_qualifications_wireframe': OPPORTUNITY_PAGE_QUALIFICATIONS_WIDGET,
+  'opportunity-details_closing-strategies_wireframe': OPPORTUNITY_PAGE_CLOSING_STRATEGIES_WIDGET,
+  'opportunity-details_action-plan_wireframe': OPPORTUNITY_PAGE_ACTION_PLAN_WIDGET,
+  'opportunity-details_meetings_wireframe': OPPORTUNITY_PAGE_MEETINGS_WIDGET,
 } satisfies Record<string, WidgetEntry | OpenableWidgetEntry<string>>
 
 export type InteractiveWidgetName = keyof typeof WIDGETS
@@ -167,8 +177,8 @@ function loadWidget(name: unknown, open: unknown): Promise<LoadedWidget> {
 }
 
 /**
- * MDX: `<InteractiveWidget name="forecast-chart" />` renders that widget in the shared frame. `open` starts the
- * widget in a given state, for widgets that accept one.
+ * MDX: `<InteractiveWidget name="dashboard_forecast-chart" />` renders that widget in the shared frame. `open` starts
+ * the widget in a given state, for widgets that accept one.
  */
 export async function InteractiveWidget({ name, open }: InteractiveWidgetProps) {
   const [widget, copy] = await Promise.all([loadWidget(name, open), getInteractiveWidgetCopy()])
