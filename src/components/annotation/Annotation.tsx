@@ -1,10 +1,11 @@
 import { resolveAnnotation } from '@/lib/content/annotation';
+import type { AnnotationType } from '@/lib/content/annotation-types';
 import type { ReactNode } from 'react';
 import { AnnotationLink } from './AnnotationLink';
 
-interface AnnotationProps {
+export interface AnnotationProps {
   /** What it links to: concept, page, integration or workflow (help articles), or glossary. Sets the icon and its colour. */
-  type: string;
+  type: AnnotationType;
   /**
    * The page to link to, checked at build time. For a help article, its path after /help/
    * ("integrations/hubspot"); for a glossary term, its path after /glossary/ ("sales-opportunity").

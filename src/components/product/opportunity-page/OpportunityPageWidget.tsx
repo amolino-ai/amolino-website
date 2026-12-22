@@ -8,12 +8,9 @@ import { OpportunityPageMap, OpportunityPagePieceMap } from './OpportunityPageMa
 import type { PieceProps } from './pieces'
 
 /**
- * The opportunity page entries in InteractiveWidget's list. `opportunity-page` is the whole page, drawn as separate
- * pieces; `opportunity-page-<piece>` (e.g. `opportunity-page-meta`) is one piece on its own, for a help page about
- * that piece. Articles use `<InteractiveWidget name="opportunity-page" />` and so on, not these directly.
+ * The opportunity page widgets in InteractiveWidget's list: the whole page (`opportunity-page`), and each piece on
+ * its own (`opportunity-page-meta` and so on), for a help page about that piece.
  */
-
-const PIECE_WIDGET_PREFIX = 'opportunity-page-'
 
 async function loadPieceProps(): Promise<PieceProps> {
   const [company, copy, indicatorsCopy] = await Promise.all([
@@ -31,7 +28,7 @@ async function loadPieceProps(): Promise<PieceProps> {
 }
 
 /** The whole page. */
-export async function loadOpportunityPageWidget(): Promise<LoadedWidget> {
+async function loadOpportunityPageWidget(): Promise<LoadedWidget> {
   const props = await loadPieceProps()
   return { content: <OpportunityPageMap {...props} />, hint: props.copy.hint }
 }
@@ -41,10 +38,59 @@ async function loadOpportunityPagePieceWidget(piece: OpportunityPagePiece): Prom
   return { content: <OpportunityPagePieceMap piece={piece} {...props} /> }
 }
 
-/** One widget per piece, named `opportunity-page-<piece>`. */
-export const OPPORTUNITY_PAGE_PIECE_WIDGETS = Object.fromEntries(
-  Object.values(OpportunityPagePiece).map((piece) => [
-    `${PIECE_WIDGET_PREFIX}${piece}`,
-    { load: () => loadOpportunityPagePieceWidget(piece) },
-  ]),
-) as Record<`${typeof PIECE_WIDGET_PREFIX}${OpportunityPagePiece}`, WidgetEntry>
+export const OPPORTUNITY_PAGE_WIDGET: WidgetEntry = { load: loadOpportunityPageWidget }
+
+export const OPPORTUNITY_PAGE_HEADER_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Header),
+}
+export const OPPORTUNITY_PAGE_COMPASS_TAB_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.CompassTab),
+}
+export const OPPORTUNITY_PAGE_STRATEGIES_TAB_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.StrategiesTab),
+}
+export const OPPORTUNITY_PAGE_PEOPLE_TAB_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.PeopleTab),
+}
+export const OPPORTUNITY_PAGE_INDICATORS_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Indicators),
+}
+export const OPPORTUNITY_PAGE_CORE_PROPERTIES_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.CoreProperties),
+}
+export const OPPORTUNITY_PAGE_META_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Meta),
+}
+export const OPPORTUNITY_PAGE_ACTIVITY_DETAILS_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.ActivityDetails),
+}
+export const OPPORTUNITY_PAGE_CHANNEL_PARTNERS_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.ChannelPartners),
+}
+export const OPPORTUNITY_PAGE_SUMMARY_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Summary),
+}
+export const OPPORTUNITY_PAGE_HEALTH_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Health),
+}
+export const OPPORTUNITY_PAGE_MEDDPICC_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Meddpicc),
+}
+export const OPPORTUNITY_PAGE_WEEKLY_HIGHLIGHTS_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.WeeklyHighlights),
+}
+export const OPPORTUNITY_PAGE_MUTUAL_NEXT_STEPS_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.MutualNextSteps),
+}
+export const OPPORTUNITY_PAGE_QUALIFICATIONS_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Qualifications),
+}
+export const OPPORTUNITY_PAGE_CLOSING_STRATEGIES_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.ClosingStrategies),
+}
+export const OPPORTUNITY_PAGE_ACTION_PLAN_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.ActionPlan),
+}
+export const OPPORTUNITY_PAGE_MEETINGS_WIDGET: WidgetEntry = {
+  load: () => loadOpportunityPagePieceWidget(OpportunityPagePiece.Meetings),
+}

@@ -81,11 +81,14 @@ async function findTarget(
  * Looks up what an annotation links to: a help article (concept, page, integration, workflow) or a glossary
  * term. Throws, failing the build, when the type isn't known, the target doesn't exist, or a help article
  * isn't in the folder its type calls for.
+ *
+ * `type` is unknown because MDX doesn't type-check props: <Annotation>'s props are typed, but an article can
+ * still pass any text, so it's checked here.
  */
-export async function resolveAnnotation(type: string, to: string): Promise<ResolvedAnnotation> {
+export async function resolveAnnotation(type: unknown, to: string): Promise<ResolvedAnnotation> {
   const typeResult = z.enum(ANNOTATION_TYPES).safeParse(type);
   if (!typeResult.success) {
-    throw new Error(`<Annotation type="${type}"> isn't a known type; use one of: ${ANNOTATION_TYPES.join(', ')}`);
+    throw new Error(`<Annotation type="${String(type)}"> isn't a known type; use one of: ${ANNOTATION_TYPES.join(', ')}`);
   }
   const annotationType = typeResult.data;
   const [target, text] = await Promise.all([findTarget(annotationType, to), getAnnotationText()]);

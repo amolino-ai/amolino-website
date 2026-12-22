@@ -10,8 +10,24 @@ const COLLAPSED_REASONS_COUNT = 4
 /** HealthReason.type: "+" helps the deal, "-" hurts it. */
 const NEGATIVE_REASON = '-'
 
+/** The Health drawer's REASONS header and its reasons, or "No reasons available" when there are none. */
+export function ReasonsSection({ reasons }: { reasons: HealthReason[] }) {
+  return (
+    <>
+      <p className="bg-neutral-50 px-4 py-2 text-xs font-semibold tracking-wide text-neutral-600">
+        {APP_LABELS.reasons}
+      </p>
+      {reasons.length === 0 ? (
+        <p className="px-4 py-3 text-sm text-neutral-600">{APP_LABELS.noReasons}</p>
+      ) : (
+        <Reasons reasons={reasons} />
+      )}
+    </>
+  )
+}
+
 /** The Health drawer's reasons (Reasons/Reasons.tsx and ReasonItem.tsx). */
-export function Reasons({ reasons }: { reasons: HealthReason[] }) {
+function Reasons({ reasons }: { reasons: HealthReason[] }) {
   const [showAll, setShowAll] = useState(false)
   const [activeReason, setActiveReason] = useState<HealthReason | null>(null)
   const openerRef = useRef<HTMLButtonElement | null>(null)
@@ -82,6 +98,36 @@ function ReasonItem({ reason, onSuggestedClick }: ReasonItemProps) {
         </button>
       )}
     </li>
+  )
+}
+
+/**
+ * Every reason that hurts the deal, with its suggested actions showing: the same content as the box each ⚡ button
+ * opens, for all of them at once. `emptyText` shows when no reason has suggested actions.
+ */
+export function SuggestedActionsList({ reasons, emptyText }: { reasons: HealthReason[]; emptyText: string }) {
+  const withActions = reasons.filter((reason) => reason.type === NEGATIVE_REASON && reason.action)
+  return (
+    <>
+      <div className="flex items-center gap-2 border-b border-neutral-200 p-4">
+        <BoltIcon aria-hidden="true" className="size-5 text-neutral-600" />
+        <p className="text-base font-medium text-neutral-900">{APP_LABELS.suggestedActions}</p>
+      </div>
+      {withActions.length === 0 ? (
+        <p className="p-4 text-sm text-neutral-600">{emptyText}</p>
+      ) : (
+        <ul className="divide-y divide-neutral-200 px-4">
+          {withActions.map((reason, index) => (
+            <li key={`${reason.description}-${index}`} className="pb-3">
+              <ul>
+                <ReasonItem reason={reason} />
+              </ul>
+              <p className="pl-6 text-sm text-neutral-600">{reason.action}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   )
 }
 
