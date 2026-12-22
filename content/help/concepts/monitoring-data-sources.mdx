@@ -1,0 +1,118 @@
+---
+title: 'How Amolino monitors your data sources'
+excerpt: 'Which of your tools Amolino watches, which conversations it keeps, and what it can find in each one.'
+seoTitle: 'How AmolinoAI Monitors Email, Meetings, Slack, Teams and Your CRM'
+seoDescription: 'How AmolinoAI watches email, meetings, Microsoft Teams, Slack, files and your CRM, sets aside conversations that are not about sales, and finds people, next steps, risks and close dates in the rest.'
+publishedAt: '2026-12-22'
+lastUpdated: '2026-12-22'
+order: 3
+tags: ['concepts', 'data sources', 'integrations', 'email', 'meetings', 'slack', 'microsoft teams', 'crm']
+related: ['concepts/how-amolino-tracks-sales-opportunities', 'concepts/opportunity-health-rating']
+---
+
+Deals happen in emails, meetings and chats, not in your CRM. Amolino watches the tools your team already uses, picks out the conversations about sales, and keeps every <Annotation type="glossary" to="sales-opportunity">sales opportunity</Annotation> up to date from what it finds. Nobody on your team has to log anything.
+
+This page explains which sources Amolino monitors, how it decides what to keep, and what it can find in each source.
+
+## The short version
+
+| Source | What Amolino reads | Connected through |
+| ------ | ------------------ | ----------------- |
+| **Email** | Emails in your team's mailboxes, and their attachments | [Google Workspace](/help/integrations/google-workspace) or [Microsoft 365](/help/integrations/microsoft/admin-permissions) |
+| **Meetings** | Recordings of meetings with customers, turned into transcripts | Your team's Google or Microsoft calendars |
+| **Microsoft Teams** | Chats and channel messages | [Microsoft 365](/help/integrations/microsoft/admin-permissions) |
+| **Slack** | Channels, direct messages and group messages | Slack |
+| **Files** | Files your team uploads, and files attached to emails | Amolino |
+| **CRM** | Deals, companies and products | [HubSpot](/help/integrations/hubspot) or [Salesforce](/help/integrations/salesforce) |
+
+You connect each source once. From then on, Amolino works in the background.
+
+## How monitoring works
+
+**New conversations arrive on their own.** Once a source is connected, Amolino is told whenever something new comes in, such as a new email or a new Teams message. It reads conversations from oldest to newest, so each deal's story builds up in the order it happened.
+
+**Every conversation is checked for sales.** Not everything in a mailbox or a chat is about a sale. Before it uses a conversation, Amolino decides whether it's about selling. It keeps conversations:
+
+- with a **new lead**, where your company is trying to sell something
+- with an **existing customer**
+- **setting up a meeting** with a potential customer
+- with a **manufacturer, distributor or reseller** about deals your company helps to sell
+
+It sets aside the rest, such as:
+
+- **your company buying** something, for example a vendor pitching to you
+- **spam, newsletters and automated notifications**
+- anything else that isn't about a sale
+
+**Each conversation is matched to its deal.** A conversation Amolino keeps is attached to the opportunity it's about, or to more than one if it covers several deals. [How Amolino tracks sales opportunities](/help/concepts/how-amolino-tracks-sales-opportunities) explains how this matching works.
+
+## What Amolino finds in each source
+
+### Email
+
+Email is where most deals leave the longest trail. From emails, Amolino finds:
+
+- **Who is involved**, from the senders, recipients and signatures, and which company each person works for
+- **Commitments and dates**, such as "we'll have budget sign-off by 15 March"
+- **Competitors**, when a customer mentions another vendor they're talking to
+- **Blockers**, such as a spending freeze or a missing approval
+- **Activity**: how often your team and the customer write to each other, and when they last did
+
+Attachments are read too. A quote or proposal sent by email is read like any other file (see Files below).
+
+### Meetings
+
+Amolino reads your team's calendars to see which meetings are coming up. For meetings with customers, a notetaker called **AmolinoAI** joins the call and records it, and Amolino turns the recording into a transcript. You can also upload a recording of a meeting yourself.
+
+The notetaker joins only meetings that include someone from outside your company. Meetings with only your colleagues aren't recorded, and neither are meetings whose only outside guests use personal email addresses, such as Gmail accounts. The notetaker leaves when everyone else has left.
+
+From meetings, Amolino finds:
+
+- **What was discussed and agreed**, including next steps for each side
+- **Who spoke, and for how long**, which shows who is leading the conversation on the customer's side
+- **Qualification evidence**, such as who the economic buyer is or whether there's a budget
+- **How the customer feels**, from what each person says about the deal
+
+### Microsoft Teams and Slack
+
+Chats are where quick updates happen: a customer confirming a date, or a colleague passing on news about a deal. Amolino reads:
+
+- **Microsoft Teams** chats and channel messages
+- **Slack** public and private channels, direct messages and group messages
+
+From chats, Amolino finds the same things as from email: people, dates, next steps, competitors and blockers. Messages between colleagues count too, when they're about a deal. For example, "Legal is still reviewing their contract changes" in a team channel tells Amolino the deal is waiting on a review.
+
+### Files
+
+Proposals, quotes and contracts hold the details of what's being sold. From files, Amolino finds:
+
+- **What's being sold**, and to whom
+- **Values and prices**
+- **Dates that matter**, such as when a quote expires
+
+### CRM
+
+Amolino works alongside HubSpot or Salesforce. It reads your **deals**, **companies** and **products**, including each deal's stage, amount and close date. With Salesforce, changes reach Amolino as they happen. With HubSpot, Amolino syncs regularly.
+
+Your CRM also tells Amolino when a deal closes: when a deal is marked closed won or closed lost, Amolino follows. In return, Amolino adds its summary and timeline of each deal to the deal in your CRM.
+
+## What Amolino builds from all of this
+
+Amolino combines what it finds across every source into one picture of each deal:
+
+- **Summary and timeline**: the story of the deal so far
+- **People**: everyone involved, their role and how positive they seem
+- **MEDDPICC and BANT**: the evidence for each qualification criterion
+- **Next steps**: what each side agreed to do, and by when
+- **Competitors** and **blockers**
+- **Value, close date and stage**: Amolino's own estimates, each with the conversations it came from
+- **Weekly highlights**: the most important news from the past week
+- **[Health](/help/concepts/opportunity-health-rating)**: how likely the deal is to close by its expected close date
+
+Silence is information too. When a deal goes quiet across every source, Amolino notices, and the deal's health drops as its close date gets closer.
+
+## Next steps
+
+- [How Amolino tracks sales opportunities](/help/concepts/how-amolino-tracks-sales-opportunities): how Amolino reads each conversation and matches it to a deal
+- [Opportunity health](/help/concepts/opportunity-health-rating): how Amolino works out each deal's health
+- Connect your sources: [Google Workspace](/help/integrations/google-workspace), [Microsoft 365](/help/integrations/microsoft/admin-permissions), [HubSpot](/help/integrations/hubspot) or [Salesforce](/help/integrations/salesforce)
