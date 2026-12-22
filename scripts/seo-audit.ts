@@ -6,6 +6,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { MDX_ROUTE_CONTENT, contentPages } from '../src/lib/content/content-routes';
 
 const BASE_URL = 'https://amolino.ai';
 const BUILD_DIR = '.next/server/app';
@@ -21,17 +22,6 @@ const EXCLUDED_PATHS = ['/login', '/mdx'];
 /** Next's internal routes, such as /_not-found, start with this. */
 const INTERNAL_ROUTE_PREFIX = '/_';
 
-/**
- * Dynamic routes that Next renders on each request, so the build doesn't list their pages.
- * For each, the content files that make its pages: one page per .mdx file, at the file's path under `dir`.
- * A new route like this must be added here, or the audit fails, so no page can be missed silently.
- */
-const ON_DEMAND_ROUTE_CONTENT: Record<string, { dir: string; urlPrefix: string }> = {
-  '/blog/[slug]': { dir: 'content/blog', urlPrefix: '/blog' },
-  '/help/[...slug]': { dir: 'content/help', urlPrefix: '/help' },
-  '/glossary/[slug]': { dir: 'content/glossary', urlPrefix: '/glossary' },
-};
-const CONTENT_PAGE_EXTENSION = '.mdx';
 
 interface AuditError {
   type: 'error' | 'warning';
@@ -121,14 +111,6 @@ function readPrerenderedPages(): Map<string, string[]> {
   return pagesByRoute;
 }
 
-/** One page per content file under dir, e.g. content/help/integrations/hubspot.mdx -> /help/integrations/hubspot. */
-function contentPagePaths(dir: string, urlPrefix: string): string[] {
-  return fs
-    .readdirSync(dir, { recursive: true, encoding: 'utf-8' })
-    .filter(file => file.endsWith(CONTENT_PAGE_EXTENSION))
-    .map(file => `${urlPrefix}/${file.slice(0, -CONTENT_PAGE_EXTENSION.length).split(path.sep).join('/')}`);
-}
-
 /**
  * Check that the sitemap lists every page the site serves, and nothing else.
  * The expected pages come from the build and the content files, not from src/app/sitemap.ts.
@@ -147,11 +129,11 @@ function auditSitemapCoverage() {
       expected.add(route);
     } else if (prerendered.has(route)) {
       prerendered.get(route)!.forEach(page => expected.add(page));
-    } else if (ON_DEMAND_ROUTE_CONTENT[route]) {
-      const { dir, urlPrefix } = ON_DEMAND_ROUTE_CONTENT[route];
-      contentPagePaths(dir, urlPrefix).forEach(page => expected.add(page));
+    } else if (MDX_ROUTE_CONTENT[route]) {
+      const { dir, urlPrefix } = MDX_ROUTE_CONTENT[route];
+      contentPages(dir, urlPrefix).forEach(page => expected.add(page.path));
     } else {
-      error(`Can't tell which pages ${route} serves: add its content folder to ON_DEMAND_ROUTE_CONTENT in scripts/seo-audit.ts`);
+      error(`Can't tell which pages ${route} serves: add its content folder to MDX_ROUTE_CONTENT in src/lib/content/content-routes.ts`);
     }
   }
   EXCLUDED_PATHS.forEach(excluded => expected.delete(excluded));
