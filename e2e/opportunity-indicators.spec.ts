@@ -62,20 +62,22 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   test.describe(`at ${name} width (${viewport.width}px)`, () => {
     test.use({ viewport, hasTouch: name === 'phone' })
 
-    test('lays out without overflow and matches the baseline, closed and with Health open', async ({ page }) => {
-      const { opportunities } = await loadExpectations()
+    test('starts with Health open (open="health"), and lays out without overflow open and closed', async ({ page }) => {
+      const { copy, opportunities } = await loadExpectations()
       await page.goto(ARTICLE_PATH)
       const widget = getWidget(page)
 
       await expect(widget).toBeVisible()
       await expect(widget).toContainText(opportunities[0]!.displayName)
-      expect(await getHorizontalOverflow(widget)).toBeLessThanOrEqual(0)
-      await expect(widget).toHaveScreenshot(`indicators-${name}.png`)
-
-      await getRow(widget, IndicatorKey.Health).click()
       await expect(getPanelTitle(widget, IndicatorKey.Health)).toBeVisible()
       expect(await getHorizontalOverflow(widget)).toBeLessThanOrEqual(0)
       await expect(widget).toHaveScreenshot(`indicators-${name}-health.png`)
+
+      await widget.getByRole('button', { name: copy.closePanel }).click()
+      await expect(getRow(widget, IndicatorKey.Health)).toBeVisible()
+      await expect(getPanelTitle(widget, IndicatorKey.Health)).toBeHidden()
+      expect(await getHorizontalOverflow(widget)).toBeLessThanOrEqual(0)
+      await expect(widget).toHaveScreenshot(`indicators-${name}.png`)
     })
   })
 }
@@ -178,12 +180,18 @@ test('phone: details replace the rows, and the breadcrumb goes back', async ({ b
   const page = await context.newPage()
   await page.goto(ARTICLE_PATH)
   const widget = getWidget(page)
+  const back = widget.getByRole('button', { name: opportunities[0]!.displayName })
+
+  // The article starts the widget with Health open, which on a phone takes the rows' place.
+  await expect(getPanelTitle(widget, IndicatorKey.Health)).toBeVisible()
+  await expect(getRow(widget, IndicatorKey.Blockers)).toBeHidden()
+  await back.tap()
 
   await getRow(widget, IndicatorKey.Blockers).tap()
   await expect(getPanelTitle(widget, IndicatorKey.Blockers)).toBeVisible()
   await expect(getRow(widget, IndicatorKey.Health)).toBeHidden()
 
-  await widget.getByRole('button', { name: opportunities[0]!.displayName }).tap()
+  await back.tap()
   await expect(getRow(widget, IndicatorKey.Health)).toBeVisible()
   await expect(getRow(widget, IndicatorKey.Blockers)).toBeFocused()
   await context.close()
