@@ -42,7 +42,7 @@ async function loadExpectations() {
 
 /** The article shows Core properties twice: closed, then with the history open. */
 function getCoreProperties(page: Page, index: 0 | 1) {
-  return page.locator('[data-interactive-widget="core-properties"]').nth(index)
+  return page.locator('[data-interactive-widget="opportunity-details_core-properties"]').nth(index)
 }
 
 function getHistoryTitle(widget: Locator) {
@@ -74,7 +74,9 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
       await expect(getCoreProperties(page, 0)).toHaveScreenshot(`core-properties-${name}.png`)
       await expect(getCoreProperties(page, 1)).toHaveScreenshot(`core-properties-${name}-history.png`)
 
-      const explainerWidget = page.locator('[data-interactive-widget="explainer-close-date-evidence"]')
+      const explainerWidget = page.locator(
+        '[data-interactive-widget="opportunity-details_core-properties_close-date-evidence"]',
+      )
       await explainerWidget.getByRole('button', { name: explainer.items[0].text }).click()
       expect(await getHorizontalOverflow(explainerWidget)).toBeLessThanOrEqual(0)
       await expect(explainerWidget).toHaveScreenshot(`close-date-evidence-${name}.png`)
@@ -154,7 +156,7 @@ test('pointing at a change on the chart shows when it was made and the date it s
 
 test('open="health" starts the Indicators widget with Health open', async ({ page }) => {
   await page.goto(ARTICLE_PATH)
-  const widget = page.locator('[data-interactive-widget="opportunity-indicators"]')
+  const widget = page.locator('[data-interactive-widget="opportunity-details_health-indicators"]')
   await expect(
     widget.getByRole('heading', { name: APP_LABELS.indicators[IndicatorKey.Health], exact: true }),
   ).toBeVisible()
@@ -163,7 +165,7 @@ test('open="health" starts the Indicators widget with Health open', async ({ pag
 test('each message in the explainer opens its verdict', async ({ page }) => {
   const { explainer } = await loadExpectations()
   await page.goto(ARTICLE_PATH)
-  const widget = page.locator('[data-interactive-widget="explainer-close-date-evidence"]')
+  const widget = page.locator('[data-interactive-widget="opportunity-details_core-properties_close-date-evidence"]')
   await expect(widget).toContainText(explainer.emptyText)
   for (const item of explainer.items) {
     await widget.getByRole('button', { name: item.text }).click()

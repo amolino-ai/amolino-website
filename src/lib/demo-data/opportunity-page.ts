@@ -14,7 +14,8 @@ import type { SampleCompany } from './sample-company'
 
 /**
  * The parts of an opportunity page that the wireframe draws as separate boxes, in page order. Each is a widget of its
- * own in InteractiveWidget (`opportunity-page-<piece>`), and `opportunity-page` puts them all together like the app.
+ * own in InteractiveWidget (`opportunity-details_<piece>_wireframe`), and `opportunity-details_wireframe` puts them all
+ * together like the app.
  * A piece links to its help page through pieceLinks in content/product-widgets/opportunity-page.yaml.
  */
 export enum OpportunityPagePiece {

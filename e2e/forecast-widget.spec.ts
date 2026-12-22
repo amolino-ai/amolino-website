@@ -38,7 +38,7 @@ async function loadExpectations() {
 }
 
 /** The name the article passes to <InteractiveWidget>. */
-const WIDGET_NAME = 'forecast-chart'
+const WIDGET_NAME = 'dashboard_forecast-chart'
 
 /** The widget's frame, as InteractiveWidget marks it. */
 function getWidget(page: Page) {

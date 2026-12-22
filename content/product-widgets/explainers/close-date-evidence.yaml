@@ -1,5 +1,5 @@
 # The "What counts as evidence?" explainer: messages on a deal, and what Amolino does with each one's dates.
-# Shown by <InteractiveWidget name="explainer-close-date-evidence" />. The widget is src/components/product/explainer/.
+# Shown by <InteractiveWidget name="opportunity-details_core-properties_close-date-evidence" />. The widget is src/components/product/explainer/.
 # These follow Amolino's close date rules: buyer timelines, approval and budget schedules and quote expiry count;
 # delivery dates, hopes and messages with no new information don't.
 

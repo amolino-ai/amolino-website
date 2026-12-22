@@ -30,13 +30,15 @@ historyTableDescription: What happened
 changeUp: Up
 changeDown: Down
 changeNone: No change
-# Shown by Blockers or Competitors on its own (indicators-blockers, indicators-competitors) when a deal has none.
+# Shown by Blockers or Competitors on its own (opportunity-details_health-indicators_blockers and
+# opportunity-details_health-indicators_competitors) when a deal has none.
 # The full widget greys out those rows instead.
 noBlockers: This deal has no blockers.
 noCompetitors: No competitors have come up in this deal.
-# Shown by Suggested actions on its own (health-actions) when no reason hurts the deal.
+# Shown by Suggested actions on its own (opportunity-details_health-indicators_suggested-actions) when no reason hurts the deal.
 noSuggestedActions: Nothing is hurting this deal right now, so there are no suggested actions.
-# A hint under each part shown on its own (<InteractiveWidget name="health-reasons" /> and so on). Optional.
+# A hint under each part shown on its own (<InteractiveWidget name="opportunity-details_health-indicators_health-reasons" />
+# and so on), keyed by the part. Optional.
 partHints:
   health: Switch sample opportunity to compare deals, and click ⚡ next to a reason that hurts to see the suggested actions.
   health-banner: Switch sample opportunity to see each of the three banners.

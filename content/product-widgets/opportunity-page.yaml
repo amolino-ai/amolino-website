@@ -1,7 +1,8 @@
 # Text for the wireframe of an opportunity page on the Opportunity details help page. The page is drawn as
 # separate pieces (the header, each tab, and each section of the Compass tab's Details, Feed and Playbook columns).
-# The whole page is <InteractiveWidget name="opportunity-page" />; each piece is also a widget of its own,
-# <InteractiveWidget name="opportunity-page-<piece>" />, for a help page about that piece (e.g. opportunity-page-meta).
+# The whole page is <InteractiveWidget name="opportunity-details_wireframe" />; each piece is also a widget of its own,
+# <InteractiveWidget name="opportunity-details_<piece>_wireframe" />, for a help page about that piece
+# (e.g. opportunity-details_meta_wireframe).
 # Values such as owner, health, highlights and MEDDPICC come from content/demo-data/sample-company.yaml;
 # this file holds the sample text that the sample data doesn't have yet, and which pieces link to help pages.
 

@@ -8,7 +8,7 @@ import { OpportunityPagePiece } from '../src/lib/demo-data/opportunity-page'
 import { getOpportunityPageCopy } from '../src/lib/demo-data/opportunity-page-copy'
 
 const OVERVIEW_PATH = '/help/pages/opportunity-details'
-const WIDGET_NAME = 'opportunity-page'
+const WIDGET_NAME = 'opportunity-details_wireframe'
 
 const VIEWPORTS = {
   phone: { width: 375, height: 812 },

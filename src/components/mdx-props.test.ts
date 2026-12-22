@@ -18,18 +18,24 @@ describe('MDX component props', () => {
   })
 
   it('limits <InteractiveWidget open> to the values that widget accepts', () => {
-    const health: InteractiveWidgetProps = { name: 'opportunity-indicators', open: IndicatorKey.Health }
-    const history: InteractiveWidgetProps = { name: 'core-properties', open: 'close-date-history' }
-    const plain: InteractiveWidgetProps = { name: 'forecast-chart' }
-    const part: InteractiveWidgetProps = { name: 'health-reasons' }
+    const health: InteractiveWidgetProps = { name: 'opportunity-details_health-indicators', open: IndicatorKey.Health }
+    const history: InteractiveWidgetProps = { name: 'opportunity-details_core-properties', open: 'close-date-history' }
+    const plain: InteractiveWidgetProps = { name: 'dashboard_forecast-chart' }
+    const part: InteractiveWidgetProps = { name: 'opportunity-details_health-indicators_health-reasons' }
     // @ts-expect-error: a part shown on its own has no open option
-    const partOpen: InteractiveWidgetProps = { name: 'health-reasons', open: IndicatorKey.Health }
+    const partOpen: InteractiveWidgetProps = {
+      name: 'opportunity-details_health-indicators_health-reasons',
+      open: IndicatorKey.Health,
+    }
     // @ts-expect-error: not a widget
     const unknownWidget: InteractiveWidgetProps = { name: 'no-such-widget' }
     // @ts-expect-error: another widget's open value
-    const wrongOpen: InteractiveWidgetProps = { name: 'opportunity-indicators', open: 'close-date-history' }
+    const wrongOpen: InteractiveWidgetProps = {
+      name: 'opportunity-details_health-indicators',
+      open: 'close-date-history',
+    }
     // @ts-expect-error: this widget has no open option
-    const noOpen: InteractiveWidgetProps = { name: 'forecast-chart', open: IndicatorKey.Health }
+    const noOpen: InteractiveWidgetProps = { name: 'dashboard_forecast-chart', open: IndicatorKey.Health }
     void [health, history, plain, part, partOpen, unknownWidget, wrongOpen, noOpen]
   })
 })
