@@ -133,13 +133,13 @@ describe('getRelatedHelpArticles', () => {
           'pages/dashboard/forecast/opportunities-and-filters',
         ],
       ],
-      ['Related concepts', ['concepts/opportunity-health']],
+      ['Related concepts', ['concepts/opportunity-health-rating']],
       ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
     ])
   })
 
   it('shows a concept the concepts that list it as related, written at one end only', async () => {
-    expect(await boxes('concepts/opportunity-health')).toEqual([
+    expect(await boxes('concepts/opportunity-health-rating')).toEqual([
       ['Related pages', ['pages/opportunity-details/health-indicators']],
       ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities']],
       ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
@@ -157,7 +157,7 @@ describe('getRelatedHelpArticles', () => {
           'pages/dashboard/forecast/opportunities-and-filters',
         ],
       ],
-      ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities', 'concepts/opportunity-health']],
+      ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities', 'concepts/opportunity-health-rating']],
     ])
   })
 })
