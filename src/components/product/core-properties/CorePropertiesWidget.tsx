@@ -1,18 +1,19 @@
 import { CRM_LABELS, getCorePropertiesOpportunities } from '@/lib/demo-data/core-properties'
 import { getCorePropertiesCopy } from '@/lib/demo-data/core-properties-copy'
 import { getSampleCompany } from '@/lib/demo-data/sample-company'
-import type { LoadedWidget, WidgetEntry } from '../InteractiveWidget'
+import type { LoadedWidget, OpenableWidgetEntry } from '../InteractiveWidget'
 import { CoreProperties } from './CoreProperties'
 
 /** `open` values: `open="close-date-history"` starts with the Close date history open. */
 const CLOSE_DATE_HISTORY = 'close-date-history'
+type CorePropertiesOpenValue = typeof CLOSE_DATE_HISTORY
 
 /**
  * The `core-properties` entry in InteractiveWidget's list: Core properties and its Close date history, for the
  * sample opportunities the widget's text file lists. Articles use `<InteractiveWidget name="core-properties" />`,
  * not this directly.
  */
-async function loadCorePropertiesWidget(open?: string): Promise<LoadedWidget> {
+async function loadCorePropertiesWidget(open?: CorePropertiesOpenValue): Promise<LoadedWidget> {
   const [company, copy] = await Promise.all([getSampleCompany(), getCorePropertiesCopy()])
   const opportunities = getCorePropertiesOpportunities(
     company,
@@ -32,7 +33,7 @@ async function loadCorePropertiesWidget(open?: string): Promise<LoadedWidget> {
   }
 }
 
-export const CORE_PROPERTIES_WIDGET: WidgetEntry = {
+export const CORE_PROPERTIES_WIDGET: OpenableWidgetEntry<CorePropertiesOpenValue> = {
   load: loadCorePropertiesWidget,
   openValues: [CLOSE_DATE_HISTORY],
 }

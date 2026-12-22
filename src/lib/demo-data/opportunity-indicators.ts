@@ -37,6 +37,23 @@ export const DEFAULT_HEALTH_PERIOD = HealthPeriod.Month
 const DAYS_IN_WEEK = 7
 const MONTHS_IN_HALF_YEAR = 6
 
+/**
+ * Parts of the Indicators widget that an article can show on their own, each with the sample deal switcher:
+ * `<InteractiveWidget name="health-reasons" />`. Each is also the widget's name.
+ */
+export const INDICATOR_PARTS = [
+  'health',
+  'health-banner',
+  'health-level',
+  'health-history',
+  'health-reasons',
+  'health-actions',
+  'indicators-blockers',
+  'indicators-competitors',
+  'indicators-activity',
+] as const
+export type IndicatorPart = (typeof INDICATOR_PARTS)[number]
+
 /** The three close-date banners in HealthCloseDate/helpers.tsx. */
 export enum HealthBannerKind {
   Missed = 'missed',

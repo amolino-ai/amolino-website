@@ -1,8 +1,19 @@
 import { cache } from 'react'
 import { z } from 'zod'
 import { loadYAML } from '../content/loaders'
+import { INDICATOR_PARTS, type IndicatorPart } from './opportunity-indicators'
 
 const OPPORTUNITY_INDICATORS_COPY_FILE = 'product-widgets/opportunity-indicators.yaml'
+
+/** An optional hint under each part shown on its own. */
+const partHintsSchema = z
+  .object(
+    Object.fromEntries(INDICATOR_PARTS.map((part) => [part, z.string().optional()])) as Record<
+      IndicatorPart,
+      z.ZodOptional<z.ZodString>
+    >,
+  )
+  .strict()
 
 const opportunityIndicatorsCopySchema = z
   .object({
@@ -23,6 +34,10 @@ const opportunityIndicatorsCopySchema = z
     changeUp: z.string(),
     changeDown: z.string(),
     changeNone: z.string(),
+    noBlockers: z.string(),
+    noCompetitors: z.string(),
+    noSuggestedActions: z.string(),
+    partHints: partHintsSchema,
   })
   .strict()
 
