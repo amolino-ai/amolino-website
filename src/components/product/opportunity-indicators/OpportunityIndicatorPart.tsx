@@ -81,8 +81,7 @@ function PartContent({
 /**
  * One part of the Indicators widget on its own (the whole Health panel, the close-date banner, the health level, the history chart, the
  * reasons, or the Blockers, Competitors or Activity details), with the same sample deal switcher, so an article
- * about that part can show just it. The part sits in the same framed box as the full widget's details; the box
- * is also what the Suggested actions box covers.
+ * about that part can show just it. The part sits in the same framed box as the full widget's details.
  */
 export function OpportunityIndicatorPart({ part, opportunities, asOf, copy }: OpportunityIndicatorPartProps) {
   const [selectedId, setSelectedId] = useState(opportunities[0]!.id)

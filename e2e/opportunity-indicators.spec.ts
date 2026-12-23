@@ -127,26 +127,6 @@ test.describe('interaction', () => {
     }
   })
 
-  test('the ⚡ button opens Suggested actions, and Esc closes it', async ({ page }) => {
-    const { copy, opportunities } = await loadExpectations()
-    const index = opportunities.findIndex((o) => o.reasons.some((r) => r.action))
-    const reason = opportunities[index]!.reasons.find((r) => r.action)!
-    await page.goto(ARTICLE_PATH)
-    const widget = getWidget(page)
-    await selectOpportunity(widget, copy.opportunities[index]!.label)
-    await getRow(widget, IndicatorKey.Health).click()
-
-    const opener = widget.getByRole('button', { name: APP_LABELS.openSuggestedAction }).first()
-    await opener.click()
-    const dialog = widget.getByRole('dialog', { name: APP_LABELS.suggestedActions })
-    await expect(dialog).toContainText(reason.action!)
-    await expect(widget).toHaveScreenshot('indicators-desktop-suggested-actions.png')
-
-    await page.keyboard.press('Escape')
-    await expect(dialog).toBeHidden()
-    await expect(opener).toBeFocused()
-  })
-
   test('Activity switches between all activities and highlights', async ({ page }) => {
     const { opportunities } = await loadExpectations()
     const opportunity: IndicatorOpportunity = opportunities[0]!

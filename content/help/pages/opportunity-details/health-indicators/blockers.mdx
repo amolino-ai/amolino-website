@@ -1,0 +1,79 @@
+---
+title: 'Blockers'
+excerpt: 'What counts as a blocker, how Amolino finds blockers in your conversations, and how to read the Blockers panel on an opportunity.'
+seoTitle: 'Opportunity Blockers'
+seoDescription: 'How AmolinoAI finds blockers that stop a sales opportunity from moving forward, such as legal, financial or technical issues, and how to read the Blockers panel on an opportunity.'
+publishedAt: '2026-12-23'
+lastUpdated: '2026-12-23'
+order: 2
+tags: ['opportunity-details', 'blockers', 'indicators']
+concepts: ['concepts/how-amolino-tracks-sales-opportunities', 'concepts/monitoring-data-sources']
+---
+
+A **blocker** is a problem that stops a deal from moving forward until someone deals with it. The **Blockers** row in the Indicators section shows how many blockers the opportunity has. Click it to see each one.
+
+## Try it
+
+<InteractiveWidget name="opportunity-details_health-indicators_blockers" />
+
+## Reading the Blockers panel
+
+Each blocker shows:
+
+- **What the blocker is**, for example "Legal won't sign without changes to the liability clause".
+- **The date Amolino found it.** If the same blocker comes up again later, it keeps its first date, so you can see how long it has been in the way.
+- **Its impact on the deal**: which part of the deal can't move forward until the blocker is resolved.
+
+If the deal has no blockers, the row is greyed out.
+
+## What counts as a blocker
+
+Amolino is strict about what it calls a blocker, so the list stays short and worth acting on. A blocker:
+
+- **stops the deal**, rather than just slowing it down
+- **needs a decision or someone to step in**, such as an executive, legal, commercial, technical or financial decision
+- **is specific to this deal**
+- can come from **the customer's side or yours**
+
+For example:
+
+| Kind | Example |
+| ---- | ------- |
+| **Financial** | The customer needs a discount or longer payment terms before they can get internal approval. |
+| **Technical** | A feature the customer can't go ahead without has been delayed. |
+| **Legal** | Approval is stuck on contract wording. |
+| **Operational** | The customer's ROI or compliance review won't approve the deal. |
+| **Strategic** | An internal project or a competing vendor is pulling the customer in another direction. |
+
+These are **not** blockers, so Amolino doesn't list them:
+
+- feature requests and standard requirements, such as "it needs to work with Salesforce"
+- being passed to another team, such as "talk to procurement"
+- the contact not being able to approve the purchase themselves
+- normal steps such as budget, legal or security review, unless the customer says the deal can't go ahead
+- scheduling, waiting for information, and discovery questions
+- uncertainty, such as "maybe" or "we're still evaluating"
+
+## How Amolino finds blockers
+
+Amolino checks every new conversation on the deal, such as emails, meeting transcripts and chat messages, against what it already knows about the deal. With each one it decides whether a blocker has appeared, is still there, or has been resolved:
+
+- **A new blocker** is added with that conversation's date.
+- **A blocker that comes up again** stays on the list with its original date.
+- **A resolved blocker** is taken off the list. For example, once the customer confirms legal has signed off, the legal blocker goes.
+
+Amolino also remembers early warning signs that aren't blockers yet, such as a budget review the customer mentioned in passing, so it can recognise a blocker when one develops.
+
+## What to do about blockers
+
+- **Find out who can remove it.** Most blockers need someone with authority, such as a manager, a lawyer or the customer's finance team.
+- **Check the impact.** It tells you which part of the deal is waiting, and so what to work on first.
+- **Watch the date.** A blocker that has been on the list for weeks is a sign the deal is stuck.
+
+Blockers also show up in the deal's weekly **Highlights** when they appear, and they can lower the deal's health.
+
+## Next steps
+
+- <Annotation type="page" to="pages/opportunity-details/health-indicators">Opportunity Health Indicators</Annotation>: the whole Indicators section
+- <Annotation type="page" to="pages/opportunity-details/health-indicators/competitors">Competitors</Annotation>
+- <Annotation type="concept" to="concepts/monitoring-data-sources">How Amolino monitors your data sources</Annotation>: where the conversations come from
