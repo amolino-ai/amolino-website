@@ -61,9 +61,6 @@ export const APP_LABELS = {
   showMore: (count: number) => `Show +${count} more`,
   showLess: 'Show less',
   suggestedActions: 'Suggested actions',
-  closeSuggestedActions: 'Close suggested actions',
-  /** Reasons/ReasonItem/ReasonItem.tsx */
-  openSuggestedAction: 'Open suggested action',
   /** CompetitorsDrawerContent.tsx */
   product: 'Product:',
   features: 'Features:',

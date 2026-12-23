@@ -40,11 +40,11 @@ noSuggestedActions: Nothing is hurting this deal right now, so there are no sugg
 # A hint under each part shown on its own (<InteractiveWidget name="opportunity-details_health-indicators_health-reasons" />
 # and so on), keyed by the part. Optional.
 partHints:
-  health: Switch sample opportunity to compare deals, and click ⚡ next to a reason that hurts to see the suggested actions.
+  health: Switch sample opportunity to compare a healthy deal, a critical one and one that missed its close date.
   health-banner: Switch sample opportunity to see each of the three banners.
   health-level: Switch sample opportunity to compare a healthy deal with a critical one.
   health-history: Choose 1W, 1M, 6M or All time, then point at the line to see what happened on a date.
-  health-reasons: Click ⚡ next to a reason that hurts to see the suggested actions.
+  health-reasons: Switch sample opportunity to compare the reasons for each deal.
   health-actions: Switch sample opportunity to see the suggested actions for each deal.
   indicators-blockers: Switch sample opportunity to compare the blockers in each deal.
   indicators-competitors: Switch sample opportunity to compare the competitors in each deal.
