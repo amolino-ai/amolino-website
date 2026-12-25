@@ -7,6 +7,7 @@
 import fs from 'fs';
 import path from 'path';
 import { MDX_ROUTE_CONTENT, contentPages } from '../src/lib/content/content-routes';
+import { NOINDEX_PATHS } from '../src/lib/seo/noindex-paths';
 
 const BASE_URL = 'https://amolino.ai';
 const BUILD_DIR = '.next/server/app';
@@ -17,7 +18,7 @@ const APP_ROUTES_MANIFEST = '.next/app-path-routes-manifest.json';
 const PRERENDER_MANIFEST = '.next/prerender-manifest.json';
 
 /** Pages kept out of the sitemap on purpose (they also set robots noindex). */
-const EXCLUDED_PATHS = ['/login', '/mdx'];
+const EXCLUDED_PATHS = NOINDEX_PATHS;
 
 /** Next's internal routes, such as /_not-found, start with this. */
 const INTERNAL_ROUTE_PREFIX = '/_';

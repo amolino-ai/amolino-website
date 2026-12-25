@@ -1,12 +1,12 @@
 import glob from 'fast-glob';
 import type { MetadataRoute } from 'next';
 import { getAllBlogPosts, getAllHelpArticles } from '@/lib/content';
+import { NOINDEX_PATHS } from '@/lib/seo/noindex-paths';
 
 const APP_DIR = 'src/app';
 const PAGE_FILES = '**/page.{tsx,mdx}';
 
-// Pages kept out of search results (they also set robots noindex).
-const EXCLUDED_PATHS = new Set(['/login', '/mdx']);
+const EXCLUDED_PATHS = new Set(NOINDEX_PATHS);
 
 const DYNAMIC_SEGMENT = /^\[(\.\.\.)?([^\]]+)\]$/;
 const ROUTE_GROUP = /^\(.*\)$/;

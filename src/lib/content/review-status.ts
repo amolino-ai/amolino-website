@@ -2,14 +2,14 @@ import { parseHelpArticleReview } from './help-review'
 import type { HelpArticleReview } from './types'
 
 export enum ReviewStatus {
-  /** Frontmatter has both reviewedOn and reviewedBy. */
+  /** The page's MDX frontmatter or YAML file has both reviewedOn and reviewedBy. */
   Reviewed = 'reviewed',
-  /** Frontmatter, but no review yet. */
+  /** The page has an MDX or YAML file, but no review yet (or no frontmatter). */
   Unreviewed = 'unreviewed',
   /** reviewedOn / reviewedBy are filled in wrongly (only one of them, or a bad date). */
   Invalid = 'invalid',
-  /** No frontmatter: a page built from YAML or code, or an MDX page (in content/ or src/app/) without a frontmatter block. */
-  NoFrontmatter = 'no-frontmatter',
+  /** No MDX or YAML file to hold a review: the page is built in code. */
+  BuiltInCode = 'built-in-code',
 }
 
 /** The part of the site a page belongs to, in report order. */
@@ -63,8 +63,8 @@ function toIsoDay(value: unknown): string | undefined {
 }
 
 /**
- * The review status of one page. `frontmatter` is null when the page has none, because it isn't an
- * MDX page or its file has no frontmatter block.
+ * The review status of one page. `frontmatter` is the MDX frontmatter or the YAML file's top level, or
+ * null when the page is built in code and has no content file.
  */
 export function getPageReviewStatus(
   page: { path: string; file?: string },
@@ -72,7 +72,7 @@ export function getPageReviewStatus(
 ): PageReviewStatus {
   const base = { ...page, area: getPageArea(page.path) }
   if (frontmatter === null) {
-    return { ...base, status: ReviewStatus.NoFrontmatter }
+    return { ...base, status: ReviewStatus.BuiltInCode }
   }
   const lastUpdated = toIsoDay(frontmatter.lastUpdated) ?? toIsoDay(frontmatter.publishedAt)
   const withDate = lastUpdated ? { ...base, lastUpdated } : base
