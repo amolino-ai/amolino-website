@@ -1,0 +1,49 @@
+---
+title: 'Stalled'
+excerpt: 'Deals your team is still working on that aren''t getting any closer to closing.'
+seoTitle: 'Stalled Deals: Find Opportunities That Stopped Progressing'
+seoDescription: 'How AmolinoAI finds stalled deals, the ones your team keeps working on without getting closer to closing, and how to read the friction index and chart.'
+publishedAt: '2026-12-25'
+lastUpdated: '2026-12-25'
+order: 1
+tags: ['pipeline', 'patterns', 'stalled']
+concepts: ['concepts/pipeline-patterns', 'concepts/sales-cycle']
+---
+
+A **stalled** deal is one your team is still working on, but it isn't getting any closer to closing. There are emails and meetings, yet the deal's <Annotation type="concept" to="concepts/opportunity-health-rating">health</Annotation> doesn't improve.
+
+## Try it
+
+<InteractiveWidget name="pipeline-patterns_decaying_stalled" />
+
+## What counts as stalled
+
+An open deal is stalled when all of these are true:
+
+- **Your team has been active on it recently.** Amolino looks back over 25% of your <Annotation type="concept" to="concepts/sales-cycle">average sales cycle</Annotation>, so 15 days if your deals usually take 60. Emails your team sent count, and so do meetings, messages and files. Emails from the customer don't.
+- **Its health is below Healthy**: Progressing, At risk or Critical.
+- **Its health hasn't clearly improved** in that time.
+
+A deal with no recent activity isn't stalled. If it stays quiet for long enough, it's a <Annotation type="page" to="pages/pipeline-patterns/zombie">Zombie</Annotation> instead.
+
+## Reading the card
+
+| Part | What it shows |
+| ---- | ------------- |
+| **Friction index** | How much activity your stalled deals take for what they're worth. Higher means more effort for each dollar. |
+| **Median amount** | The middle deal value. Half the stalled deals are worth more, and half less. |
+| **Value by opportunity difficulty** | The value of your stalled deals, split into three equal groups from least to most friction. |
+
+Friction compares your stalled deals with each other, so there will always be some in **High friction**. A deal with no amount has no friction, so it isn't on the chart.
+
+## What to do about stalled deals
+
+- **Start with Low friction.** These deals are worth the most for the effort they take.
+- **Change the approach, not the pace.** More of the same follow-ups rarely moves a stalled deal. Bring in someone new, or go back to the problem the customer wants to solve.
+- **Read the health reasons.** Open the deal and look at <Annotation type="page" to="pages/opportunity-details/health-indicators/health-rating">Health rating</Annotation> to see what's holding it back.
+- **Question High friction deals.** If a small deal takes a lot of work, ask whether it's worth it.
+
+## Next steps
+
+- <Annotation type="page" to="pages/pipeline-patterns/zombie">Zombie</Annotation>: deals with no activity at all
+- <Annotation type="page" to="pages/pipeline-patterns/gone-silent">Gone silent</Annotation>: deals where the customer has stopped replying

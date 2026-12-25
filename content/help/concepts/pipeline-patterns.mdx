@@ -1,0 +1,67 @@
+---
+title: 'Pipeline patterns'
+excerpt: 'What a pattern is, how Amolino finds the deals that follow one, and why a deal can be in more than one.'
+seoTitle: 'Pipeline Patterns: How AmolinoAI Spots Deals in Trouble'
+seoDescription: 'What pipeline patterns are in AmolinoAI, how each of the ten is found from your emails, meetings and CRM, and why one deal can follow several at once.'
+publishedAt: '2026-12-25'
+lastUpdated: '2026-12-25'
+order: 4
+tags: ['concepts', 'pipeline', 'patterns']
+related: ['concepts/sales-cycle', 'concepts/meddpicc']
+---
+
+A **pattern** is something that goes wrong with deals in the same way again and again: the customer stops replying, the close date keeps moving, nobody knows who signs. Amolino checks every open <Annotation type="glossary" to="sales-opportunity">sales opportunity</Annotation> for ten of these patterns and groups the deals it finds on the <Annotation type="page" to="pages/pipeline-patterns">Pipeline patterns page</Annotation>.
+
+## Try it
+
+<InteractiveWidget name="pipeline-patterns_all-groups" />
+
+## Patterns and health
+
+A pattern isn't the same as <Annotation type="concept" to="concepts/opportunity-health-rating">health</Annotation>:
+
+- **Health** says *how likely* a deal is to close on time.
+- **A pattern** says *what's wrong* with it, so you know what to do.
+
+You'll sometimes find a healthy deal in a pattern. That isn't a mistake. A deal can be going well and still have no amount in the CRM.
+
+## The ten patterns
+
+| Pattern | A deal is in it when |
+| ------- | -------------------- |
+| <Annotation type="page" to="pages/pipeline-patterns/stalled">Stalled</Annotation> | Your team is active, but health isn't improving |
+| <Annotation type="page" to="pages/pipeline-patterns/slipping">Slipping</Annotation> | Amolino's close date has moved later at least twice |
+| <Annotation type="page" to="pages/pipeline-patterns/zombie">Zombie</Annotation> | Nobody has worked on it for more than half a sales cycle |
+| <Annotation type="page" to="pages/pipeline-patterns/gone-silent">Gone silent</Annotation> | Your team is in touch, but the customer isn't replying |
+| <Annotation type="page" to="pages/pipeline-patterns/pushed-in">Pushed in</Annotation> | It was meant to close last quarter |
+| <Annotation type="page" to="pages/pipeline-patterns/past-close-date">Past close date</Annotation> | Its close date has gone by |
+| <Annotation type="page" to="pages/pipeline-patterns/missing-close-amount">Missing close amount</Annotation> | It's due to close, but has no amount |
+| <Annotation type="page" to="pages/pipeline-patterns/hollow-qualification">Hollow qualification</Annotation> | There are major gaps in its <Annotation type="concept" to="concepts/meddpicc">MEDDPICC</Annotation> |
+| <Annotation type="page" to="pages/pipeline-patterns/next-step-missing">Next step missing</Annotation> | Nothing is agreed about what happens next |
+| <Annotation type="page" to="pages/pipeline-patterns/thin-stakeholder-engagement">Thin stakeholder engagement</Annotation> | It involves fewer people than the deals you win |
+
+## A deal can follow several patterns
+
+Problems come together. A deal with no next step often goes silent, then turns into a zombie. So the same deal can be on several cards.
+
+That means **you can't add the cards up**. Three cards with five deals each could be fifteen deals or just five. The totals beside each group do this for you: they count each deal once, however many of the group's patterns it's in.
+
+One pair never overlaps: a deal can't be both Stalled and Zombie, because one needs recent activity and the other needs none.
+
+## Where the time limits come from
+
+"Quiet for too long" means something different for a two-week sale and a six-month one. So Stalled, Zombie, Gone silent and Next step missing use <Annotation type="concept" to="concepts/sales-cycle">your sales cycle</Annotation> rather than a fixed number of days.
+
+## Compared with last week
+
+The badge on a card compares it with seven days ago. A change can mean different things:
+
+- **The number went down** because deals were fixed, or because they were closed.
+- **The number went up** because more deals fell into the pattern, or because new deals were added to the quarter.
+
+Open the card to see which deals are in it before you decide which it is.
+
+## Next steps
+
+- <Annotation type="page" to="pages/pipeline-patterns">Pipeline patterns page</Annotation>: a tour of the page, and how to use it in a pipeline review
+- <Annotation type="concept" to="concepts/sales-cycle">Your sales cycle</Annotation>: how the time limits are worked out

@@ -96,6 +96,21 @@ opportunity-details_health-indicators_health-level ← another part
 | **Opportunity details: wireframes** | |
 | `opportunity-details_wireframe` | The whole page |
 | `opportunity-details_<piece>_wireframe` | One piece of the page (list below) |
+| **Pipeline patterns: whole page and explainer** | |
+| `pipeline-patterns_wireframe` | Wireframe of the whole page; each pattern links to its help page |
+| `pipeline-patterns_all-groups` | The whole page, live: all three groups, their totals and the metric picker |
+| `pipeline-patterns_sales-cycle-windows` | Slider: how the patterns' time limits follow the average sales cycle |
+| **Pipeline patterns: one card, by group** | |
+| `pipeline-patterns_decaying_stalled` | Stalled |
+| `pipeline-patterns_decaying_slipping` | Slipping |
+| `pipeline-patterns_decaying_zombie` | Zombie |
+| `pipeline-patterns_decaying_gone-silent` | Gone silent |
+| `pipeline-patterns_decaying_pushed-in` | Pushed in |
+| `pipeline-patterns_bad-crm-hygiene_past-close-date` | Past close date |
+| `pipeline-patterns_bad-crm-hygiene_missing-close-amount` | Missing close amount |
+| `pipeline-patterns_execution-risk_hollow-qualification` | Hollow qualification |
+| `pipeline-patterns_execution-risk_next-step-missing` | Next step missing |
+| `pipeline-patterns_execution-risk_thin-stakeholder-engagement` | Thin stakeholder engagement |
 
 Wireframe pieces:
 

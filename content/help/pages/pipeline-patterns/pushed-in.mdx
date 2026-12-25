@@ -1,0 +1,50 @@
+---
+title: 'Pushed in'
+excerpt: 'Deals that were meant to close last quarter and have moved into this one.'
+seoTitle: 'Pushed In: Deals Carried Over from Last Quarter'
+seoDescription: 'How AmolinoAI finds deals that were expected to close last quarter and moved into this one, and how to read the chart of pushes by deal size.'
+publishedAt: '2026-12-25'
+lastUpdated: '2026-12-25'
+order: 5
+tags: ['pipeline', 'patterns', 'pushed in', 'close date']
+concepts: ['concepts/pipeline-patterns']
+---
+
+A **pushed in** deal was meant to close last quarter and now has a close date in this one. These deals make a new quarter look strong on day one, but they've already missed one date.
+
+## Try it
+
+<InteractiveWidget name="pipeline-patterns_decaying_pushed-in" />
+
+## What counts as pushed in
+
+An open deal is pushed in when:
+
+- its **close date is in the quarter you're looking at**, and
+- **an earlier close date was in the quarter before**.
+
+A deal whose date moved within the same quarter isn't pushed in. If its date keeps moving, look for it in <Annotation type="page" to="pages/pipeline-patterns/slipping">Slipping</Annotation>.
+
+## Reading the card
+
+| Part | What it shows |
+| ---- | ------------- |
+| **Times previous pushed (median)** | How many times the middle deal's close date has changed. **2x** means twice. |
+| **Median amount** | The middle deal value. |
+| **Number of pushes by opportunity size** | How many deals there are for each number of changes (up the side) and deal size (along the bottom). |
+
+Two things to know about the chart:
+
+- **The sizes come from your own deals.** Amolino splits the range from your smallest to your largest pushed in deal into three. If one deal is much bigger than the rest, most of the others end up in the first column.
+- **Deals with no amount have no bubble.** They still count in the card's total.
+
+## What to do about pushed in deals
+
+- **Start at the top right:** big deals that have moved three times or more. Don't count on them without a good reason.
+- **Ask what's different this quarter.** If the answer is "nothing", the deal will probably move again.
+- **Leave room in your forecast.** If a lot of this quarter's pipeline came from last quarter, plan for some of it to move again.
+
+## Next steps
+
+- <Annotation type="page" to="pages/pipeline-patterns/slipping">Slipping</Annotation>: deals whose dates keep moving
+- <Annotation type="page" to="pages/dashboard/forecast">Forecast dashboard</Annotation>: what Amolino expects to close this quarter

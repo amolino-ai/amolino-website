@@ -1,0 +1,40 @@
+---
+title: 'Your sales cycle'
+excerpt: 'How Amolino uses the time your deals usually take to decide what counts as too quiet.'
+seoTitle: 'Average Sales Cycle: How AmolinoAI Sets Time Limits'
+seoDescription: 'How AmolinoAI uses your average sales cycle to decide when a deal has stalled, gone silent or turned into a zombie, with a slider to try your own.'
+publishedAt: '2026-12-25'
+lastUpdated: '2026-12-25'
+order: 5
+tags: ['concepts', 'sales cycle', 'pipeline']
+---
+
+Your **average sales cycle** is how long your team's deals usually take to close. Amolino uses it to decide what counts as "too quiet", because ten days without an email is normal in a six-month sale and worrying in a two-week one.
+
+## Try it
+
+<InteractiveWidget name="pipeline-patterns_sales-cycle-windows" />
+
+## Which patterns use it
+
+| Pattern | Time limit |
+| ------- | ---------- |
+| <Annotation type="page" to="pages/pipeline-patterns/stalled">Stalled</Annotation> | Looks back over **25%** of a sales cycle |
+| <Annotation type="page" to="pages/pipeline-patterns/gone-silent">Gone silent</Annotation> | Looks back over **25%** of a sales cycle |
+| <Annotation type="page" to="pages/pipeline-patterns/zombie">Zombie</Annotation> | No activity for more than **50%** of a sales cycle |
+| <Annotation type="page" to="pages/pipeline-patterns/next-step-missing">Next step missing</Annotation> | Each bar on its chart covers **25%** of a sales cycle |
+
+For example, if your deals usually take 60 days, a deal has gone silent after 15 days without a reply, and it's a zombie after 30 days without any activity.
+
+## Each pipeline has its own
+
+If you have more than one pipeline, each uses its own average. Renewals often close faster than new business, so a renewal turns into a zombie sooner.
+
+## When you're new to Amolino
+
+Until Amolino has enough of a pipeline's history to work out an average, these patterns use **15 days**, which is also the shortest they ever use. With limits that short, more deals will show up as silent or zombies at first. This settles down once Amolino knows how long your deals really take.
+
+## Next steps
+
+- <Annotation type="concept" to="concepts/pipeline-patterns">Pipeline patterns</Annotation>: all ten patterns
+- <Annotation type="concept" to="concepts/opportunity-health-rating">Opportunity health</Annotation>: it also takes your sales cycle into account
