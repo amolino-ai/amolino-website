@@ -1,0 +1,18 @@
+# Text for the dev-mode review banner. It only appears under `next dev`, after visiting a page
+# with ?dev_mode=true (and stays on until ?dev_mode=false). {date}, {name}, {error} and {count} are filled in.
+label: 'Dev mode'
+reviewed: 'Reviewed {date} by {name}'
+notReviewed: 'Not reviewed'
+invalid: 'Not reviewed: {error}'
+builtInCode: 'No content file: this page is built in code'
+turnOff: 'Turn off with ?dev_mode=false'
+# The two page menus. {count} is the number of pages in each.
+reviewedMenu: 'Reviewed ({count})'
+notReviewedMenu: 'Not reviewed ({count})'
+invalidTag: 'review fields wrong'
+# Headings that group the pages in each menu. {section} is a Help center tab, e.g. Concepts.
+groups:
+  website: 'Website'
+  helpSection: 'Help · {section}'
+  blog: 'Blog'
+  glossary: 'Glossary'

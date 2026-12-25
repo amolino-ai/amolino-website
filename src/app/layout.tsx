@@ -15,6 +15,7 @@ import { Inter, JetBrains_Mono, Lexend, Manrope } from 'next/font/google';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from '@vercel/analytics/next';
 import { RB2BScript, ApolloScript, InstantlyScript, HappierLeadsScript } from '@/components/TrackingScripts';
+import { DevModeBanner } from '@/components/dev-mode/DevModeBanner';
 
 
 // Font configurations
@@ -101,6 +102,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ApolloScript appId="67bc851a9bad43001da9ade8" />
         <InstantlyScript pid="1yBt6e3kBBth7Eka1" />
         <HappierLeadsScript clientId="568kQ16Wk7YDHk6HZaWyD2" />
+        {/* Dev mode's review banner: only under `next dev`, and only after ?dev_mode=true. */}
+        {process.env.NODE_ENV === 'development' && <DevModeBanner />}
         <PostHogProvider>
           <Providers>
             {/* Add DefaultSeo component here */}

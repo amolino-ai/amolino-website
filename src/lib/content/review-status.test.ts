@@ -4,11 +4,11 @@ import { getFirstSegment, getPageArea, getPageReviewStatus, PageArea, ReviewStat
 const PAGE = { path: '/help/pages/opportunity-details', file: 'content/help/pages/opportunity-details.mdx' }
 
 describe('getPageReviewStatus', () => {
-  it('reports a page without frontmatter', () => {
-    expect(getPageReviewStatus({ path: '/pricing' }, null)).toEqual({
-      path: '/pricing',
+  it('reports a page without a content file as built in code', () => {
+    expect(getPageReviewStatus({ path: '/company' }, null)).toEqual({
+      path: '/company',
       area: PageArea.Website,
-      status: ReviewStatus.NoFrontmatter,
+      status: ReviewStatus.BuiltInCode,
     })
   })
 

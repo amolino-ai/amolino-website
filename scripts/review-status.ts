@@ -1,16 +1,16 @@
 /**
- * Lists every page on the site by review status: reviewed, unreviewed, or no frontmatter.
+ * Lists every page on the site by review status: reviewed, unreviewed, or built in code.
  *
  *   npm run review:status               summary, then a table of pages for each status
  *   npm run review:status -- --summary  summary only
  *   npm run review:status -- --json     every page as JSON
  *
  * Pages come from the last build's sitemap (run `npm run build` first), plus every MDX page read
- * fresh from content/, so a new help article shows up even before the next build.
+ * fresh from content/, so a new help article shows up even before the next build. A YAML page's review
+ * is read from its file in YAML_PAGE_FILES (src/lib/content/page-review-files.ts).
  */
 
 import fs from 'fs'
-import matter from 'gray-matter'
 import path from 'path'
 import {
   Align,
@@ -24,13 +24,12 @@ import {
   type TableRow,
 } from '../src/lib/cli/terminal'
 import { allContentPages } from '../src/lib/content/content-routes'
+import { allReviewablePages, readReviewFields } from '../src/lib/content/page-review-files'
 import { getPageReviewStatus, PageArea, ReviewStatus, type PageReviewStatus } from '../src/lib/content/review-status'
 
 const SITEMAP_PATH = '.next/server/app/sitemap.xml.body'
 const APP_DIR = 'src/app'
-/** A route's own page file in the app folder; only an MDX one can have frontmatter. */
-const APP_PAGE_FILES = ['page.mdx', 'page.tsx']
-const MDX_EXTENSION = '.mdx'
+const APP_CODE_PAGE = 'page.tsx'
 
 const JSON_FLAG = '--json'
 const SUMMARY_FLAG = '--summary'
@@ -57,7 +56,7 @@ const STATUS_DISPLAY: Record<ReviewStatus, { label: string; symbol: string; styl
     label: 'Unreviewed',
     symbol: '○',
     style: Style.Yellow,
-    hint: 'has frontmatter, but no reviewedOn / reviewedBy',
+    hint: 'MDX or YAML file without reviewedOn / reviewedBy',
   },
   [ReviewStatus.Invalid]: {
     label: 'Invalid review',
@@ -65,21 +64,20 @@ const STATUS_DISPLAY: Record<ReviewStatus, { label: string; symbol: string; styl
     style: Style.Red,
     hint: 'one of reviewedOn / reviewedBy, or a bad date',
   },
-  [ReviewStatus.NoFrontmatter]: {
-    label: 'No frontmatter',
+  [ReviewStatus.BuiltInCode]: {
+    label: 'Built in code',
     symbol: '–',
     style: Style.Cyan,
-    hint: 'built from YAML or code',
+    hint: 'no MDX or YAML file to review',
   },
 }
-const STATUS_ORDER = [ReviewStatus.Reviewed, ReviewStatus.Unreviewed, ReviewStatus.Invalid, ReviewStatus.NoFrontmatter]
+const STATUS_ORDER = [ReviewStatus.Reviewed, ReviewStatus.Unreviewed, ReviewStatus.Invalid, ReviewStatus.BuiltInCode]
 const AREA_ORDER = [PageArea.Website, PageArea.Help, PageArea.Blog, PageArea.Glossary]
 
-/** How a page without frontmatter is built, for the "Built from" column. */
+/** How a page without a content file is built, for the "Built from" column. */
 const BUILT_FROM = {
   code: 'code (page.tsx)',
-  mdx: 'MDX in src/app, no frontmatter',
-  yaml: 'YAML (dynamic route)',
+  dynamicRoute: 'code (dynamic route)',
 } as const
 
 // ---------- collecting ----------
@@ -90,27 +88,27 @@ function readSitemapPaths(): string[] {
   return [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
 }
 
-/** A file's frontmatter, or null if it has no frontmatter block. */
-function readFrontmatter(file: string): Record<string, unknown> | null {
-  const source = fs.readFileSync(file, 'utf-8')
-  if (!matter.test(source)) return null
-  return matter(source).data
+/** The page.tsx in src/app for a route built in code, e.g. /company -> src/app/company/page.tsx. */
+function appCodePageFile(pagePath: string): string | undefined {
+  const file = path.join(APP_DIR, pagePath, APP_CODE_PAGE)
+  return fs.existsSync(file) ? file : undefined
 }
 
-/** The page file in src/app for a static route, e.g. /company/privacy -> src/app/company/privacy/page.mdx. */
-function appPageFile(pagePath: string): string | undefined {
-  return APP_PAGE_FILES.map((name) => path.join(APP_DIR, pagePath, name)).find((file) => fs.existsSync(file))
-}
-
+/**
+ * A page with a content file (MDX, or YAML from YAML_PAGE_FILES) is reviewed or not by that file; one without
+ * frontmatter or review fields counts as unreviewed. A page built in code has no content file to review.
+ */
 function collectStatuses(): PageReviewStatus[] {
-  const contentFileByPath = new Map(allContentPages().map((page) => [page.path, page.file]))
-  const paths = new Set([...readSitemapPaths(), ...contentFileByPath.keys()])
+  const contentFileByPath = new Map(allReviewablePages().map((page) => [page.path, page.file]))
+  const paths = new Set([...readSitemapPaths(), ...allContentPages().map((page) => page.path)])
 
   return [...paths]
     .map((pagePath) => {
-      const file = contentFileByPath.get(pagePath) ?? appPageFile(pagePath)
-      const frontmatter = file?.endsWith(MDX_EXTENSION) ? readFrontmatter(file) : null
-      return getPageReviewStatus({ path: pagePath, file }, frontmatter)
+      const contentFile = contentFileByPath.get(pagePath)
+      if (contentFile) {
+        return getPageReviewStatus({ path: pagePath, file: contentFile }, readReviewFields(contentFile) ?? {})
+      }
+      return getPageReviewStatus({ path: pagePath, file: appCodePageFile(pagePath) }, null)
     })
     .sort((a, b) => AREA_ORDER.indexOf(a.area) - AREA_ORDER.indexOf(b.area) || a.path.localeCompare(b.path))
 }
@@ -147,7 +145,7 @@ function printHeader(pages: PageReviewStatus[]) {
   const builtAt = formatBuildTime(fs.statSync(SITEMAP_PATH).mtime)
   console.log()
   console.log(paint(`${INDENT}Page review status`, Style.Bold) + paint(`  ·  ${pages.length} pages`, Style.Dim))
-  console.log(paint(`${INDENT}Sitemap from the build of ${builtAt} · MDX pages read now`, Style.Dim))
+  console.log(paint(`${INDENT}Sitemap from the build of ${builtAt} · content files read now`, Style.Dim))
   console.log()
 }
 
@@ -204,8 +202,7 @@ function printAreaTable(pages: PageReviewStatus[]) {
 }
 
 function builtFrom(page: PageReviewStatus): string {
-  if (!page.file) return BUILT_FROM.yaml
-  return page.file.endsWith(MDX_EXTENSION) ? BUILT_FROM.mdx : BUILT_FROM.code
+  return page.file ? BUILT_FROM.code : BUILT_FROM.dynamicRoute
 }
 
 /** Each status's own columns, after Area and Page. */
@@ -223,7 +220,7 @@ function detailColumns(status: ReviewStatus): {
       return { columns: [{ header: 'Last updated' }], cells: (page) => [page.lastUpdated ?? '–'] }
     case ReviewStatus.Invalid:
       return { columns: [{ header: 'Problem', shrink: true }], cells: (page) => [page.error ?? ''] }
-    case ReviewStatus.NoFrontmatter:
+    case ReviewStatus.BuiltInCode:
       return { columns: [{ header: 'Built from' }], cells: (page) => [builtFrom(page)] }
   }
 }
