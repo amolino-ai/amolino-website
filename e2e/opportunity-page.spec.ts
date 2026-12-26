@@ -117,9 +117,13 @@ test('keyboard focus on a linked piece explains it too', async ({ page }) => {
   await page.keyboard.press('Shift+Tab')
   await page.keyboard.press('Tab')
   await expect(box).toBeFocused()
-  // The previous box's explanation goes away, so only this one is left.
+  // Wait for this box's explanation first: until it opens, the previous box's can be the only one showing.
+  const explanation = page
+    .getByRole('tooltip')
+    .filter({ hasText: copy.pieceDescriptions[OpportunityPagePiece.Indicators] })
+  await expect(explanation).toBeVisible()
   await expect(page.getByRole('tooltip')).toHaveCount(1)
-  await expect(page.getByRole('tooltip')).toContainText(copy.pieceDescriptions[OpportunityPagePiece.Indicators])
+  await expect(explanation).toBeVisible()
 })
 
 test('clicking the Indicators box opens the Health indicators page', async ({ page }) => {
