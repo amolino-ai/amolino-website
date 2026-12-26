@@ -1,0 +1,53 @@
+---
+title: 'Slipping'
+excerpt: 'Deals whose expected close date keeps moving later.'
+seoTitle: 'Slipping Deals: Find Close Dates That Keep Moving'
+seoDescription: 'How AmolinoAI finds slipping deals, the ones whose close date has been pushed out more than once on new evidence, and how to read their health chart.'
+publishedAt: '2026-12-25'
+lastUpdated: '2026-12-25'
+order: 2
+tags: ['pipeline', 'patterns', 'slipping', 'close date']
+concepts: ['concepts/pipeline-patterns']
+---
+
+A **slipping** deal is one whose close date keeps moving later. One delay can happen to any deal. When it happens again, it's a pattern.
+
+## Try it
+
+<InteractiveWidget name="pipeline-patterns_decaying_slipping" />
+
+## What counts as slipping
+
+An open deal is slipping when **Amolino's own close date for it has moved later at least twice**, each time because of something new, such as an email saying the budget meeting has been postponed.
+
+This isn't the date your team typed into the CRM. Amolino works out its own date from the deal's conversations. See <Annotation type="workflow" to="how-do-i/estimate-when-an-opportunity-will-close">Estimate when an opportunity will close</Annotation> to find it and see why it moved.
+
+## Slipping or pushed in?
+
+The two are easy to mix up:
+
+| | Slipping | <Annotation type="page" to="pages/pipeline-patterns/pushed-in">Pushed in</Annotation> |
+| - | -------- | --------- |
+| **Asks** | Does the date keep moving? | Was this deal meant to close last quarter? |
+| **Needs** | Two or more delays, each with a reason | A close date that used to be last quarter |
+
+A deal can be both.
+
+## Reading the card
+
+| Part | What it shows |
+| ---- | ------------- |
+| **Median deal value** | The middle value of your slipping deals. If it goes up, bigger deals are slipping. |
+| **Health distribution of slipping opportunities** | How many slipping deals are at each <Annotation type="concept" to="concepts/opportunity-health-rating">health</Annotation> level. |
+
+## What to do about slipping deals
+
+- **Look at Critical and At risk first.** A deal that keeps slipping and is in poor health may not close at all.
+- **Don't ignore the healthy ones.** A healthy deal that slips usually has a real reason, such as a slow approval. Plan around it.
+- **Find out what the date depends on.** Ask the customer what has to happen before they can sign, and who does it. Then agree a date based on that.
+- **Take it out of this quarter's forecast** if nothing has changed since the last delay.
+
+## Next steps
+
+- <Annotation type="page" to="pages/pipeline-patterns/pushed-in">Pushed in</Annotation>: deals left over from last quarter
+- <Annotation type="page" to="pages/pipeline-patterns/past-close-date">Past close date</Annotation>: deals whose date has already gone by

@@ -1,0 +1,445 @@
+# The sample company's Pipeline page: two pipelines and their open deals, for the pipeline_* widgets.
+# Every company here is fictional. The cards are worked out from these deals by src/lib/demo-data/pipeline-patterns.ts,
+# using the app's rules, so to change a card, change its deals.
+# This is separate from sample-company.yaml because the Forecast widget adds up every deal in that file.
+
+# "Today" for this sample. Mid-quarter, so some deals are overdue and others are still to come.
+as_of: '2026-11-16'
+quarter:
+  label: Q4 - 2026
+  start: '2026-10-01'
+  end: '2026-12-31'
+  previous_start: '2026-07-01'
+
+# last_week: each card's first number a week ago, for its "last week" badge. Leave one out and the card has no badge.
+pipelines:
+  - id: new-business
+    name: New business
+    average_sales_cycle_days: 64
+    # The middle number of customer contacts on deals won in the last year.
+    won_deal_stakeholders: 5
+    last_week:
+      stalled: 0.07
+      slipping: 97000
+      zombie: 45
+      gone_silent: 17
+      pushed_in: 1
+      past_close_date: 4
+      missing_close_amount: 63
+      hollow_qualification: 0.35
+      next_step_missing: 62
+      thin_stakeholder_engagement: -3
+  - id: renewals
+    name: Renewals
+    average_sales_cycle_days: 40
+    won_deal_stakeholders: 3
+    last_week:
+      zombie: 21
+      past_close_date: 3
+      next_step_missing: 21
+
+# value: null when the CRM has no amount. earlier_health_score: health a quarter of a sales cycle ago.
+# last_outreach: the last email your team sent, or other activity such as a meeting.
+# recent_outreach_count: how many of those in the last quarter of a sales cycle.
+# assessed_meddpicc: the MEDDPICC fields Amolino has evidence for, good or bad.
+opportunities:
+  - id: argent-flats
+    name: Argent Flats – Core tray supply
+    pipeline_id: new-business
+    value: 84000
+    close_date: '2026-10-09'
+    previous_close_dates: ['2026-08-21', '2026-09-18']
+    created_date: '2026-06-02'
+    health_score: 0.31
+    earlier_health_score: 0.34
+    pushed_out: 1
+    last_outreach: '2026-11-10'
+    recent_outreach_count: 4
+    last_reply: '2026-11-11'
+    has_next_step: true
+    stakeholder_count: 4
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition]
+  - id: banksia-ridge
+    name: Banksia Ridge – Sample bag contract
+    pipeline_id: new-business
+    value: 46000
+    close_date: '2026-10-30'
+    previous_close_dates: ['2026-08-28', '2026-09-30']
+    created_date: '2026-07-14'
+    health_score: 0.42
+    earlier_health_score: 0.45
+    pushed_out: 2
+    last_outreach: '2026-11-12'
+    recent_outreach_count: 6
+    last_reply: '2026-10-27'
+    has_next_step: false
+    stakeholder_count: 3
+    assessed_meddpicc: [metrics, identify_pain, champion, competition]
+  - id: coolabah-creek
+    name: Coolabah Creek – Safety kit refresh
+    pipeline_id: new-business
+    value: 22000
+    close_date: '2026-11-06'
+    previous_close_dates: []
+    created_date: '2026-08-20'
+    health_score: 0.58
+    earlier_health_score: 0.5
+    pushed_out: 0
+    last_outreach: '2026-11-05'
+    recent_outreach_count: 2
+    last_reply: '2026-11-06'
+    has_next_step: true
+    stakeholder_count: 5
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition]
+  - id: drovers-quarry
+    name: Drovers Quarry – Storage racking
+    pipeline_id: new-business
+    value: 138000
+    close_date: '2026-12-11'
+    previous_close_dates: ['2026-07-31', '2026-08-31', '2026-09-30']
+    created_date: '2026-05-11'
+    health_score: 0.22
+    earlier_health_score: 0.3
+    pushed_out: 3
+    last_outreach: '2026-09-30'
+    recent_outreach_count: 0
+    last_reply: '2026-09-28'
+    has_next_step: false
+    stakeholder_count: 2
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria]
+  - id: emu-hollow
+    name: Emu Hollow – Field lab fit-out
+    pipeline_id: new-business
+    value: 190000
+    close_date: '2026-12-18'
+    previous_close_dates: []
+    created_date: '2026-07-01'
+    health_score: 0.81
+    earlier_health_score: 0.7
+    pushed_out: 0
+    last_outreach: '2026-11-13'
+    recent_outreach_count: 9
+    last_reply: '2026-11-14'
+    has_next_step: true
+    stakeholder_count: 7
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition, economic_buyer, paper_process]
+  - id: flintlock-basin
+    name: Flintlock Basin – Drill consumables
+    pipeline_id: new-business
+    value: 112000
+    close_date: '2026-11-27'
+    previous_close_dates: ['2026-09-25', '2026-10-30']
+    created_date: '2026-06-22'
+    health_score: 0.67
+    earlier_health_score: 0.66
+    pushed_out: 2
+    last_outreach: '2026-11-09'
+    recent_outreach_count: 7
+    last_reply: '2026-11-10'
+    has_next_step: true
+    stakeholder_count: 6
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition, economic_buyer]
+  - id: galah-springs
+    name: Galah Springs – Camp first aid
+    pipeline_id: new-business
+    value: 31000
+    close_date: '2026-10-16'
+    previous_close_dates: ['2026-08-14']
+    created_date: '2026-05-28'
+    health_score: 0.12
+    earlier_health_score: 0.2
+    pushed_out: 1
+    last_outreach: '2026-09-08'
+    recent_outreach_count: 0
+    last_reply: '2026-09-02'
+    has_next_step: false
+    stakeholder_count: 1
+    assessed_meddpicc: [identify_pain, economic_buyer]
+  - id: hollowback-logistics
+    name: Hollowback Logistics – Crate standardisation
+    pipeline_id: new-business
+    value: 67000
+    close_date: '2026-12-04'
+    previous_close_dates: []
+    created_date: '2026-08-10'
+    health_score: 0.48
+    earlier_health_score: 0.5
+    pushed_out: 0
+    last_outreach: '2026-11-11'
+    recent_outreach_count: 5
+    last_reply: '2026-10-24'
+    has_next_step: true
+    stakeholder_count: 4
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process]
+  - id: ibis-downs
+    name: Ibis Downs – Protective clothing supply
+    pipeline_id: new-business
+    value: null
+    close_date: '2026-11-20'
+    previous_close_dates: []
+    created_date: '2026-10-05'
+    health_score: 0.8
+    earlier_health_score: 0.76
+    pushed_out: 0
+    last_outreach: '2026-11-14'
+    recent_outreach_count: 3
+    last_reply: '2026-11-15'
+    has_next_step: true
+    stakeholder_count: 5
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process]
+  - id: jarrah-gully
+    name: Jarrah Gully – Marking supplies
+    pipeline_id: new-business
+    value: null
+    close_date: '2026-12-08'
+    previous_close_dates: []
+    created_date: '2026-09-14'
+    health_score: 0.77
+    earlier_health_score: 0.7
+    pushed_out: 0
+    last_outreach: '2026-11-12'
+    recent_outreach_count: 2
+    last_reply: '2026-11-09'
+    has_next_step: false
+    stakeholder_count: 3
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria]
+  - id: kurrajong-survey
+    name: Kurrajong Survey – Equipment lease
+    pipeline_id: new-business
+    value: null
+    close_date: '2026-12-21'
+    previous_close_dates: []
+    created_date: '2026-08-31'
+    health_score: 0.79
+    earlier_health_score: 0.78
+    pushed_out: 0
+    last_outreach: '2026-11-13'
+    recent_outreach_count: 4
+    last_reply: '2026-11-12'
+    has_next_step: true
+    stakeholder_count: 5
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition]
+  - id: lorikeet-haulage
+    name: Lorikeet Haulage – Spill kits
+    pipeline_id: new-business
+    value: 18500
+    close_date: '2026-11-30'
+    previous_close_dates: []
+    created_date: '2026-09-21'
+    health_score: 0.84
+    earlier_health_score: 0.8
+    pushed_out: 0
+    last_outreach: '2026-11-10'
+    recent_outreach_count: 3
+    last_reply: '2026-11-12'
+    has_next_step: true
+    stakeholder_count: 5
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition]
+  - id: magpie-reach
+    name: Magpie Reach – Core splitter stands
+    pipeline_id: new-business
+    value: 54000
+    close_date: '2026-12-15'
+    previous_close_dates: ['2026-09-11']
+    created_date: '2026-06-30'
+    health_score: 0.36
+    earlier_health_score: 0.4
+    pushed_out: 1
+    last_outreach: '2026-10-06'
+    recent_outreach_count: 0
+    last_reply: '2026-10-08'
+    has_next_step: false
+    stakeholder_count: 4
+    assessed_meddpicc: [metrics, identify_pain, decision_process, champion]
+  - id: numbat-station
+    name: Numbat Station – Storage upgrade
+    pipeline_id: new-business
+    value: 76000
+    close_date: '2026-11-25'
+    previous_close_dates: []
+    created_date: '2026-07-20'
+    health_score: 0.55
+    earlier_health_score: 0.52
+    pushed_out: 0
+    last_outreach: '2026-11-08'
+    recent_outreach_count: 4
+    last_reply: '2026-11-04'
+    has_next_step: false
+    stakeholder_count: 5
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process]
+  - id: osprey-point
+    name: Osprey Point – Lab consumables
+    pipeline_id: new-business
+    value: 97000
+    close_date: '2026-12-29'
+    previous_close_dates: ['2026-11-30', '2026-12-15']
+    created_date: '2026-09-02'
+    health_score: 0.88
+    earlier_health_score: 0.8
+    pushed_out: 2
+    last_outreach: '2026-11-15'
+    recent_outreach_count: 6
+    last_reply: '2026-11-13'
+    has_next_step: true
+    stakeholder_count: 6
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition, economic_buyer]
+  - id: potoroo-rail
+    name: Potoroo Rail – Site signage
+    pipeline_id: new-business
+    value: 29000
+    close_date: '2026-12-22'
+    previous_close_dates: []
+    created_date: '2026-08-03'
+    health_score: 0.29
+    earlier_health_score: 0.35
+    pushed_out: 0
+    last_outreach: '2026-09-21'
+    recent_outreach_count: 0
+    last_reply: '2026-09-17'
+    has_next_step: true
+    stakeholder_count: 3
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process]
+  - id: quoll-ridge
+    name: Quoll Ridge – Sampling equipment
+    pipeline_id: new-business
+    value: 41000
+    close_date: '2026-12-10'
+    previous_close_dates: []
+    created_date: '2026-09-09'
+    health_score: 0.5
+    earlier_health_score: 0.55
+    pushed_out: 0
+    last_outreach: '2026-11-13'
+    recent_outreach_count: 5
+    last_reply: '2026-10-29'
+    has_next_step: true
+    stakeholder_count: 5
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition]
+  - id: redgum-assay
+    name: Redgum Assay – Sample storage
+    pipeline_id: new-business
+    value: 12500
+    close_date: '2026-10-02'
+    previous_close_dates: []
+    created_date: '2026-04-30'
+    health_score: 0.18
+    earlier_health_score: 0.25
+    pushed_out: 0
+    last_outreach: '2026-10-20'
+    recent_outreach_count: 0
+    last_reply: '2026-10-18'
+    has_next_step: true
+    stakeholder_count: 5
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process]
+  - id: saltpan-supplies
+    name: Saltpan Supplies – Consumables renewal
+    pipeline_id: renewals
+    value: 26000
+    close_date: '2026-11-03'
+    previous_close_dates: []
+    created_date: '2026-09-15'
+    health_score: 0.8
+    earlier_health_score: 0.78
+    pushed_out: 0
+    last_outreach: '2026-11-12'
+    recent_outreach_count: 3
+    last_reply: '2026-11-13'
+    has_next_step: true
+    stakeholder_count: 3
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition]
+  - id: tallow-creek
+    name: Tallow Creek – Safety kit renewal
+    pipeline_id: renewals
+    value: 14000
+    close_date: '2026-12-01'
+    previous_close_dates: []
+    created_date: '2026-10-02'
+    health_score: 0.9
+    earlier_health_score: 0.88
+    pushed_out: 0
+    last_outreach: '2026-11-10'
+    recent_outreach_count: 2
+    last_reply: '2026-11-11'
+    has_next_step: true
+    stakeholder_count: 4
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition, economic_buyer]
+  - id: umber-plains
+    name: Umber Plains – Signage renewal
+    pipeline_id: renewals
+    value: 9500
+    close_date: '2026-12-18'
+    previous_close_dates: []
+    created_date: '2026-09-28'
+    health_score: 0.4
+    earlier_health_score: 0.5
+    pushed_out: 0
+    last_outreach: '2026-10-19'
+    recent_outreach_count: 0
+    last_reply: '2026-10-15'
+    has_next_step: false
+    stakeholder_count: 1
+    assessed_meddpicc: [metrics, identify_pain, champion]
+  - id: verdin-hills
+    name: Verdin Hills – Racking service renewal
+    pipeline_id: renewals
+    value: 38000
+    close_date: '2026-11-24'
+    previous_close_dates: ['2026-09-30']
+    created_date: '2026-08-24'
+    health_score: 0.85
+    earlier_health_score: 0.8
+    pushed_out: 2
+    last_outreach: '2026-11-14'
+    recent_outreach_count: 4
+    last_reply: '2026-11-14'
+    has_next_step: true
+    stakeholder_count: 3
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition, economic_buyer, paper_process]
+  - id: wattlebird
+    name: Wattlebird Mining – First aid renewal
+    pipeline_id: renewals
+    value: 12000
+    close_date: '2026-12-09'
+    previous_close_dates: []
+    created_date: '2026-10-12'
+    health_score: 0.78
+    earlier_health_score: 0.77
+    pushed_out: 0
+    last_outreach: '2026-11-09'
+    recent_outreach_count: 1
+    last_reply: '2026-11-10'
+    has_next_step: false
+    stakeholder_count: 2
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process]
+  - id: yabby-flats
+    name: Yabby Flats – Sample bag renewal
+    pipeline_id: renewals
+    value: 21000
+    close_date: '2026-10-28'
+    previous_close_dates: []
+    created_date: '2026-09-07'
+    health_score: 0.76
+    earlier_health_score: 0.76
+    pushed_out: 0
+    last_outreach: '2026-11-08'
+    recent_outreach_count: 2
+    last_reply: '2026-11-09'
+    has_next_step: true
+    stakeholder_count: 3
+    assessed_meddpicc: [metrics, identify_pain, economic_buyer, decision_criteria]
+  - id: zebra-finch
+    name: Zebra Finch – Lab supply renewal
+    pipeline_id: renewals
+    value: 17000
+    close_date: '2026-12-15'
+    previous_close_dates: []
+    created_date: '2026-10-19'
+    health_score: 0.92
+    earlier_health_score: 0.9
+    pushed_out: 0
+    last_outreach: '2026-11-13'
+    recent_outreach_count: 3
+    last_reply: '2026-11-13'
+    has_next_step: true
+    stakeholder_count: 4
+    assessed_meddpicc: [metrics, identify_pain, decision_criteria, champion, decision_process, competition, economic_buyer]

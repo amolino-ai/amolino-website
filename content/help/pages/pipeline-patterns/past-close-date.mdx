@@ -1,0 +1,46 @@
+---
+title: 'Past close date'
+excerpt: 'Open deals whose close date has already gone by.'
+seoTitle: 'Past Close Date: Find Overdue Deals in Your CRM'
+seoDescription: 'How AmolinoAI finds open deals whose close date has already passed, how to read the chart of weeks past, and how to clean them up in your CRM.'
+publishedAt: '2026-12-25'
+lastUpdated: '2026-12-25'
+order: 6
+tags: ['pipeline', 'patterns', 'close date', 'crm']
+concepts: ['concepts/pipeline-patterns']
+---
+
+**Past close date** shows deals that are still open even though their close date has gone by. Either the deal closed and nobody updated it, or it didn't close and needs a new date. Until someone fixes it, your forecast is wrong.
+
+## Try it
+
+<InteractiveWidget name="pipeline-patterns_bad-crm-hygiene_past-close-date" />
+
+## What counts as past close date
+
+An open deal is past its close date from **the day after the date**. A deal due today isn't overdue yet.
+
+## Reading the card
+
+| Part | What it shows |
+| ---- | ------------- |
+| **Number of opportunities** | How many deals are overdue. |
+| **Median opportunity value** | The middle deal value. |
+| **Opportunity count by weeks past** | How many deals are overdue, by how many weeks. |
+
+Part of a week counts as a whole one, so a deal that's 10 days overdue is 2 weeks past. The chart always has four ranges, sized to fit your most overdue deal, so the labels change as your deals do.
+
+## What to do about overdue deals
+
+For each deal, do one of these in your CRM:
+
+- **It closed:** mark it won or lost.
+- **It's still alive:** agree a new date with the customer, and enter that one. Don't just move it to the end of the month.
+- **It's dead:** close it as lost.
+
+The oldest ones are the quickest to clear, because most of them are already over. Make this the first step of your weekly review. A short list stays short.
+
+## Next steps
+
+- <Annotation type="page" to="pages/pipeline-patterns/missing-close-amount">Missing close amount</Annotation>: the other CRM detail that throws off a forecast
+- <Annotation type="workflow" to="how-do-i/estimate-when-an-opportunity-will-close">Estimate when an opportunity will close</Annotation>: find a realistic new date

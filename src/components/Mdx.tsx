@@ -11,8 +11,9 @@ import { GuidanceCard, GuidanceCardPair } from './GuidanceCard';
 import { DemoValue } from './product/DemoValue';
 import { InteractiveWidget } from './product/InteractiveWidget';
 import { Annotation } from './annotation/Annotation';
+import { CRMList } from './CRMList';
 
-export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, InteractiveWidget, DemoValue, Annotation };
+export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, InteractiveWidget, DemoValue, Annotation, CRMList };
 
 // Re-exports
 export { Button, code, CodeGroup, pre };

@@ -1,0 +1,49 @@
+---
+title: 'Missing close amount'
+excerpt: 'Open deals that are due to close but have no amount in your CRM.'
+seoTitle: 'Missing Close Amount: Find Deals with No Value in Your CRM'
+seoDescription: 'How AmolinoAI finds open deals with a close date coming up but no amount in the CRM, and how to read the chart of weeks remaining to close.'
+publishedAt: '2026-12-25'
+lastUpdated: '2026-12-25'
+order: 7
+tags: ['pipeline', 'patterns', 'deal value', 'crm']
+concepts: ['concepts/pipeline-patterns']
+---
+
+**Missing close amount** shows deals that are due to close but have no amount in your CRM. Your forecast counts them as $0, so it's lower than it should be.
+
+## Try it
+
+<InteractiveWidget name="pipeline-patterns_bad-crm-hygiene_missing-close-amount" />
+
+## What counts as missing close amount
+
+An open deal is here when:
+
+- it has **no amount** in the CRM, and
+- its **close date is today or later**.
+
+Once the date passes, the deal moves to <Annotation type="page" to="pages/pipeline-patterns/past-close-date">Past close date</Annotation>.
+
+## Reading the card
+
+| Part | What it shows |
+| ---- | ------------- |
+| **Avg. days in pipeline** | How long ago, on average, these deals were created. |
+| **Days to close (median)** | How many days the middle deal has left until its close date. |
+| **Opportunity count by weeks remaining to close** | How many of these deals close soon, and how many later. |
+
+**Opportunities ($/count)** always shows $0 here, because none of these deals has an amount. The count is the number to watch.
+
+The chart always has four ranges, sized to fit the deal with the latest close date.
+
+## What to do about missing amounts
+
+- **Start on the left of the chart.** Those deals close soonest, so they affect this quarter's forecast first.
+- **Enter your best estimate.** A rough number is better than none, and you can correct it when you send a quote.
+- **Ask why older deals have no amount.** If a deal is well along and nobody has talked about price, the customer may not have a budget.
+
+## Next steps
+
+- <Annotation type="page" to="pages/pipeline-patterns/past-close-date">Past close date</Annotation>: deals whose date has already gone by
+- <Annotation type="page" to="pages/pipeline-patterns/hollow-qualification">Hollow qualification</Annotation>: deals where you may be missing more than the amount

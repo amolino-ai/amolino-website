@@ -70,6 +70,13 @@ const dateFormatters = {
     year: 'numeric',
     timeZone: DISPLAY_TIME_ZONE,
   }),
+  /** "October 16, 2026": the Strategies tab's "Created at" (StrategiesTab.tsx) */
+  longDate: new Intl.DateTimeFormat(DISPLAY_LOCALE, {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: DISPLAY_TIME_ZONE,
+  }),
   /** "Oct 05, 2026": HealthHistory.tsx tooltip */
   fullDay: new Intl.DateTimeFormat(DISPLAY_LOCALE, {
     month: 'short',

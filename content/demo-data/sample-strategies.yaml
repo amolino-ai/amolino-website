@@ -1,0 +1,151 @@
+# Strategies and the action plan for one sample opportunity, behind the strategies_* widgets and the Closing strategies
+# and Action plan sections of the Opportunity details wireframe. Everything here is fictional.
+#
+# Field names follow the Amolino API (StrategyResponse and OpportunityActionPlanStep in
+# src/lib/demo-data/app-types.generated.ts). Two parts are only for the website: won_deals, which the app looks up by
+# id, and an action's from_steps, which the app doesn't record. The file is checked when the site builds.
+#
+# As in the app, text can link to a person or a past win:
+#   [Mark Delaney](amolino://actor_mark-delaney)         a stakeholder of the opportunity in sample-company.yaml
+#   [Wattle Ridge](amolino://oppsituation_wattle-ridge)  one of the won_deals below
+
+# An id from sample-company.yaml.
+opportunity_id: saltbush-consumables-agreement
+
+# Deals the sample company won earlier, which the strategies learn from. owner_id is from the team in sample-company.yaml.
+won_deals:
+  - id: wattle-ridge
+    display_name: Wattle Ridge Quarries – Consumables agreement
+    value: 185000
+    close_date: '2026-03-27'
+    owner_id: dan-okafor
+  - id: corella-downs
+    display_name: Corella Downs – Camp supply agreement
+    value: 420000
+    close_date: '2025-11-14'
+    owner_id: ellie-thorsen
+  - id: tern-island
+    display_name: Tern Island Port – Safety equipment supply
+    value: 265000
+    close_date: '2026-06-12'
+    owner_id: jack-whitfield
+
+# Newest first, the order the app lists them in.
+strategies:
+  - id: first-site
+    title: Propose a first-site agreement that fits the operating budget
+    category: Budget freeze
+    created_at: '2026-10-16T06:08:00Z'
+    updated_at: '2026-10-19T02:20:00Z'
+    description: >-
+      On October 16, [Claire Ashworth](amolino://actor_claire-ashworth) froze all new supplier agreements until the
+      FY27 budget review in February. The agreement covers every site and is worth $1.15M, so it can't go ahead before
+      then. Day-to-day supplies still come out of each site's operating budget, which isn't frozen.
+    steps:
+      - title: Offer one site under $250K
+        description: >-
+          Send [Mark Delaney](amolino://actor_mark-delaney) a one-site version of the agreement, priced under $250K so it
+          fits the operating budget. Include an option to extend it to every site after the February review.
+        justification: >-
+          When [Wattle Ridge](amolino://oppsituation_wattle-ridge) froze its capital budget, Dan offered a single quarry
+          first. The smaller agreement was signed in three weeks.
+      - title: Ask Mark who can approve it
+        description: >-
+          Ask [Mark Delaney](amolino://actor_mark-delaney) whether a one-site agreement needs the CFO, or whether a site
+          manager can sign it.
+        justification: >-
+          Smaller agreements often have a different approver. At [Wattle Ridge](amolino://oppsituation_wattle-ridge) the
+          quarry manager could sign, so the freeze didn't apply.
+      - title: Agree a date to talk about the other sites
+        description: Put a call in the calendar for February, straight after the budget review.
+        justification: >-
+          A date agreed early kept [Corella Downs](amolino://oppsituation_corella-downs) alive through a four-month
+          freeze. The customer came back to the call without being chased.
+
+  - id: site-managers
+    title: Keep site managers involved while procurement is frozen
+    category: Stakeholder silence
+    created_at: '2026-10-16T06:05:00Z'
+    updated_at: '2026-10-19T02:18:00Z'
+    description: >-
+      [Mark Delaney](amolino://actor_mark-delaney) hasn't replied to the last three emails. The site managers who tried
+      the sample bags in July still prefer them to what they have now, but nobody has spoken to them since the freeze.
+    steps:
+      - title: Call the site managers who ran the trial
+        description: >-
+          Ask what they're running short of, and what would help before February. Don't ask them to go around Mark.
+        justification: >-
+          The buyer at [Tern Island Port](amolino://oppsituation_tern-island) went quiet for six weeks. Jack stayed in
+          touch with the yard supervisors, and they raised the deal again as soon as there was budget.
+      - title: Offer to keep the trial sites stocked
+        description: Offer the two trial sites small orders from their own budgets while the wider agreement waits.
+        justification: >-
+          Two sites at [Wattle Ridge](amolino://oppsituation_wattle-ridge) kept ordering during the freeze. Their results
+          helped win the full agreement.
+
+  - id: payment-terms
+    title: Answer Coastline's payment terms before the budget review
+    category: Competitive threat
+    created_at: '2026-10-16T06:02:00Z'
+    updated_at: '2026-10-19T02:16:00Z'
+    description: >-
+      Coastline Safety Group has offered to match the price and give Saltbush 90 days to pay. Since the freeze, payment
+      terms matter more to [Claire Ashworth](amolino://actor_claire-ashworth) than they did in August.
+    steps:
+      - title: Find out how much the 90 days matter
+        description: Ask the site managers whether anyone at Saltbush has asked for longer terms, or whether Coastline just offered them.
+        justification: >-
+          A competitor offered [Tern Island Port](amolino://oppsituation_tern-island) longer terms too. What the buyer
+          wanted was one invoice a month, and Jack could offer that without changing the terms.
+      - title: Compare one monthly invoice with 90-day terms
+        description: >-
+          Send a one-page comparison: one invoice a month instead of 14 suppliers' invoices, next to Coastline's 90 days.
+        justification: >-
+          Consolidated invoicing is already one of Saltbush's decision criteria. The same comparison helped win
+          [Corella Downs](amolino://oppsituation_corella-downs) against a supplier with longer terms.
+      - title: Get the comparison into the budget review
+        description: >-
+          Ask [Mark Delaney](amolino://actor_mark-delaney) to add it to the papers
+          [Claire Ashworth](amolino://actor_claire-ashworth) will read before the February review.
+        justification: >-
+          The CFO at [Corella Downs](amolino://oppsituation_corella-downs) decided from the review papers, without
+          another meeting.
+
+# One action can cover steps from more than one strategy. The first action is the one the Compass tab shows.
+# from_steps: the steps the action covers, as strategy id and step number.
+action_plan:
+  - title: Get a first-site agreement approved under the operating budget
+    due: '2026-10-30'
+    strategy_ids: [first-site]
+    from_steps:
+      - { strategy_id: first-site, step: 1 }
+      - { strategy_id: first-site, step: 2 }
+    parts:
+      - title: Send Mark Delaney a one-site agreement under $250K, with the option to extend to every site after the budget review.
+        description: >-
+          Ask in the same email who can approve it. The sites place their November orders on October 30, so it needs to
+          be agreed by then.
+  - title: Call the site managers who ran the sample bag trial
+    due: null
+    strategy_ids: [site-managers, payment-terms]
+    from_steps:
+      - { strategy_id: site-managers, step: 1 }
+      - { strategy_id: site-managers, step: 2 }
+      - { strategy_id: payment-terms, step: 1 }
+    parts:
+      - title: Keep the trial going
+        description: Ask what they're running short of, and offer small orders from their own budgets until February.
+      - title: Ask about Coastline
+        description: Find out whether anyone at Saltbush has asked for 90 days to pay.
+  - title: Get on the agenda for the February budget review
+    due: null
+    strategy_ids: [first-site, payment-terms]
+    from_steps:
+      - { strategy_id: first-site, step: 3 }
+      - { strategy_id: payment-terms, step: 2 }
+      - { strategy_id: payment-terms, step: 3 }
+    parts:
+      - title: Agree a date
+        description: Book a call with Mark Delaney straight after the review to talk about the other sites.
+      - title: Send the invoicing comparison
+        description: Put one invoice a month next to Coastline's 90 days, on one page Mark can add to the review papers.

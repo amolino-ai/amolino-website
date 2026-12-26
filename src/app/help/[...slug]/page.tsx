@@ -267,7 +267,8 @@ export default async function HelpArticlePage({ params }: Props) {
           <Breadcrumb article={article} />
           
           <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
-            <article>
+            {/* min-w-0 keeps wide tables and widgets inside the column. Without it, phones cut off the whole article. */}
+            <article className="min-w-0">
               <header className="mb-8 border-b border-neutral-200 pb-6">
                 <Heading as="h1" className="mb-4">
                   {article.title}

@@ -39,6 +39,29 @@ import {
   OPPORTUNITY_PAGE_WEEKLY_HIGHLIGHTS_WIDGET,
   OPPORTUNITY_PAGE_WIDGET,
 } from './opportunity-page/OpportunityPageWidget'
+import {
+  GONE_SILENT_WIDGET,
+  HOLLOW_QUALIFICATION_WIDGET,
+  MISSING_CLOSE_AMOUNT_WIDGET,
+  NEXT_STEP_MISSING_WIDGET,
+  PAST_CLOSE_DATE_WIDGET,
+  PIPELINE_PATTERNS_WIDGET,
+  PIPELINE_PATTERNS_WIREFRAME_WIDGET,
+  PUSHED_IN_WIDGET,
+  SALES_CYCLE_WINDOWS_WIDGET,
+  SLIPPING_WIDGET,
+  STALLED_WIDGET,
+  THIN_STAKEHOLDER_ENGAGEMENT_WIDGET,
+  ZOMBIE_WIDGET,
+} from './pipeline-patterns/PipelinePatternsWidget'
+import {
+  ACTION_PLAN_WIDGET,
+  ACTION_PLAN_WIREFRAME_WIDGET,
+  BUILD_STRATEGIES_WIDGET,
+  STEPS_TO_ACTIONS_WIDGET,
+  STRATEGIES_WIREFRAME_WIDGET,
+  STRATEGY_DETAILS_WIDGET,
+} from './strategies/StrategiesWidget'
 
 /**
  * Every interactive product widget goes through this component. Articles write
@@ -132,6 +155,31 @@ const WIDGETS = {
   'opportunity-details_closing-strategies_wireframe': OPPORTUNITY_PAGE_CLOSING_STRATEGIES_WIDGET,
   'opportunity-details_action-plan_wireframe': OPPORTUNITY_PAGE_ACTION_PLAN_WIDGET,
   'opportunity-details_meetings_wireframe': OPPORTUNITY_PAGE_MEETINGS_WIDGET,
+
+  // Pipeline patterns: the whole page as a wireframe and live, and the time limits its patterns share
+  'pipeline-patterns_wireframe': PIPELINE_PATTERNS_WIREFRAME_WIDGET,
+  'pipeline-patterns_all-groups': PIPELINE_PATTERNS_WIDGET,
+  'pipeline-patterns_sales-cycle-windows': SALES_CYCLE_WINDOWS_WIDGET,
+
+  // Pipeline patterns: one card at a time, by group
+  'pipeline-patterns_decaying_stalled': STALLED_WIDGET,
+  'pipeline-patterns_decaying_slipping': SLIPPING_WIDGET,
+  'pipeline-patterns_decaying_zombie': ZOMBIE_WIDGET,
+  'pipeline-patterns_decaying_gone-silent': GONE_SILENT_WIDGET,
+  'pipeline-patterns_decaying_pushed-in': PUSHED_IN_WIDGET,
+  'pipeline-patterns_bad-crm-hygiene_past-close-date': PAST_CLOSE_DATE_WIDGET,
+  'pipeline-patterns_bad-crm-hygiene_missing-close-amount': MISSING_CLOSE_AMOUNT_WIDGET,
+  'pipeline-patterns_execution-risk_hollow-qualification': HOLLOW_QUALIFICATION_WIDGET,
+  'pipeline-patterns_execution-risk_next-step-missing': NEXT_STEP_MISSING_WIDGET,
+  'pipeline-patterns_execution-risk_thin-stakeholder-engagement': THIN_STAKEHOLDER_ENGAGEMENT_WIDGET,
+
+  // Strategies and action plan: the two wireframes, the live widgets, and how one becomes the other
+  strategies_wireframe: STRATEGIES_WIREFRAME_WIDGET,
+  'strategies_strategy-details': STRATEGY_DETAILS_WIDGET,
+  'strategies_build-strategies': BUILD_STRATEGIES_WIDGET,
+  'strategies_steps-to-actions': STEPS_TO_ACTIONS_WIDGET,
+  'strategies_action-plan': ACTION_PLAN_WIDGET,
+  'strategies_action-plan_wireframe': ACTION_PLAN_WIREFRAME_WIDGET,
 } satisfies Record<string, WidgetEntry | OpenableWidgetEntry<string>>
 
 export type InteractiveWidgetName = keyof typeof WIDGETS

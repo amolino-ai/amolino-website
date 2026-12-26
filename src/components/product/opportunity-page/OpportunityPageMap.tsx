@@ -1,13 +1,12 @@
-import { Link } from '@/components/Link'
 import {
   getPiecesInArea,
   OpportunityPageArea,
   OpportunityPagePiece,
   PIECE_AREAS,
 } from '@/lib/demo-data/opportunity-page'
-import { PIECE_NAME_PLACEHOLDER, type PieceLink } from '@/lib/demo-data/opportunity-page-copy'
-import { ArrowRightIcon } from '@heroicons/react/20/solid'
+import { PIECE_NAME_PLACEHOLDER } from '@/lib/demo-data/opportunity-page-copy'
 import { clsx } from 'clsx'
+import { WIREFRAME_BOX_CLASS, WireframeBox } from '../shared/WireframeBox'
 import { PAGE_LABELS } from './labels'
 import { PIECES, type PieceProps } from './pieces'
 
@@ -27,6 +26,12 @@ const PIECE_PADDING: Record<OpportunityPageArea, string> = {
   [OpportunityPageArea.Playbook]: 'p-4',
 }
 
+/** The header and tabs are single rows, too small for a "Read about ..." line inside their boxes. */
+const AREAS_WITHOUT_LINK_TEXT: ReadonlySet<OpportunityPageArea> = new Set([
+  OpportunityPageArea.Header,
+  OpportunityPageArea.Tabs,
+])
+
 /** How wide a piece is when shown on its own: about its width in the app, so it reads as that part of the page. */
 const PIECE_ALONE_WIDTH: Record<OpportunityPageArea, string> = {
   [OpportunityPageArea.Header]: 'w-full',
@@ -36,20 +41,30 @@ const PIECE_ALONE_WIDTH: Record<OpportunityPageArea, string> = {
   [OpportunityPageArea.Playbook]: 'max-w-sm',
 }
 
-const BOX_CLASS = 'block min-w-0 rounded-lg bg-white text-neutral-900 ring-1'
-const HOVER_CLASS = 'transition-colors hover:bg-primary-50/50 hover:ring-primary-300'
-
 /**
  * A labelled wireframe of an opportunity page, using one sample opportunity, drawn as separate pieces laid out like
  * the app: the header, the tabs, then the Compass tab's Details, Feed and Playbook columns (side by side on wide
- * cards, stacked on narrow ones). Nothing inside a piece is interactive. Every piece highlights on hover, and a piece
- * with a help page (pieceLinks in content/product-widgets/opportunity-page.yaml) is one link to that page.
+ * cards, stacked on narrow ones). Nothing inside a piece is interactive. Every piece lifts and explains itself on hover
+ * and is one link to its help page (pieceDescriptions and pieceLinks in content/product-widgets/opportunity-page.yaml).
  */
 export function OpportunityPageMap(props: PieceProps) {
   const { copy } = props
-  const box = (piece: OpportunityPagePiece) => (
-    <PieceBox key={piece} piece={piece} name={copy.pieceNames[piece]} link={copy.pieceLinks[piece]} {...props} />
-  )
+  const box = (piece: OpportunityPagePiece) => {
+    const Piece = PIECES[piece]
+    return (
+      <WireframeBox
+        key={piece}
+        piece={piece}
+        name={copy.pieceNames[piece]}
+        description={copy.pieceDescriptions[piece]}
+        link={copy.pieceLinks[piece]}
+        isLinkTextHidden={AREAS_WITHOUT_LINK_TEXT.has(PIECE_AREAS[piece])}
+        className={clsx('block', PIECE_PADDING[PIECE_AREAS[piece]])}
+      >
+        <Piece {...props} />
+      </WireframeBox>
+    )
+  }
 
   return (
     <div role="group" aria-label={copy.label} className="@container">
@@ -69,50 +84,6 @@ export function OpportunityPageMap(props: PieceProps) {
   )
 }
 
-/** One piece in its box, highlighted on hover. With a help page, the whole box is a link to it. */
-function PieceBox({
-  piece,
-  name,
-  link,
-  ...pieceProps
-}: PieceProps & { piece: OpportunityPagePiece; name: string; link?: PieceLink }) {
-  const Piece = PIECES[piece]
-  const padding = PIECE_PADDING[PIECE_AREAS[piece]]
-
-  if (!link) {
-    return (
-      <div
-        role="group"
-        aria-label={name}
-        data-piece={piece}
-        className={clsx(BOX_CLASS, HOVER_CLASS, 'ring-neutral-200', padding)}
-      >
-        <Piece {...pieceProps} />
-      </div>
-    )
-  }
-  return (
-    <Link
-      href={link.href}
-      aria-label={link.label}
-      data-piece={piece}
-      className={clsx(
-        BOX_CLASS,
-        HOVER_CLASS,
-        'group ring-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500',
-        padding,
-      )}
-    >
-      <Piece {...pieceProps} />
-      {/* Always shown, so readers on touch screens (no hover) can see which pieces open a help page. */}
-      <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary-700 group-hover:underline">
-        {link.label}
-        <ArrowRightIcon aria-hidden="true" className="size-3.5" />
-      </span>
-    </Link>
-  )
-}
-
 /**
  * One piece on its own, for a help page about that part of the page. It isn't a link: the reader is already on
  * that piece's page.
@@ -128,7 +99,15 @@ export function OpportunityPagePieceMap({ piece, ...pieceProps }: PieceProps & {
       aria-label={copy.pieceLabel.replace(PIECE_NAME_PLACEHOLDER, copy.pieceNames[piece])}
       className="@container"
     >
-      <div className={clsx('mx-auto', BOX_CLASS, 'ring-neutral-200', PIECE_ALONE_WIDTH[area], PIECE_PADDING[area])}>
+      <div
+        className={clsx(
+          'mx-auto block',
+          WIREFRAME_BOX_CLASS,
+          'ring-neutral-200',
+          PIECE_ALONE_WIDTH[area],
+          PIECE_PADDING[area],
+        )}
+      >
         <Piece {...pieceProps} />
       </div>
     </div>
