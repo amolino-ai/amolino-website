@@ -6,6 +6,8 @@
 //   app/web/types/Enums/HealthCategory.enum.ts
 //   app/web/types/Enums/Opportunity.enum.ts
 //   app/web/components/pages/Pipeline/PipelinePageContent/PipelinePatternsAccordion/types.ts
+//   app/web/components/pages/OpportunityDetailsPage/StrategiesTab/states/StrategiesGeneratingState/generationStages.ts
+//   app/web/components/pages/OpportunityDetailsPage/StrategiesTab/states/StrategiesGeneratingState/progressHelpers.ts
 
 export interface APITimelineItem {
   /** Id */
@@ -615,6 +617,42 @@ export interface NextStepsInfo {
   source?: string[]
 }
 
+export interface OpportunityActionPlanPart {
+  /**
+   * Title
+   * @description Short title for this part of the step.
+   */
+  title: string
+  /**
+   * Description
+   * @description Concrete explanation of what to cover or do in this part.
+   */
+  description: string
+}
+
+export interface OpportunityActionPlanStep {
+  /**
+   * Title
+   * @description Short action-oriented title for this step.
+   */
+  title: string
+  /**
+   * Parts
+   * @description One or more structured parts that together describe the step.
+   */
+  parts: OpportunityActionPlanPart[]
+  /**
+   * Strategy Ids
+   * @description Strategy IDs that materially contributed to this step.
+   */
+  strategy_ids?: string[]
+  /**
+   * Due
+   * @description Due date for this step when strongly supported.
+   */
+  due?: string | null
+}
+
 export interface OpportunityHighlight {
   /**
    * Type
@@ -660,6 +698,24 @@ export type OpportunityPattern =
   | 'past_close_date'
   | 'missing_close_amount'
   | 'thin_stakeholder_engagement'
+
+export interface OpportunityStrategyStep {
+  /**
+   * Title
+   * @description Short action-oriented title for this step.
+   */
+  title: string
+  /**
+   * Description
+   * @description What the sales rep should do.
+   */
+  description: string
+  /**
+   * Justification
+   * @description Why this step fits the current opportunity and historical evidence.
+   */
+  justification: string
+}
 
 export interface PaperProcessField {
   /** @default neutral */
@@ -735,6 +791,19 @@ export interface PushedInStats {
   median_deal_value: number | null
   /** Cells */
   cells: PushedInCell[]
+}
+
+export interface RelevantSituationReference {
+  /**
+   * Situation Id
+   * @description Historical situation ID that materially influenced this strategy.
+   */
+  situation_id: string
+  /**
+   * Why Relevant
+   * @description Short explanation of why this historical situation matters here.
+   */
+  why_relevant: string
 }
 
 export interface SalesOpportunityHealth {
@@ -849,6 +918,89 @@ export interface StatsByPatternResponseDTO {
   past_close_date?: PastCloseDateStats | null
   missing_close_amount?: MissingCloseAmountStats | null
   thin_stakeholder_engagement?: ThinStakeholderEngagementStats | null
+}
+
+export type StrategyGenerationStage =
+  | 'queued'
+  | 'initializing'
+  | 'loading_context'
+  | 'loading_documents'
+  | 'detecting_situations'
+  | 'persisting_situations'
+  | 'ranking_situations'
+  | 'generating_strategies'
+  | 'generating_action_plan'
+  | 'persisting_results'
+  | 'completed'
+  | 'failed'
+
+export interface StrategyResponse {
+  /** Id */
+  id?: string | null
+  /**
+   * Created At
+   * Format: date-time
+   */
+  created_at?: string
+  /**
+   * Updated At
+   * Format: date-time
+   */
+  updated_at?: string
+  /**
+   * Title
+   * @description Short title for the strategy.
+   */
+  title: string
+  /**
+   * Category
+   * @description Reusable category for the underlying situation.
+   * @example Budget reduction
+   * @example Procurement delay
+   * @example Competitive threat
+   * @example Security concerns
+   */
+  category: string
+  /**
+   * Trigger Situation Id
+   * @description ID of the persisted ongoing situation that triggered this strategy.
+   */
+  trigger_situation_id: string
+  /**
+   * Description
+   * @description One paragraph describing the events from the current situation, for which this strategy is a solution.
+   * @example After Martha sent the proposal last Thursday, Sarah forwarded an email saying "David saw the numbers and asked me to mention that Rippling came in at roughly 40% less. Can we talk about pricing?"
+   */
+  description: string
+  /**
+   * Steps
+   * @description Concrete actions the sales rep should take.
+   */
+  steps: OpportunityStrategyStep[]
+  /**
+   * Relevant Situations
+   * @description Historical situations that materially influenced this strategy, with why they matter.
+   */
+  relevant_situations?: RelevantSituationReference[]
+  /**
+   * Relevant Abstract Document Ids
+   * @description Historical abstract document IDs actually used to generate this strategy.
+   */
+  relevant_abstract_document_ids?: string[]
+  /** Project Id */
+  project_id: string
+  /** Organization Id */
+  organization_id: string
+  /**
+   * Status
+   * @default active
+   * @enum {string}
+   */
+  status: 'active' | 'inactive'
+  /** Superseded Reason */
+  superseded_reason?: string | null
+  /** Action Steps */
+  action_steps?: OpportunityActionPlanStep[]
 }
 
 export interface ThinStakeholderEngagementStats {
@@ -1088,3 +1240,65 @@ export const PipelinePatternCardLabel = {
   [PipelinePatternCardKey.NextStepMissing]: 'Next step missing',
   [PipelinePatternCardKey.StakeholderEngagement]: 'Thin stakeholder engagement',
 } as const satisfies Record<PipelinePatternCardKey, string>
+
+export type GenerationStage = (typeof GenerationStageValue)[keyof typeof GenerationStageValue]
+
+export const GenerationStageValue = {
+  Queued: 'queued',
+  Initializing: 'initializing',
+  LoadingContext: 'loading_context',
+  LoadingDocuments: 'loading_documents',
+  DetectingSituations: 'detecting_situations',
+  PersistingSituations: 'persisting_situations',
+  RankingSituations: 'ranking_situations',
+  GeneratingStrategies: 'generating_strategies',
+  GeneratingActionPlan: 'generating_action_plan',
+  PersistingResults: 'persisting_results',
+  Completed: 'completed',
+  Failed: 'failed',
+} as const satisfies Record<string, StrategyGenerationStage>
+
+export const STAGE_LABELS: Record<GenerationStage, string> = {
+  [GenerationStageValue.Queued]: 'Queued...',
+  [GenerationStageValue.Initializing]: 'Initializing...',
+  [GenerationStageValue.LoadingContext]: 'Loading opportunity context...',
+  [GenerationStageValue.LoadingDocuments]: 'Loading documents...',
+  [GenerationStageValue.DetectingSituations]: 'Analyzing similar opportunities...',
+  [GenerationStageValue.PersistingSituations]: 'Saving detected situations...',
+  [GenerationStageValue.RankingSituations]: 'Prioritizing situations...',
+  [GenerationStageValue.GeneratingStrategies]: 'Generating strategies...',
+  [GenerationStageValue.GeneratingActionPlan]: 'Generating action plan...',
+  [GenerationStageValue.PersistingResults]: 'Saving results...',
+  [GenerationStageValue.Completed]: 'Strategies and action plan are ready.',
+  [GenerationStageValue.Failed]: 'Generation failed.',
+}
+
+export const COMPLETED_STAGE_LABELS: Record<GenerationStage, string> = {
+  [GenerationStageValue.Queued]: 'Generation queued.',
+  [GenerationStageValue.Initializing]: 'Opportunity analysis started.',
+  [GenerationStageValue.LoadingContext]: 'Opportunity context loaded.',
+  [GenerationStageValue.LoadingDocuments]: 'Related documents reviewed.',
+  [GenerationStageValue.DetectingSituations]: 'Relevant opportunity patterns found.',
+  [GenerationStageValue.PersistingSituations]: 'Opportunity patterns saved.',
+  [GenerationStageValue.RankingSituations]: 'Opportunity patterns prioritized.',
+  [GenerationStageValue.GeneratingStrategies]: 'Recommended strategies built.',
+  [GenerationStageValue.GeneratingActionPlan]: 'Action plan created.',
+  [GenerationStageValue.PersistingResults]: 'Strategies and action plan saved.',
+  [GenerationStageValue.Completed]: 'Strategies and action plan are ready.',
+  [GenerationStageValue.Failed]: 'Generation failed.',
+}
+
+export const HISTORICAL_GENERATION_STAGE_SECONDS: Record<GenerationStage, number> = {
+  [GenerationStageValue.Queued]: 1,
+  [GenerationStageValue.Initializing]: 1,
+  [GenerationStageValue.LoadingContext]: 2,
+  [GenerationStageValue.LoadingDocuments]: 2,
+  [GenerationStageValue.DetectingSituations]: 80,
+  [GenerationStageValue.PersistingSituations]: 1,
+  [GenerationStageValue.RankingSituations]: 2,
+  [GenerationStageValue.GeneratingStrategies]: 60,
+  [GenerationStageValue.GeneratingActionPlan]: 3,
+  [GenerationStageValue.PersistingResults]: 2,
+  [GenerationStageValue.Completed]: 0,
+  [GenerationStageValue.Failed]: 0,
+}

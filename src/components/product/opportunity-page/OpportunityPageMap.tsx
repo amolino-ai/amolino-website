@@ -26,6 +26,12 @@ const PIECE_PADDING: Record<OpportunityPageArea, string> = {
   [OpportunityPageArea.Playbook]: 'p-4',
 }
 
+/** The header and tabs are single rows, too small for a "Read about ..." line inside their boxes. */
+const AREAS_WITHOUT_LINK_TEXT: ReadonlySet<OpportunityPageArea> = new Set([
+  OpportunityPageArea.Header,
+  OpportunityPageArea.Tabs,
+])
+
 /** How wide a piece is when shown on its own: about its width in the app, so it reads as that part of the page. */
 const PIECE_ALONE_WIDTH: Record<OpportunityPageArea, string> = {
   [OpportunityPageArea.Header]: 'w-full',
@@ -38,8 +44,8 @@ const PIECE_ALONE_WIDTH: Record<OpportunityPageArea, string> = {
 /**
  * A labelled wireframe of an opportunity page, using one sample opportunity, drawn as separate pieces laid out like
  * the app: the header, the tabs, then the Compass tab's Details, Feed and Playbook columns (side by side on wide
- * cards, stacked on narrow ones). Nothing inside a piece is interactive. Every piece highlights on hover, and a piece
- * with a help page (pieceLinks in content/product-widgets/opportunity-page.yaml) is one link to that page.
+ * cards, stacked on narrow ones). Nothing inside a piece is interactive. Every piece lifts and explains itself on hover
+ * and is one link to its help page (pieceDescriptions and pieceLinks in content/product-widgets/opportunity-page.yaml).
  */
 export function OpportunityPageMap(props: PieceProps) {
   const { copy } = props
@@ -50,7 +56,9 @@ export function OpportunityPageMap(props: PieceProps) {
         key={piece}
         piece={piece}
         name={copy.pieceNames[piece]}
+        description={copy.pieceDescriptions[piece]}
         link={copy.pieceLinks[piece]}
+        isLinkTextHidden={AREAS_WITHOUT_LINK_TEXT.has(PIECE_AREAS[piece])}
         className={clsx('block', PIECE_PADDING[PIECE_AREAS[piece]])}
       >
         <Piece {...props} />

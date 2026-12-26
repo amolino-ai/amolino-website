@@ -5,7 +5,8 @@ import { useId } from 'react'
 
 /**
  * The row of buttons above a widget that switches between sample deals, so readers can compare how the same part
- * of Amolino looks for different deals. Website-only: the app shows one deal at a time.
+ * of Amolino looks for different deals. Website-only: the app shows one deal at a time. The strategies widgets use it
+ * to switch between two parts of one deal.
  *
  * Text sizes sit on a span inside each button: a global, unlayered `button { font: inherit }` rule on the site
  * beats Tailwind's text-* utilities on buttons.

@@ -8,6 +8,7 @@ import { DataSource, type CorePropertiesOpportunity } from '@/lib/demo-data/core
 import { formatDate } from '@/lib/demo-data/format'
 import { OpportunityPagePiece, type OpportunityPage } from '@/lib/demo-data/opportunity-page'
 import type { OpportunityPageCopy } from '@/lib/demo-data/opportunity-page-copy'
+import type { StrategiesView } from '@/lib/demo-data/strategies'
 import {
   ArrowTopRightOnSquareIcon,
   BoltIcon,
@@ -46,8 +47,10 @@ import {
  * with the others. Nothing in a piece is interactive. App paths are under app/web/components/pages/OpportunityDetailsPage/.
  */
 
-/** The Feed shows this many weekly highlights before "All highlights" (Feed/Highlights/Highlights.tsx). */
-const MAX_FEED_HIGHLIGHTS = 3
+/** The Feed shows this many weekly highlights, and "All highlights" if there are more (Feed/Highlights/Highlights.tsx). */
+const MAX_FEED_HIGHLIGHTS = 4
+/** Closing strategies shows this many (Playbook/ClosingStrategies/ClosingStrategies.tsx). */
+const MAX_CLOSING_STRATEGIES = 3
 
 export interface PieceProps {
   page: OpportunityPage
@@ -55,6 +58,8 @@ export interface PieceProps {
   /** Screen-reader text for the Activity row's bars, from the Indicators widget's text. */
   activityBarsLabel: string
   coreProperties: CorePropertiesOpportunity
+  /** The opportunity's strategies and action plan, shared with the strategies widgets. */
+  strategies: StrategiesView
   /** The CRM tab's label in Core properties. */
   crmLabel: string
 }
@@ -222,9 +227,10 @@ function MeddpiccPiece({ page }: PieceProps) {
 
 /** Feed/Highlights. */
 function WeeklyHighlightsPiece({ page }: PieceProps) {
+  const hasMore = page.indicators.highlights.length > MAX_FEED_HIGHLIGHTS
   return (
     <>
-      <SectionTitle title={PAGE_LABELS.weeklyHighlights} action={PAGE_LABELS.allHighlights} />
+      <SectionTitle title={PAGE_LABELS.weeklyHighlights} action={hasMore ? PAGE_LABELS.allHighlights : undefined} />
       <ul className="mt-2 flex flex-col gap-2">
         {page.indicators.highlights.slice(0, MAX_FEED_HIGHLIGHTS).map((highlight) => (
           <li key={highlight.title} className="flex gap-2 text-sm">
@@ -287,23 +293,23 @@ function QualificationsPiece({ page }: PieceProps) {
 }
 
 /** Playbook/ClosingStrategies. */
-function ClosingStrategiesPiece({ copy }: PieceProps) {
+function ClosingStrategiesPiece({ strategies: { strategies } }: PieceProps) {
   return (
     <>
       <SectionTitle
         icon={LightBulbIcon}
         title={PAGE_LABELS.closingStrategies}
-        count={copy.closingStrategies.length}
+        count={strategies.length}
         action={PAGE_LABELS.viewAll}
       />
       <ul className="mt-2 flex flex-col gap-1.5">
-        {copy.closingStrategies.map((strategy) => (
+        {strategies.slice(0, MAX_CLOSING_STRATEGIES).map(({ id, title }) => (
           <li
-            key={strategy}
+            key={id}
             className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-neutral-700 ring-1 ring-neutral-200"
           >
-            <span className="min-w-0 flex-1 truncate" title={strategy}>
-              {strategy}
+            <span className="min-w-0 flex-1 truncate" title={title}>
+              {title}
             </span>
             <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-neutral-500" />
           </li>
@@ -314,31 +320,42 @@ function ClosingStrategiesPiece({ copy }: PieceProps) {
 }
 
 /** Playbook/ActionPlan, with its first action's preview card. */
-function ActionPlanPiece({ copy }: PieceProps) {
+function ActionPlanPiece({ strategies: { strategies, actions } }: PieceProps) {
+  const action = actions[0]!
+  const relatedStrategies = strategies.filter(({ id }) => action.strategyIds.includes(id))
   return (
     <>
-      <SectionTitle icon={BoltIcon} title={PAGE_LABELS.actionPlan} count={1} action={PAGE_LABELS.allActions} />
+      <SectionTitle
+        icon={BoltIcon}
+        title={PAGE_LABELS.actionPlan}
+        count={actions.length}
+        action={PAGE_LABELS.allActions}
+      />
       <div className="mt-2 rounded-lg p-2.5 text-xs ring-1 ring-neutral-200">
         <p className="flex gap-1 text-sm font-medium">
-          <span className="flex-1">{copy.actionPlan.title}</span>
+          <span className="flex-1">{action.title}</span>
           <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-neutral-500" />
         </p>
         <p className="mt-2 flex items-center gap-1 text-neutral-600">
           <CalendarDaysIcon aria-hidden="true" className="size-4" />
           {PAGE_LABELS.due}
-          <span className="text-neutral-900">{formatDate(copy.actionPlan.due, 'monthDay')}</span>
+          <span className="text-neutral-900">
+            {action.due ? formatDate(action.due, 'monthDay') : PAGE_LABELS.empty}
+          </span>
         </p>
-        <p className="mt-1.5 text-neutral-700">{copy.actionPlan.description}</p>
+        <p className="mt-1.5 text-neutral-700">{action.parts[0]!.title}</p>
         <p className="mt-2 flex items-center gap-1 text-neutral-600">
           <LightBulbIcon aria-hidden="true" className="size-4" />
           {PAGE_LABELS.relatedStrategies}
         </p>
-        <p className="mt-1 flex items-center gap-1 rounded-md px-2 py-1 ring-1 ring-neutral-200">
-          <span className="min-w-0 flex-1 truncate" title={copy.actionPlan.relatedStrategy}>
-            {copy.actionPlan.relatedStrategy}
-          </span>
-          <ArrowTopRightOnSquareIcon aria-hidden="true" className="size-3.5 shrink-0 text-neutral-500" />
-        </p>
+        {relatedStrategies.map(({ id, title }) => (
+          <p key={id} className="mt-1 flex items-center gap-1 rounded-md px-2 py-1 ring-1 ring-neutral-200">
+            <span className="min-w-0 flex-1 truncate" title={title}>
+              {title}
+            </span>
+            <ArrowTopRightOnSquareIcon aria-hidden="true" className="size-3.5 shrink-0 text-neutral-500" />
+          </p>
+        ))}
       </div>
     </>
   )
@@ -358,8 +375,8 @@ function MeetingsPiece() {
 export const PIECES: Record<OpportunityPagePiece, (props: PieceProps) => JSX.Element> = {
   [OpportunityPagePiece.Header]: HeaderPiece,
   [OpportunityPagePiece.CompassTab]: () => <Tab icon={MapIcon} label={PAGE_LABELS.tabs.compass} isSelected />,
-  [OpportunityPagePiece.StrategiesTab]: ({ copy }) => (
-    <Tab icon={LightBulbIcon} label={PAGE_LABELS.tabs.strategies} count={copy.closingStrategies.length} />
+  [OpportunityPagePiece.StrategiesTab]: ({ strategies }) => (
+    <Tab icon={LightBulbIcon} label={PAGE_LABELS.tabs.strategies} count={strategies.strategies.length} />
   ),
   [OpportunityPagePiece.PeopleTab]: ({ page }) => (
     <Tab icon={UsersIcon} label={PAGE_LABELS.tabs.people} count={page.peopleCount} />

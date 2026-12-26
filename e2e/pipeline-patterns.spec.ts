@@ -5,7 +5,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { getPipelineViews } from '../src/components/product/pipeline-patterns/cards'
-import { APP_LABELS, EMPTY_CARD_TEXT } from '../src/components/product/pipeline-patterns/labels'
+import { APP_LABELS, CARD_TEXT, EMPTY_CARD_TEXT } from '../src/components/product/pipeline-patterns/labels'
 import {
   PipelinePatternCardKey,
   PipelinePatternCardLabel,
@@ -164,6 +164,26 @@ test('every pattern in the wireframe is one link to its own help page', async ({
   await widget.locator(`[data-piece="${PipelinePatternCardKey.Zombie}"]`).click()
   await expect(page).toHaveURL(new RegExp(`${PAGE_PATH}/zombie$`))
   await expect(getWidget(page, CARD_PAGES[PipelinePatternCardKey.Zombie].widget)).toBeVisible()
+})
+
+test.describe('on a touch screen', () => {
+  test.use({ viewport: VIEWPORTS.phone, hasTouch: true })
+
+  test('tapping the page header, which has no help page of its own, explains it', async ({ page }) => {
+    const { copy } = await loadExpectations()
+    await page.goto(PAGE_PATH)
+    await getWidget(page, 'pipeline-patterns_wireframe').locator('[data-piece="header"]').tap()
+    await expect(page.getByRole('tooltip')).toContainText(copy.wireframe.headerDescription)
+  })
+})
+
+test('hovering a pattern in the wireframe explains it with the text from the app', async ({ page }) => {
+  await page.goto(PAGE_PATH)
+  const widget = getWidget(page, 'pipeline-patterns_wireframe')
+  for (const key of Object.values(PipelinePatternCardKey)) {
+    await widget.locator(`[data-piece="${key}"]`).hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: CARD_TEXT[key].info })).toBeVisible()
+  }
 })
 
 test('starts with Decaying open, and several groups can be open at once', async ({ page }) => {

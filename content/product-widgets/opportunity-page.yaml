@@ -3,7 +3,8 @@
 # The whole page is <InteractiveWidget name="opportunity-details_wireframe" />; each piece is also a widget of its own,
 # <InteractiveWidget name="opportunity-details_<piece>_wireframe" />, for a help page about that piece
 # (e.g. opportunity-details_meta_wireframe).
-# Values such as owner, health, highlights and MEDDPICC come from content/demo-data/sample-company.yaml;
+# Values such as owner, health, highlights and MEDDPICC come from content/demo-data/sample-company.yaml, and the
+# strategies and action plan from content/demo-data/sample-strategies.yaml;
 # this file holds the sample text that the sample data doesn't have yet, and which pieces link to help pages.
 
 # The sample opportunity the wireframe shows (an id from sample-company.yaml).
@@ -11,7 +12,7 @@ opportunityId: saltbush-consumables-agreement
 
 # Accessible name for the whole page, and the line under it.
 label: Wireframe of an opportunity page in Amolino, drawn as separate pieces
-hint: Each box is one part of the page. Click a box with a link to read about that part; more help pages are on the way.
+hint: Each box is one part of the page. Point at a box to see what it is, and click it to read more.
 
 # Accessible name for a piece shown on its own. {piece} is replaced with the piece's name below.
 pieceLabel: 'Wireframe of part of an opportunity page in Amolino: {piece}'
@@ -37,23 +38,86 @@ pieceNames:
   action-plan: Action plan
   meetings: Meetings
 
-# Help pages for pieces. Add a piece here when its help page is published, and its box becomes a link to it.
+# What each piece is for, shown above its box when a reader points at it.
+pieceDescriptions:
+  header: The opportunity's name, with arrows to move to the previous or next one and a menu to mark it as won or lost.
+  compass-tab: The main view of the opportunity, and the one shown here. It has the details, the latest news and what to do next.
+  strategies-tab: Amolino's suggested ways to win this opportunity, each with the reasons behind it and the actions to take.
+  people-tab: Everyone involved in the opportunity, with their role and how positive they seem about it.
+  indicators: The quickest way to see how the opportunity is doing. Click a row in Amolino to see what's behind it.
+  core-properties: Value, close date, stage and forecast category. Switch between Amolino's own view and what's in your CRM.
+  meta: Who owns the opportunity, which pipeline and products it's for, and how many emails and files Amolino has read.
+  activity-details: When the opportunity was created, when it last changed and when it closed.
+  channel-partners: The vendor, distributor and reseller involved, if you sell through other companies.
+  summary: A short summary of what the customer wants and where things stand, written by Amolino from your conversations.
+  health: Why Amolino gave the opportunity its health rating, in a few sentences.
+  meddpicc: What Amolino has learned about each part of MEDDPICC. The colour of a letter shows if it's covered or at risk.
+  weekly-highlights: The most important good and bad news from the past week.
+  mutual-next-steps: What you and the customer have each agreed to do, and by when.
+  qualifications: MEDDPICC at a glance. Green is covered, yellow is a risk and grey is still unknown.
+  closing-strategies: The three newest of Amolino's suggested ways to win. See them all in the Strategies tab.
+  action-plan: The next actions to take, with a due date and the strategies each one supports.
+  meetings: Your company's next meeting, or this opportunity's latest recording if nothing is coming up.
+
+# Each piece's help page. In the wireframe of the whole page, a piece's box is a link to it.
 pieceLinks:
+  header:
+    href: /help/pages/opportunity-details/header
+    label: Read about the page header
+  compass-tab:
+    href: /help/pages/opportunity-details/compass-tab
+    label: Read about the Compass tab
+  strategies-tab:
+    href: /help/pages/strategies
+    label: Read about the Strategies tab
+  people-tab:
+    href: /help/pages/opportunity-details/people-tab
+    label: Read about the People tab
   indicators:
     href: /help/pages/opportunity-details/health-indicators
     label: Read about Health indicators
+  core-properties:
+    href: /help/pages/opportunity-details/core-properties
+    label: Read about Core properties
+  meta:
+    href: /help/pages/opportunity-details/meta
+    label: Read about Meta
+  activity-details:
+    href: /help/pages/opportunity-details/activity-details
+    label: Read about Activity details
+  channel-partners:
+    href: /help/pages/opportunity-details/channel-partners
+    label: Read about Channel partners
+  summary:
+    href: /help/pages/opportunity-details/summary
+    label: Read about the summary
+  health:
+    href: /help/pages/opportunity-details/health-summary
+    label: Read about the health summary
+  meddpicc:
+    href: /help/pages/opportunity-details/meddpicc
+    label: Read about MEDDPICC notes
+  weekly-highlights:
+    href: /help/pages/opportunity-details/weekly-highlights
+    label: Read about Weekly highlights
+  mutual-next-steps:
+    href: /help/pages/opportunity-details/mutual-next-steps
+    label: Read about Mutual next steps
+  qualifications:
+    href: /help/pages/opportunity-details/qualifications
+    label: Read about Qualifications
+  closing-strategies:
+    href: /help/pages/opportunity-details/closing-strategies
+    label: Read about Closing strategies
+  action-plan:
+    href: /help/pages/strategies/action-plan
+    label: Read about the Action plan
+  meetings:
+    href: /help/pages/opportunity-details/meetings
+    label: Read about Meetings
 
 # Sample text for pieces the sample data doesn't cover yet.
 summary: >-
   Saltbush Civil & Mining wants to replace its 14 site consumables suppliers with one master agreement.
   Sofia Marchetti sent pricing for all sites in August. Since the spending freeze on 16 October,
   Mark Delaney has not replied to three follow-ups.
-closingStrategies:
-  - Propose a first-site agreement that fits the operating budget
-  - Keep site managers involved while procurement is frozen
-  - Answer Coastline's payment terms before the budget review
-actionPlan:
-  title: Get a first-site agreement approved under the operating budget
-  due: '2026-10-30'
-  description: Send Mark Delaney a one-site agreement under $250K, with the option to extend to every site after the budget review.
-  relatedStrategy: Propose a first-site agreement that fits the operating budget

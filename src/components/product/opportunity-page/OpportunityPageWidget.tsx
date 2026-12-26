@@ -3,6 +3,7 @@ import { getOpportunityIndicatorsCopy } from '@/lib/demo-data/opportunity-indica
 import { getOpportunityPage, OpportunityPagePiece } from '@/lib/demo-data/opportunity-page'
 import { getOpportunityPageCopy } from '@/lib/demo-data/opportunity-page-copy'
 import { getSampleCompany } from '@/lib/demo-data/sample-company'
+import { getSampleStrategies } from '@/lib/demo-data/sample-strategies'
 import type { LoadedWidget, WidgetEntry } from '../InteractiveWidget'
 import { OpportunityPageMap, OpportunityPagePieceMap } from './OpportunityPageMap'
 import type { PieceProps } from './pieces'
@@ -13,16 +14,21 @@ import type { PieceProps } from './pieces'
  */
 
 async function loadPieceProps(): Promise<PieceProps> {
-  const [company, copy, indicatorsCopy] = await Promise.all([
+  const [company, copy, indicatorsCopy, strategies] = await Promise.all([
     getSampleCompany(),
     getOpportunityPageCopy(),
     getOpportunityIndicatorsCopy(),
+    getSampleStrategies(),
   ])
+  if (strategies.opportunityId !== copy.opportunityId) {
+    throw new Error(`The sample strategies are for "${strategies.opportunityId}", not "${copy.opportunityId}"`)
+  }
   return {
     page: getOpportunityPage(company, copy.opportunityId),
     copy,
     activityBarsLabel: indicatorsCopy.activityBarsLabel,
     coreProperties: getCorePropertiesOpportunities(company, [copy.opportunityId])[0]!,
+    strategies,
     crmLabel: CRM_LABELS[company.crm],
   }
 }

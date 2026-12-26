@@ -1,0 +1,79 @@
+# Website text in the strategies_* widgets (src/components/product/strategies/).
+# The frame around them (the Sample data badge) is in interactive-widget.yaml.
+# Labels copied from the app (Rationale, "Build strategies", "Due:" and so on) live in the components.
+# The strategies and actions come from content/demo-data/sample-strategies.yaml.
+
+# strategies_strategy-details and strategies_action-plan: the same widget, starting in a different place.
+explore:
+  # The buttons above the widget. In the app, the action plan is on the Compass tab.
+  switcherLabel: Show
+  strategyDetailsHint: Click a strategy to read it, then a step to open it. Click an action to see it in the action plan.
+  actionPlanHint: Click an action's arrow to open it, or one of its strategies to see where it came from.
+  # Shown next to the list on wide screens until a reader opens something.
+  emptyStrategy: Click a strategy to read it.
+  emptyAction: Click an action's arrow to see the details.
+  closeStrategy: Close the strategy
+  closeAction: Close the action
+  # Where a reader is, on narrow screens. {number} is filled in.
+  strategyBreadcrumb: Strategy {number}
+
+# strategies_build-strategies
+build:
+  hint: Sped up for this page. In Amolino, the first strategy usually takes two to three minutes.
+  progressLabel: Building strategies
+  readyTitle: Your first strategy is ready.
+  readyDescription: Amolino carries on in the background. The other strategies come next, and the action plan comes last.
+  restart: Start again
+
+# strategies_steps-to-actions
+stepsToActions:
+  intro: '{strategies} strategies with {steps} steps became {actions} actions. Click an action to see the steps it covers.'
+  hint: Two strategies both needed a call to the site managers, so it's one action and not two.
+  stepsLabel: Steps in the strategies
+
+# The two wireframes.
+wireframe:
+  # Accessible name for the Strategies tab, and the line under it.
+  label: Wireframe of the Strategies tab in Amolino, with each part in its own box
+  hint: Each box is one part of the tab. Point at a box to see what it is, and click it to read more.
+  pieces:
+    strategy-list:
+      name: Strategy list
+      description: Every strategy for this opportunity, newest first. The label says what kind of problem it deals with.
+      link: { href: /help/pages/strategies/strategy-list, label: Read about the strategy list }
+    summary:
+      name: Summary
+      description: What happened on the deal that made Amolino suggest this strategy.
+      link: { href: /help/pages/strategies/summary-and-steps, label: Read about the summary }
+    steps:
+      name: Steps
+      description: What to do, in order. A strategy has up to five steps, and you can open them one at a time.
+      link: { href: /help/pages/strategies/summary-and-steps, label: Read about the steps }
+    actions:
+      name: Actions
+      description: Actions in the action plan that go with this strategy. Click one in Amolino to open it.
+      link: { href: /help/pages/strategies/action-plan, label: Read about the action plan }
+    rationale:
+      name: Rationale
+      description: Why Amolino suggests this step, with the deals your team won that it learned from.
+      link: { href: /help/pages/strategies/rationale, label: Read about the rationale }
+
+  # The action plan. Its boxes aren't links, because the page they'd open is the one the wireframe is on.
+  actionPlanLabel: Wireframe of the action plan in Amolino, with each part in its own box
+  actionPlanHint: Each box is one part of an action. Point at a box to see what it is.
+  actionPlanPieces:
+    picker:
+      name: Previous and next
+      description: Move through the actions without going back to the list, or pick one by its number.
+    related-strategies:
+      name: Related strategies
+      description: The strategies this action helps with. Click one in Amolino to read it.
+    action:
+      name: Action
+      description: What to do, in one line. Actions are numbered in the order of the plan.
+    due:
+      name: Due date
+      description: Shown when the deal has a real deadline for this action. A dash means there isn't one.
+    details:
+      name: What to cover
+      description: How to do it. Most actions have one part. An action that covers more than one topic has a part for each.

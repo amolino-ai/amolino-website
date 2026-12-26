@@ -6,7 +6,7 @@ import { ArrowRightIcon, CalendarIcon, ChevronDownIcon } from '@heroicons/react/
 import type { ReactNode } from 'react'
 import { WireframeBox } from '../shared/WireframeBox'
 import type { PipelineView } from './cards'
-import { APP_LABELS, PATTERN_ICONS } from './labels'
+import { APP_LABELS, CARD_TEXT, PATTERN_ICONS } from './labels'
 import { PatternCardBody } from './PatternCard'
 
 /** The header's box, as the ids of the other boxes are their pattern's key. */
@@ -14,15 +14,20 @@ const HEADER_PIECE = 'header'
 
 /**
  * A labelled wireframe of the app's Pipeline page, using one sample pipeline: the header, then every group with its
- * cards. Nothing inside a box is interactive. Every box highlights on hover, and each card is one link to its
- * pattern's help page.
+ * cards. Nothing inside a box is interactive. Every box lifts and explains itself on hover (cards use
+ * the app's own (i) text), and each card is one link to its pattern's help page.
  */
 export function PipelinePatternsMap({ pipeline, copy }: { pipeline: PipelineView; copy: PipelinePatternsCopy }) {
   const { wireframe } = copy
   return (
     <div role="group" aria-label={wireframe.label} className="@container">
       <div className="flex flex-col gap-5">
-        <WireframeBox piece={HEADER_PIECE} name={wireframe.headerName} className="block px-4 py-3">
+        <WireframeBox
+          piece={HEADER_PIECE}
+          name={wireframe.headerName}
+          description={wireframe.headerDescription}
+          className="block px-4 py-3"
+        >
           <div className="flex flex-wrap items-center gap-2">
             <p className="grow basis-full text-base font-semibold @md:basis-0">{pipeline.name}</p>
             <Picker>
@@ -84,7 +89,13 @@ function PatternBox({
     label: fillTemplate(copy.wireframe.linkLabel, { pattern: title }),
   }
   return (
-    <WireframeBox piece={patternKey} name={title} link={link} className="flex flex-col p-4">
+    <WireframeBox
+      piece={patternKey}
+      name={title}
+      description={CARD_TEXT[patternKey].info}
+      link={link}
+      className="flex flex-col p-4"
+    >
       <div className="mb-3 flex items-center gap-2">
         <Icon aria-hidden="true" className="size-5 shrink-0 text-neutral-600" />
         <p className="flex-1 text-sm font-medium">{title}</p>

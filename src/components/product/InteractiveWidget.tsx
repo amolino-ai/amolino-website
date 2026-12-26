@@ -54,6 +54,14 @@ import {
   THIN_STAKEHOLDER_ENGAGEMENT_WIDGET,
   ZOMBIE_WIDGET,
 } from './pipeline-patterns/PipelinePatternsWidget'
+import {
+  ACTION_PLAN_WIDGET,
+  ACTION_PLAN_WIREFRAME_WIDGET,
+  BUILD_STRATEGIES_WIDGET,
+  STEPS_TO_ACTIONS_WIDGET,
+  STRATEGIES_WIREFRAME_WIDGET,
+  STRATEGY_DETAILS_WIDGET,
+} from './strategies/StrategiesWidget'
 
 /**
  * Every interactive product widget goes through this component. Articles write
@@ -164,6 +172,14 @@ const WIDGETS = {
   'pipeline-patterns_execution-risk_hollow-qualification': HOLLOW_QUALIFICATION_WIDGET,
   'pipeline-patterns_execution-risk_next-step-missing': NEXT_STEP_MISSING_WIDGET,
   'pipeline-patterns_execution-risk_thin-stakeholder-engagement': THIN_STAKEHOLDER_ENGAGEMENT_WIDGET,
+
+  // Strategies and action plan: the two wireframes, the live widgets, and how one becomes the other
+  strategies_wireframe: STRATEGIES_WIREFRAME_WIDGET,
+  'strategies_strategy-details': STRATEGY_DETAILS_WIDGET,
+  'strategies_build-strategies': BUILD_STRATEGIES_WIDGET,
+  'strategies_steps-to-actions': STEPS_TO_ACTIONS_WIDGET,
+  'strategies_action-plan': ACTION_PLAN_WIDGET,
+  'strategies_action-plan_wireframe': ACTION_PLAN_WIREFRAME_WIDGET,
 } satisfies Record<string, WidgetEntry | OpenableWidgetEntry<string>>
 
 export type InteractiveWidgetName = keyof typeof WIDGETS

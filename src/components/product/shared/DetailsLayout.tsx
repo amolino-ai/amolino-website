@@ -13,6 +13,8 @@ import type { ComponentType, ReactNode, RefObject, SVGProps } from 'react'
 /** The details shown next to (or instead of) the list, or null when none are open. */
 export interface OpenDetails {
   title: string
+  /** Shown in the breadcrumb instead of the title, for titles too long for it. */
+  breadcrumb?: string
   icon: ComponentType<SVGProps<SVGSVGElement>>
   content: ReactNode
 }
@@ -72,7 +74,7 @@ export function DetailsLayout({
               <span aria-hidden="true" className="text-neutral-400">
                 /
               </span>
-              <span className="shrink-0 font-medium text-neutral-900">{details.title}</span>
+              <span className="shrink-0 font-medium text-neutral-900">{details.breadcrumb ?? details.title}</span>
             </nav>
             <DetailsHeader
               details={details}

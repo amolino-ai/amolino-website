@@ -51,9 +51,11 @@ salesCycle:
 wireframe:
   # Accessible name for the whole page, and the line under it.
   label: Wireframe of the Pipeline page in Amolino, with each pattern in its own box
-  hint: Each box is one part of the page. Click a pattern to read about it.
+  hint: Each box is one part of the page. Point at a box to see what it is, and click a pattern to read more.
   # Accessible name for the box with the pipeline's name, quarter and pipeline picker.
   headerName: Page header
+  # What the header is for, shown on hover. The patterns use the app's own explanations.
+  headerDescription: Choose the quarter and the pipeline to look at. Everything below is for that quarter and pipeline.
   # The link in each box. {pattern} is filled in with the pattern's name.
   linkLabel: Read about {pattern}
   helpPages:

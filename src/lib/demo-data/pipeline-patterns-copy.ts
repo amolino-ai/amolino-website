@@ -53,6 +53,7 @@ const pipelinePatternsCopySchema = z
         label: z.string(),
         hint: z.string(),
         headerName: z.string(),
+        headerDescription: z.string(),
         linkLabel: z.string(),
         helpPages: everyPattern(z.string().startsWith(HELP_PATH_PREFIX)),
       })

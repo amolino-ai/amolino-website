@@ -118,7 +118,10 @@ describe('getRelatedHelpArticles', () => {
     expect(await boxes('pages/opportunity-details')).toEqual([
       ['Related pages', ['pages/dashboard/forecast/opportunities-and-filters']],
       ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities']],
-      ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
+      [
+        'Related workflows',
+        ['how-do-i/estimate-when-an-opportunity-will-close', 'how-do-i/get-up-to-speed-on-an-opportunity'],
+      ],
     ])
   })
 
@@ -129,15 +132,31 @@ describe('getRelatedHelpArticles', () => {
         [
           'pages/opportunity-details',
           'pages/opportunity-details/health-indicators/blockers',
-          'pages/opportunity-details/health-indicators',
+          'pages/opportunity-details/compass-tab',
           'pages/dashboard/forecast/understanding-the-forecast-chart',
           'pages/opportunity-details/health-indicators/competitors',
           'pages/opportunity-details/health-indicators/activity',
+          'pages/opportunity-details/people-tab',
           'pages/dashboard/forecast/opportunities-and-filters',
+          'pages/opportunity-details/health-indicators',
+          'pages/opportunity-details/core-properties',
+          'pages/opportunity-details/summary',
+          'pages/opportunity-details/weekly-highlights',
         ],
       ],
-      ['Related concepts', ['concepts/opportunity-health-rating', 'concepts/monitoring-data-sources']],
-      ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
+      [
+        'Related concepts',
+        [
+          'concepts/opportunity-health-rating',
+          'concepts/monitoring-data-sources',
+          'concepts/opportunity-strategies',
+          'concepts/sales-chain',
+        ],
+      ],
+      [
+        'Related workflows',
+        ['how-do-i/estimate-when-an-opportunity-will-close', 'how-do-i/get-up-to-speed-on-an-opportunity'],
+      ],
     ])
   })
 
@@ -145,7 +164,11 @@ describe('getRelatedHelpArticles', () => {
     expect(await boxes('concepts/opportunity-health-rating')).toEqual([
       [
         'Related pages',
-        ['pages/opportunity-details/health-indicators/health-rating', 'pages/opportunity-details/health-indicators'],
+        [
+          'pages/opportunity-details/health-indicators/health-rating',
+          'pages/opportunity-details/health-indicators',
+          'pages/opportunity-details/health-summary',
+        ],
       ],
       ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities', 'concepts/monitoring-data-sources']],
       ['Related workflows', ['how-do-i/estimate-when-an-opportunity-will-close']],
@@ -160,11 +183,17 @@ describe('getRelatedHelpArticles', () => {
           'pages/opportunity-details',
           'pages/opportunity-details/health-indicators/health-rating',
           'pages/opportunity-details/health-indicators/blockers',
-          'pages/opportunity-details/health-indicators',
+          'pages/opportunity-details/compass-tab',
           'pages/dashboard/forecast/understanding-the-forecast-chart',
           'pages/opportunity-details/health-indicators/competitors',
           'pages/opportunity-details/health-indicators/activity',
+          'pages/opportunity-details/people-tab',
           'pages/dashboard/forecast/opportunities-and-filters',
+          'pages/opportunity-details/health-indicators',
+          'pages/opportunity-details/core-properties',
+          'pages/opportunity-details/summary',
+          'pages/opportunity-details/health-summary',
+          'pages/opportunity-details/weekly-highlights',
         ],
       ],
       ['Related concepts', ['concepts/how-amolino-tracks-sales-opportunities', 'concepts/opportunity-health-rating']],

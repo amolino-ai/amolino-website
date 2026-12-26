@@ -1,0 +1,4 @@
+# The CRMs Amolino works with. <CRMList /> writes them into a sentence in this order: "Salesforce or HubSpot".
+crms:
+  - Salesforce
+  - HubSpot

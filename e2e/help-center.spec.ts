@@ -92,6 +92,20 @@ test('the tabs fit a phone without making the page scroll sideways', async ({ pa
   expect(overflow).toBeLessThanOrEqual(0)
 })
 
+// One page with a wide widget and one with a wide table. The site hides what sticks out, so there's no sideways scroll.
+for (const slug of ['pages/opportunity-details/health-indicators/blockers', 'pages/strategies/build-strategies']) {
+  test(`${slug} fits its column on a phone`, async ({ page }) => {
+    await page.setViewportSize(PHONE)
+    await page.goto(`${HELP_PATH}/${slug}`)
+    const overflow = await page.locator('main article').evaluate((article) => {
+      const column = article.parentElement
+      if (!column) throw new Error('The article has no column')
+      return article.getBoundingClientRect().right - column.getBoundingClientRect().right
+    })
+    expect(overflow).toBeLessThanOrEqual(0)
+  })
+}
+
 test('an article shows its related links in sidebar boxes, and they lead to articles that link back', async ({ page }) => {
   const pageSlug = 'pages/opportunity-details'
   const groups = await getRelatedHelpArticles(pageSlug)

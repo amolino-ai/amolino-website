@@ -9,6 +9,7 @@ import { getOpportunityPageCopy } from '../src/lib/demo-data/opportunity-page-co
 
 const OVERVIEW_PATH = '/help/pages/opportunity-details'
 const WIDGET_NAME = 'opportunity-details_wireframe'
+const HTTP_STATUS_OK = 200
 
 const VIEWPORTS = {
   phone: { width: 375, height: 812 },
@@ -39,7 +40,7 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   })
 }
 
-test('draws every piece in its own box, and only pieces with a help page are links', async ({ page }) => {
+test('draws every piece in its own box, and each box is a link to its help page', async ({ page }) => {
   const copy = await getOpportunityPageCopy()
   await page.goto(OVERVIEW_PATH)
   const widget = page.locator(`[data-interactive-widget="${WIDGET_NAME}"]`)
@@ -48,33 +49,82 @@ test('draws every piece in its own box, and only pieces with a help page are lin
     const link = copy.pieceLinks[piece]
     const box = widget.locator(`[data-piece="${piece}"]`)
     await expect(box, piece).toBeVisible()
-    if (link) {
-      await expect(box, piece).toHaveAttribute('href', link.href)
-      await expect(box, piece).toHaveAccessibleName(link.label)
-    } else {
-      await expect(box, piece).toHaveRole('group')
-      await expect(box, piece).toHaveAccessibleName(copy.pieceNames[piece])
-    }
+    await expect(box, piece).toHaveAttribute('href', link.href)
+    await expect(box, piece).toHaveAccessibleName(link.label)
   }
   // Nothing inside a piece is interactive: the only links and buttons are the linked boxes themselves.
   await expect(widget.getByRole('link')).toHaveCount(Object.keys(copy.pieceLinks).length)
   await expect(widget.getByRole('button')).toHaveCount(0)
 })
 
-test('a piece without a help page still highlights on hover', async ({ page }) => {
+test('every box opens a help page that exists', async ({ request }) => {
+  const { pieceLinks } = await getOpportunityPageCopy()
+  const statuses = await Promise.all(
+    Object.values(pieceLinks).map(async ({ href }) => [href, (await request.get(href)).status()] as const),
+  )
+  expect(statuses.filter(([, status]) => status !== HTTP_STATUS_OK)).toEqual([])
+})
+
+test('hovering a piece highlights it, lifts it and explains what it is', async ({ page }) => {
+  const copy = await getOpportunityPageCopy()
+  await page.goto(OVERVIEW_PATH)
+  const widget = page.locator(`[data-interactive-widget="${WIDGET_NAME}"]`)
+
+  for (const piece of Object.values(OpportunityPagePiece)) {
+    const box = widget.locator(`[data-piece="${piece}"]`)
+    await box.scrollIntoViewIfNeeded()
+    const background = () => box.evaluate((element) => getComputedStyle(element).backgroundColor)
+    const top = async () => (await box.boundingBox())!.y
+    const before = { background: await background(), top: await top() }
+
+    await box.hover()
+    await expect(page.getByRole('tooltip'), piece).toContainText(copy.pieceDescriptions[piece])
+    await expect.poll(background, piece).not.toBe(before.background)
+    await expect.poll(top, piece).toBeLessThan(before.top)
+
+    await page.mouse.move(0, 0)
+    await expect(page.getByRole('tooltip')).toHaveCount(0)
+  }
+})
+
+test('a lifted piece stays lifted with the pointer on its bottom edge', async ({ page }) => {
   await page.goto(OVERVIEW_PATH)
   const box = page.locator(`[data-interactive-widget="${WIDGET_NAME}"] [data-piece="${OpportunityPagePiece.Meta}"]`)
-  const background = () => box.evaluate((element) => getComputedStyle(element).backgroundColor)
+  await box.scrollIntoViewIfNeeded()
+  const { x, y, width, height } = (await box.boundingBox())!
+  await page.mouse.move(x + width / 2, y + height - 1)
+  // Each frame for longer than the lift takes: a box that flickers drops back to where it started.
+  const isHovered = await box.evaluate(async (element) => {
+    const frames: boolean[] = []
+    for (let frame = 0; frame < 60; frame++) {
+      await new Promise(requestAnimationFrame)
+      frames.push(element.matches(':hover'))
+    }
+    return frames.slice(1)
+  })
+  expect(isHovered.every(Boolean)).toBe(true)
+  await expect.poll(async () => (await box.boundingBox())!.y).toBeLessThan(y)
+})
 
-  const before = await background()
-  await box.hover()
-  await expect.poll(background).not.toBe(before)
+test('keyboard focus on a linked piece explains it too', async ({ page }) => {
+  const copy = await getOpportunityPageCopy()
+  await page.goto(OVERVIEW_PATH)
+  const box = page.locator(
+    `[data-interactive-widget="${WIDGET_NAME}"] [data-piece="${OpportunityPagePiece.Indicators}"]`,
+  )
+  // Arrive with the keyboard, because a tooltip only opens for focus that the browser would outline.
+  await box.focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  await expect(box).toBeFocused()
+  // The previous box's explanation goes away, so only this one is left.
+  await expect(page.getByRole('tooltip')).toHaveCount(1)
+  await expect(page.getByRole('tooltip')).toContainText(copy.pieceDescriptions[OpportunityPagePiece.Indicators])
 })
 
 test('clicking the Indicators box opens the Health indicators page', async ({ page }) => {
   const copy = await getOpportunityPageCopy()
   const link = copy.pieceLinks[OpportunityPagePiece.Indicators]
-  if (!link) throw new Error('opportunity-page.yaml has no pieceLinks.indicators')
 
   await page.goto(OVERVIEW_PATH)
   await page
@@ -86,7 +136,6 @@ test('clicking the Indicators box opens the Health indicators page', async ({ pa
 test('the Health indicators breadcrumb links back to this overview', async ({ page }) => {
   const copy = await getOpportunityPageCopy()
   const link = copy.pieceLinks[OpportunityPagePiece.Indicators]
-  if (!link) throw new Error('opportunity-page.yaml has no pieceLinks.indicators')
 
   await page.goto(link.href)
   await expect(
