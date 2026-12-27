@@ -113,6 +113,7 @@ opportunity-details_health-indicators_health-level ← another part
 | `pipeline-patterns_execution-risk_thin-stakeholder-engagement` | Thin stakeholder engagement |
 | **Strategies and action plan** | |
 | `strategies_wireframe` | Wireframe of the Strategies tab; each part links to its help page |
+| `strategies_situations_wireframe` | How past deals become situations, strategies and one action plan |
 | `strategies_strategy-details` | The Strategies tab, live: open a strategy and its steps, and follow links to the action plan |
 | `strategies_build-strategies` | Building the first strategies, sped up |
 | `strategies_steps-to-actions` | Click an action to see which steps it covers |

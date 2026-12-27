@@ -1,57 +1,61 @@
 ---
-title: 'How Amolino suggests strategies'
-excerpt: 'How Amolino turns the deals your team has won into advice for the ones you''re working on.'
-seoTitle: 'How AmolinoAI Suggests Strategies for Open Deals'
-seoDescription: 'How AmolinoAI spots what is getting in the way of a deal, finds deals your team won in the same situation, and turns them into strategies and an action plan.'
+title: 'Strategies and situations in opportunities'
+excerpt: 'A situation is a development in an opportunity that can negatively affect its outcome. AmolinoAI identifies how your team has worked through similar situations in the past and suggests strategies to help them close deals'
+seoTitle: 'AmolinoAI learns different situations that your sales teams have worked on in the past and suggests proactive strategies to close deals faster'
+seoDescription: 'A situation is a development in an opportunity that can negatively affect its outcome. AmolinoAI identifies how your team has worked through similar situations in the past and suggests strategies to help them close deals'
 publishedAt: '2026-12-25'
-lastUpdated: '2026-12-25'
+lastUpdated: '2026-12-26'
+reviewedOn: '2026-12-26'
+reviewedBy: 'Aseem Asthana'
 order: 7
-tags: ['concepts', 'strategies', 'action plan']
+tags: ['concepts', 'situations', 'strategies', 'action plan']
 workflows: ['how-do-i/decide-what-to-do-next-on-an-opportunity', 'how-do-i/get-strategies-for-an-opportunity']
 related: ['concepts/how-amolino-tracks-sales-opportunities']
 ---
 
-Your team has already solved most of the problems it runs into. The answers are hidden in old emails and meetings from deals you won. Amolino finds them, and uses them to suggest what to do on the deals you're working on now.
+As an opportunity progresses through its lifecycle, it goes through different situations. These situations, like pricing pressure, a security review or a champion going silent, are often similar to ones your team has already navigated successfully in the past.
 
-## How it works
+Use this wireframe to understand how AmolinoAI understand **Situations** from older opportunities, understands developing **Situations** and prepares a series of steps to ameliorate the impact of situations, finally consolidating all the tasks for an opportunity into a **Action Plan**. 
 
-1. **It spots what's getting in the way.** Amolino reads the opportunity's conversations and lists the situations that could change how the deal goes.
-2. **It picks the ones that matter most.** Each time it looks at a deal, Amolino works on up to three: the ones that affect the deal most, and where past deals have something to teach.
-3. **It looks for deals you won in the same situation.** They can be with any customer, but only from your own company. Amolino never uses another company's deals.
-4. **It writes a strategy.** Up to five steps, each with the reason for it and links to the deals it came from.
-5. **It turns the strategies it just worked on into an action plan.** Steps that overlap become a single action. Older strategies stay in the list, but aren't part of the plan.
+<InteractiveWidget name="strategies_situations_wireframe" />
 
-You can see the results in <Annotation type="page" to="pages/opportunity-details/closing-strategies">Closing strategies</Annotation>, the <Annotation type="page" to="pages/strategies">Strategies tab</Annotation> and the <Annotation type="page" to="pages/strategies/action-plan">Action plan</Annotation>.
+The key concepts involved are
 
-## What counts as a situation
 
-| Amolino acts on | Amolino ignores |
-| --------------- | --------------- |
-| Pressure on the price, or requests for a discount | Routine follow-ups and scheduling |
-| Legal, security or procurement checks that are slowing the deal | The same checks when they're going smoothly |
-| A competitor who is changing how you're being judged | A passing mention of another vendor |
-| People who disagree, a weak champion, or nobody with authority | Casual questions about the product |
-| Deadlines, renewals or rollouts at risk | General status updates |
+It does this with three ideas that build on each other:
 
-## When strategies change
+| Term | What it is | 
+| ---- | ---------- | 
+| **Situation** | Something happening in an opportunity that could change whether it closes, when, or for how much. |
+| **Strategy** | A series of steps for navigating a situation based on how your team handled similar ones in opportunities you won. |
+| **Historical opportunities** | Older opportunities that Amolino continuously learns from | 
 
-Once strategies are on for an opportunity, Amolino checks them whenever a new conversation comes in:
+A situation leads to a strategy, which consists of discrete steps. The steps from various strategies are presented in a consolidated **Action plan** for the opportunity. 
 
-- **If the situation has changed**, the strategy is updated, if it's one of the three that matter most right now.
-- **If it's been resolved**, the strategy goes away.
-- **If something new comes up**, Amolino adds one.
 
-Strategies are only for open opportunities. They stop when a deal is closed.
+## Situations
 
-## Why you might not get a strategy
+A situation is a development in an opportunity, usually negative, that can potentially delay the closing date of the opportunity or reduce the amount it closes for. Not every development is a situation that needs to be specially handled.
 
-- **Nobody has turned them on for this deal.** Open the Strategies tab and <Annotation type="page" to="pages/strategies/build-strategies">click **Build strategies**</Annotation>.
-- **Nothing is in the way.** The Strategies tab will say **This opportunity is doing great!**
-- **Your team hasn't won a deal like it yet.** Amolino won't make up advice it has no evidence for. The more deals you win, the more it has to work with.
+Not everything in a conversation is a situation. What matters is whether it affects the deal:
+
+| A situation | Not a situation |
+| ----------- | --------------- |
+| The customer pushes for a discount | The customer asks for a copy of the quote |
+| A security review is holding up the signature | A security review is on track |
+| A competitor is changing how you're being judged | Another vendor is mentioned in passing |
+| Your champion is leaving the company | Your champion is on vacation for a week |
+
+A deal can have several **active** situations at any one time. For each situation, Amolino will give you a plan which consists of one or more steps. Each step include three parts 
+
+- What to do: the action you should take to move the deal forward
+- The Rationale: why this action is important and how it relates to the situation
+- Related Deal: This is an example of a past deal where your team faced a similar situation and succeesfully navigated the situation. 
+
 
 ## Next steps
 
 - <Annotation type="concept" to="concepts/learning-from-won-deals">How Amolino learns from deals you've won</Annotation>
 - <Annotation type="concept" to="concepts/strategies-to-action-plan">How strategies become an action plan</Annotation>
+- [Get strategies for an opportunity](/help/how-do-i/get-strategies-for-an-opportunity)
 - [Decide what to do next on an opportunity](/help/how-do-i/decide-what-to-do-next-on-an-opportunity)
-- <Annotation type="concept" to="concepts/how-amolino-tracks-sales-opportunities">How Amolino tracks sales opportunities</Annotation>: how conversations are matched to deals
