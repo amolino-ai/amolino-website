@@ -1,0 +1,140 @@
+# All the text in the wireframe that shows how past deals become an action plan (strategies_situations_wireframe).
+# Everything here is fictional. The file is checked when the site builds.
+#
+# The top half is the past: deals the team won, and the situations they faced. The bottom half is one open deal: the same
+# situations, a strategy for each, and one action plan.
+#
+# Each lesson is a pair: what the team did in a past deal, and the step it became for the open deal. The wireframe draws a
+# line between the two. A past deal that no lesson comes from gets a dashed box.
+#
+# Keep it specific: names, numbers and dates. Generic advice ("Share ROI case") is what strategies are not.
+
+label: How past deals become situations, strategies and an action plan
+hint: Point at a past deal, a situation or a step to light up everything it's connected to.
+
+past:
+  title: The past
+  description: What Amolino learned from deals your team won
+
+openDeal:
+  title: 'Now: Halden'
+  description: An open deal, $150k, due to be signed January 30
+
+# What each color in the wireframe means.
+legend:
+  label: What the colors mean
+  pastSituation: Situation in a past deal
+  currentSituation: Same situation in Halden now
+  strategyStep: Strategy step
+  actionStep: Action step
+
+# The small labels in the boxes.
+labels:
+  situation: Situation
+  # The situation showing up in the open deal.
+  situationAgain: '{situation} again'
+  strategy: Strategy
+  # Under each step.
+  stepSource: From {deal}
+  actionPlan: Action plan
+  actionPlanDescription: Everything to do next for Halden, in one list
+
+pastDeals:
+  - id: northfield
+    name: Northfield
+    details: [Won by Maya, '$200k, 6 months']
+    explanation: Won by Maya two years ago. Amolino learned how the team kept its price.
+  - id: quillon
+    name: Quillon
+    details: ['$15k, 2 weeks', Nothing to learn]
+    explanation: Nothing got in the way of this deal, so there's nothing to learn from it.
+  - id: acme
+    name: Acme
+    details: [Won by Tom, '$85k, 4 months']
+    explanation: Won by Tom last year. It faced two situations, so Amolino learned from both.
+  - id: larkspur
+    name: Larkspur
+    details: [Won by Ines, '$340k, 9 months']
+    explanation: Won by Ines eight months ago. It faced two situations, so Amolino learned from both.
+  - id: pinecrest
+    name: Pinecrest
+    details: ['$30k, renewal', Nothing to learn]
+    explanation: This renewal went to plan, so there's nothing to learn from it.
+  - id: tessera
+    name: Tessera
+    details: [Won by Maya, '$120k, 5 months']
+    explanation: Won by Maya three years ago. Amolino learned how the team got a reply again.
+
+# Three situations with two lessons each, because the wireframe has three columns with a line on each side.
+situations:
+  - id: pricing-pressure
+    name: Pricing pressure
+    effect: Threatens the amount
+    explanation: Two past deals faced this. Amolino keeps what your team did about it, and how it turned out.
+    now: Erik Lund, the CFO, wants 15% off.
+    strategy: Keep the $150k price by showing what the pilot saved
+    strategyExplanation: >-
+      Halden is facing pricing pressure too. Amolino takes what worked at Acme and Northfield, and turns it into steps
+      with Halden's own people and numbers.
+    lessons:
+      - id: show-pilot-results
+        from: acme
+        whatWorked: 'Finance said it cost too much. Tom showed them their own pilot results: 31 hours saved a week.'
+        step: 'Show Erik the Oslo pilot results: 22 hours saved a week.'
+      - id: offer-quarterly-payments
+        from: northfield
+        whatWorked: Procurement wanted 20% off. Maya kept the price and let them pay quarterly.
+        step: If Erik still wants a discount, offer quarterly payments at the same price.
+
+  - id: security-review
+    name: Security review
+    effect: Threatens the close date
+    explanation: Two past deals faced this. Amolino keeps what your team did about it, and how it turned out.
+    now: IT sent a form with 60 questions.
+    strategy: Answer IT's 60 questions before the January 30 signing
+    strategyExplanation: >-
+      Halden is facing a security review too. Amolino takes what worked at Larkspur and Acme, and turns it into steps
+      with Halden's own people and dates.
+    lessons:
+      - id: send-soc-2-report
+        from: larkspur
+        whatWorked: Ines sent the SOC 2 report with 38 of 50 answers filled in. IT approved it in 6 days.
+        step: Send IT the SOC 2 report with 45 of the 60 answers filled in.
+      - id: call-it
+        from: acme
+        whatWorked: The review sat in a queue for 5 weeks, until Tom went through the open questions on a call.
+        step: Book 30 minutes with Priya Nair in IT to answer the other 15.
+
+  - id: champion-goes-silent
+    name: Champion goes silent
+    effect: Threatens the win
+    explanation: Two past deals faced this. Amolino keeps what your team did about it, and how it turned out.
+    now: Jonas Berg hasn't replied for 3 weeks.
+    strategy: Reach Jonas through the VP who approved the pilot
+    strategyExplanation: >-
+      Halden's champion has gone silent too. Amolino takes what worked at Tessera and Larkspur, and turns it into steps
+      with Halden's own people and dates.
+    lessons:
+      - id: call-the-vp
+        from: tessera
+        whatWorked: No reply for a month. Maya called the VP who approved the pilot, and had a meeting that week.
+        step: Call Karin Holm, the VP who approved the pilot, and ask what changed.
+      - id: offer-a-later-start
+        from: larkspur
+        whatWorked: The budget had slipped to spring. Ines offered a later start, and got a reply that day.
+        step: Offer Jonas a March start, after the yearly stock count.
+
+# The lessons each action covers. Every lesson above must be in exactly one action. Steps that overlap share an action.
+actionPlan:
+  explanation: >-
+    One list for Halden, made from all three strategies. Steps that overlap become a single action. Each action shows the
+    situations it helps with.
+  actions:
+    - title: Call Karin Holm about Jonas, and ask Karin to help show Erik the Oslo results.
+      lessons: [call-the-vp, show-pilot-results]
+    - title: Send IT the SOC 2 report with 45 answers filled in.
+      lessons: [send-soc-2-report]
+    - title: Go through the last 15 questions with Priya Nair on a 30-minute call.
+      lessons: [call-it]
+    - title: 'Send Erik and Jonas one offer: same price, quarterly payments, March start.'
+      lessons: [offer-quarterly-payments, offer-a-later-start]

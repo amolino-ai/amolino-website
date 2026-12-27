@@ -1,8 +1,10 @@
+import { getSampleSituations } from '@/lib/demo-data/sample-situations'
 import { getSampleStrategies } from '@/lib/demo-data/sample-strategies'
 import { getStrategiesCopy } from '@/lib/demo-data/strategies-copy'
 import type { LoadedWidget, OpenableWidgetEntry, WidgetEntry } from '../InteractiveWidget'
 import { BuildStrategies } from './BuildStrategies'
 import { StrategiesPart } from './labels'
+import { SituationsMap } from './SituationsMap'
 import { StepsToActions } from './StepsToActions'
 import { Strategies } from './Strategies'
 import { ActionPlanMap, StrategiesMap } from './StrategiesMap'
@@ -40,6 +42,12 @@ async function loadActionPlanWireframe(): Promise<LoadedWidget> {
   return { content: <ActionPlanMap view={view} copy={wireframe} />, hint: wireframe.actionPlanHint }
 }
 
+async function loadSituationsWireframe(): Promise<LoadedWidget> {
+  const view = await getSampleSituations()
+  // Phones stack the boxes without the lines that the hint is about.
+  return { content: <SituationsMap view={view} />, hint: view.hint, hintFrom: 'sm' }
+}
+
 /** `open="first"` starts with the first strategy or action open. */
 const FIRST_OPEN = ['first'] as const
 type FirstOpen = (typeof FIRST_OPEN)[number]
@@ -51,6 +59,7 @@ const partWidget = (part: StrategiesPart): OpenableWidgetEntry<FirstOpen> => ({
 
 export const STRATEGIES_WIREFRAME_WIDGET: WidgetEntry = { load: loadStrategiesWireframe }
 export const ACTION_PLAN_WIREFRAME_WIDGET: WidgetEntry = { load: loadActionPlanWireframe }
+export const SITUATIONS_WIREFRAME_WIDGET: WidgetEntry = { load: loadSituationsWireframe }
 export const STRATEGY_DETAILS_WIDGET = partWidget(StrategiesPart.Strategies)
 export const ACTION_PLAN_WIDGET = partWidget(StrategiesPart.ActionPlan)
 export const BUILD_STRATEGIES_WIDGET: WidgetEntry = { load: loadBuildStrategies }

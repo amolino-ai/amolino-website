@@ -5,6 +5,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { APP_LABELS } from '../src/components/product/strategies/labels'
+import { getSampleSituations } from '../src/lib/demo-data/sample-situations'
 import { getSampleStrategies } from '../src/lib/demo-data/sample-strategies'
 import { getStrategiesCopy } from '../src/lib/demo-data/strategies-copy'
 import { ActionPlanPiece, StrategiesPiece } from '../src/lib/demo-data/strategies-pieces'
@@ -15,6 +16,7 @@ const RATIONALE_PATH = `${PAGE_PATH}/rationale`
 const ACTION_PLAN_PATH = `${PAGE_PATH}/action-plan`
 const BUILD_PATH = `${PAGE_PATH}/build-strategies`
 const CONCEPT_PATH = '/help/concepts/strategies-to-action-plan'
+const SITUATIONS_PATH = '/help/concepts/opportunity-strategies'
 const HTTP_STATUS_OK = 200
 /** Longer than the sped-up build takes. */
 const BUILD_WAIT_MS = 15_000
@@ -34,6 +36,7 @@ const WIDGETS = [
   { name: 'strategies_action-plan', path: ACTION_PLAN_PATH, picture: 'action-plan' },
   { name: 'strategies_build-strategies', path: BUILD_PATH, picture: 'build' },
   { name: 'strategies_steps-to-actions', path: CONCEPT_PATH, picture: 'steps-to-actions' },
+  { name: 'strategies_situations_wireframe', path: SITUATIONS_PATH, picture: 'situations' },
 ] as const
 
 const loadExpectations = async () => {
@@ -104,6 +107,70 @@ test('every part of the action plan wireframe explains itself', async ({ page })
     const { description } = copy.wireframe.actionPlanPieces[piece]
     await expect(page.getByRole('tooltip').filter({ hasText: description })).toBeVisible()
   }
+})
+
+test('every box of the situations wireframe explains itself, and none are interactive', async ({ page }) => {
+  const { pastDeals, situations, labels, actionPlan } = await getSampleSituations()
+  const boxes = [
+    ...pastDeals.map(({ id, name, explanation }) => ({ piece: id, name, explanation })),
+    ...situations.map(({ id, name, explanation }) => ({ piece: id, name, explanation })),
+    ...situations.map(({ id, strategyExplanation }) => ({
+      piece: `${id}-strategy`,
+      name: labels.strategy,
+      explanation: strategyExplanation,
+    })),
+    { piece: 'action-plan', name: labels.actionPlan, explanation: actionPlan.explanation },
+  ]
+  await page.goto(SITUATIONS_PATH)
+  const widget = getWidget(page, 'strategies_situations_wireframe')
+  await expect(widget.locator('[data-piece]')).toHaveCount(boxes.length)
+  for (const { piece, name, explanation } of boxes) {
+    await widget.locator(`[data-piece="${piece}"]`).hover()
+    // By name too, because the situations share an explanation and the last box's can still be fading out.
+    await expect(
+      page.getByRole('tooltip').filter({ hasText: name }).filter({ hasText: explanation }),
+      piece,
+    ).toBeVisible()
+  }
+  await expect(widget.getByRole('link')).toHaveCount(0)
+  await expect(widget.getByRole('button')).toHaveCount(0)
+})
+
+test('pointing at a step, a situation or a past deal lights up its path, and nothing else', async ({ page }) => {
+  const { pastDeals, situations, actionPlan } = await getSampleSituations()
+  const lessons = situations.flatMap((situation) => situation.lessons)
+  const situation = situations[2]!
+  const step = situations[0]!.lessons[0]!
+  const deal = pastDeals.find(({ lessonIds }) => lessonIds.length > 1)!
+
+  await page.goto(SITUATIONS_PATH)
+  const widget = getWidget(page, 'strategies_situations_wireframe')
+  const parts = widget.locator('[data-lessons]')
+  const cases = [
+    { target: parts.filter({ hasText: step.step }), lessonIds: [step.id] },
+    { target: parts.filter({ hasText: situation.effect }), lessonIds: situation.lessons.map(({ id }) => id) },
+    { target: widget.locator(`[data-piece="${deal.id}"]`), lessonIds: deal.lessonIds },
+  ]
+  for (const { target, lessonIds } of cases) {
+    await target.hover()
+    const getPath = (ids: string[]) => (ids.some((id) => lessonIds.includes(id)) ? 'lit' : 'faded')
+    for (const { id, whatWorked, step: stepText } of lessons) {
+      await expect(parts.filter({ hasText: whatWorked })).toHaveAttribute('data-path', getPath([id]))
+      await expect(parts.filter({ hasText: stepText })).toHaveAttribute('data-path', getPath([id]))
+    }
+    for (const pastDeal of pastDeals) {
+      const part = widget.locator(`[data-piece="${pastDeal.id}"] [data-lessons]`)
+      await expect(part).toHaveAttribute('data-path', getPath(pastDeal.lessonIds))
+    }
+    for (const action of actionPlan.actions) {
+      await expect(parts.filter({ hasText: action.title })).toHaveAttribute('data-path', getPath(action.lessonIds))
+    }
+    // One line per lesson, from what the team did to its step.
+    await expect(widget.locator('span[data-path="lit"]')).toHaveCount(lessonIds.length)
+  }
+
+  await page.mouse.move(0, 0)
+  await expect(widget.locator('[data-path="lit"], [data-path="faded"]')).toHaveCount(0)
 })
 
 test('opens a strategy, one step at a time, with its past win', async ({ page }) => {
