@@ -19,6 +19,8 @@ import { getSamplePipelines } from '../src/lib/demo-data/sample-pipelines'
 const PAGE_PATH = '/help/pages/pipeline-patterns'
 const CONCEPT_PATH = '/help/concepts/pipeline-patterns'
 const SALES_CYCLE_PATH = '/help/concepts/sales-cycle'
+/** How long to give the text to follow the slider before moving the slider again. */
+const SLIDER_RETRY_MS = 500
 
 /** Either side of the point where cards sit side by side, plus a phone. */
 const VIEWPORTS = {
@@ -256,9 +258,16 @@ test('the sales cycle slider moves the time limits', async ({ page }) => {
   await page.goto(SALES_CYCLE_PATH)
   const widget = getWidget(page, 'pipeline-patterns_sales-cycle-windows')
   const slider = widget.getByRole('slider', { name: copy.salesCycle.sliderLabel })
-  await expect(slider).toHaveValue(String(sample.pipelines[0]!.average_sales_cycle_days))
+  const initialDays = String(sample.pipelines[0]!.average_sales_cycle_days)
+  await expect(slider).toHaveValue(initialDays)
 
-  await slider.fill('120')
-  await expect(widget.getByText(fillTemplate(copy.salesCycle.limits.recentActivity.text, { days: 30 }))).toBeVisible()
+  // On a slow computer the slider is there before React is listening, and the move is lost. So move it until the text
+  // follows, from its first value each time, because setting the same value twice isn't a change.
+  await expect(async () => {
+    await slider.fill(initialDays)
+    await slider.fill('120')
+    const recentActivity = fillTemplate(copy.salesCycle.limits.recentActivity.text, { days: 30 })
+    await expect(widget.getByText(recentActivity)).toBeVisible({ timeout: SLIDER_RETRY_MS })
+  }).toPass()
   await expect(widget.getByText(fillTemplate(copy.salesCycle.limits.zombie.text, { days: 60 }))).toBeVisible()
 })
