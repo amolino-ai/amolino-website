@@ -93,7 +93,7 @@ test('the tabs fit a phone without making the page scroll sideways', async ({ pa
 })
 
 // One page with a wide widget and one with a wide table. The site hides what sticks out, so there's no sideways scroll.
-for (const slug of ['pages/opportunity-details/health-indicators/blockers', 'pages/strategies/build-strategies']) {
+for (const slug of ['pages/opportunity-details/health-indicators/blockers', 'pages/strategies']) {
   test(`${slug} fits its column on a phone`, async ({ page }) => {
     await page.setViewportSize(PHONE)
     await page.goto(`${HELP_PATH}/${slug}`)

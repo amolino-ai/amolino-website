@@ -1,13 +1,15 @@
 import { getSampleSituations } from '@/lib/demo-data/sample-situations'
 import { getSampleStrategies } from '@/lib/demo-data/sample-strategies'
 import { getStrategiesCopy } from '@/lib/demo-data/strategies-copy'
+import { StrategiesPiece } from '@/lib/demo-data/strategies-pieces'
 import type { LoadedWidget, OpenableWidgetEntry, WidgetEntry } from '../InteractiveWidget'
+import { PartsGuide } from '../shared/PartsGuide'
+import { ActionPlanMap } from './ActionPlanMap'
 import { BuildStrategies } from './BuildStrategies'
 import { StrategiesPart } from './labels'
 import { SituationsMap } from './SituationsMap'
 import { StepsToActions } from './StepsToActions'
 import { Strategies } from './Strategies'
-import { ActionPlanMap, StrategiesMap } from './StrategiesMap'
 
 /** The strategies entries in InteractiveWidget's list. Articles use `<InteractiveWidget name="strategies_..." />`. */
 
@@ -32,14 +34,26 @@ async function loadStepsToActions(): Promise<LoadedWidget> {
   return { content: <StepsToActions view={view} copy={stepsToActions} />, hint: stepsToActions.hint }
 }
 
-async function loadStrategiesWireframe(): Promise<LoadedWidget> {
-  const [view, { wireframe }] = await loadSample()
-  return { content: <StrategiesMap view={view} copy={wireframe} />, hint: wireframe.hint }
+/** The live widget with a letter on each part, and its first strategy open so that every part shows. */
+async function loadStrategiesTab(): Promise<LoadedWidget> {
+  const [{ content }, { guide }] = await Promise.all([
+    loadStrategies(StrategiesPart.Strategies, true),
+    getStrategiesCopy(),
+  ])
+  const parts = Object.values(StrategiesPiece).map((id) => ({ id, ...guide.parts[id] }))
+  return {
+    content: (
+      <PartsGuide label={guide.label} pinLabel={guide.pinLabel} parts={parts}>
+        {content}
+      </PartsGuide>
+    ),
+    hint: guide.hint,
+  }
 }
 
 async function loadActionPlanWireframe(): Promise<LoadedWidget> {
-  const [view, { wireframe }] = await loadSample()
-  return { content: <ActionPlanMap view={view} copy={wireframe} />, hint: wireframe.actionPlanHint }
+  const [view, { actionPlanWireframe }] = await loadSample()
+  return { content: <ActionPlanMap view={view} copy={actionPlanWireframe} />, hint: actionPlanWireframe.hint }
 }
 
 async function loadSituationsWireframe(): Promise<LoadedWidget> {
@@ -57,7 +71,7 @@ const partWidget = (part: StrategiesPart): OpenableWidgetEntry<FirstOpen> => ({
   openValues: FIRST_OPEN,
 })
 
-export const STRATEGIES_WIREFRAME_WIDGET: WidgetEntry = { load: loadStrategiesWireframe }
+export const STRATEGIES_TAB_WIDGET: WidgetEntry = { load: loadStrategiesTab }
 export const ACTION_PLAN_WIREFRAME_WIDGET: WidgetEntry = { load: loadActionPlanWireframe }
 export const SITUATIONS_WIREFRAME_WIDGET: WidgetEntry = { load: loadSituationsWireframe }
 export const STRATEGY_DETAILS_WIDGET = partWidget(StrategiesPart.Strategies)

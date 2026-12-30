@@ -9,7 +9,8 @@ import {
   type ResolvedAnnotation,
 } from './annotation-types';
 import { getGlossaryTerm } from './glossary';
-import { getHelpArticle } from './help';
+import { getArticleHeadings } from './headings';
+import { getHelpArticle, getHelpArticleContent } from './help';
 import { CONCEPTS_SECTION, INTEGRATIONS_SECTION, PAGES_SECTION, WORKFLOWS_SECTION } from './help-relations';
 import { loadYAML } from './loaders';
 
@@ -17,6 +18,7 @@ const ANNOTATIONS_FILE = 'help/annotations.yaml';
 const UPDATED_DATE_FORMAT = 'MMM D, YYYY';
 const HELP_URL_PREFIX = '/help/';
 const GLOSSARY_URL_PREFIX = '/glossary/';
+const SECTION_SEPARATOR = '#';
 
 /** The content/help folder each help type of annotation must link into. */
 export const ANNOTATION_SECTIONS: Record<HelpAnnotationType, string> = {
@@ -61,7 +63,8 @@ async function findTarget(
     };
   }
 
-  const article = await getHelpArticle(to);
+  const [slug = '', sectionId] = to.split(SECTION_SEPARATOR);
+  const article = await getHelpArticle(slug);
   if (!article) {
     throw new Error(`<Annotation to="${to}"> doesn't match a help article in content/help`);
   }
@@ -69,8 +72,14 @@ async function findTarget(
   if (article.section !== section) {
     throw new Error(`<Annotation type="${type}" to="${to}">: a ${type} must be in content/help/${section}`);
   }
+  if (sectionId !== undefined) {
+    const headings = getArticleHeadings((await getHelpArticleContent(slug)) ?? '');
+    if (!headings.some(({ id }) => id === sectionId)) {
+      throw new Error(`<Annotation to="${to}">: ${slug} has no section called "${sectionId}"`);
+    }
+  }
   return {
-    href: HELP_URL_PREFIX + article.slug,
+    href: HELP_URL_PREFIX + to,
     title: article.title,
     summary: article.excerpt,
     date: article.lastUpdated ?? article.publishedAt,
@@ -79,8 +88,8 @@ async function findTarget(
 
 /**
  * Looks up what an annotation links to: a help article (concept, page, integration, workflow) or a glossary
- * term. Throws, failing the build, when the type isn't known, the target doesn't exist, or a help article
- * isn't in the folder its type calls for.
+ * term. Throws, failing the build, when the type isn't known, the target or its section doesn't exist, or a help
+ * article isn't in the folder its type calls for.
  *
  * `type` is unknown because MDX doesn't type-check props: <Annotation>'s props are typed, but an article can
  * still pass any text, so it's checked here.

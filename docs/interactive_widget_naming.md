@@ -112,9 +112,9 @@ opportunity-details_health-indicators_health-level ← another part
 | `pipeline-patterns_execution-risk_next-step-missing` | Next step missing |
 | `pipeline-patterns_execution-risk_thin-stakeholder-engagement` | Thin stakeholder engagement |
 | **Strategies and action plan** | |
-| `strategies_wireframe` | Wireframe of the Strategies tab; each part links to its help page |
+| `strategies_strategies-tab` | The whole Strategies tab, live, with a letter on each part that goes to its section of the article |
 | `strategies_situations_wireframe` | How past deals become situations, strategies and one action plan |
-| `strategies_strategy-details` | The Strategies tab, live: open a strategy and its steps, and follow links to the action plan |
+| `strategies_strategy-details` | The same without letters: open a strategy and its steps, and follow links to the action plan |
 | `strategies_build-strategies` | Building the first strategies, sped up |
 | `strategies_steps-to-actions` | Click an action to see which steps it covers |
 | `strategies_action-plan` | The action plan, live: the same widget as `strategies_strategy-details`, starting on the plan |

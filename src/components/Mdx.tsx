@@ -10,10 +10,11 @@ import { Screenshot } from './Screenshot';
 import { GuidanceCard, GuidanceCardPair } from './GuidanceCard';
 import { DemoValue } from './product/DemoValue';
 import { InteractiveWidget } from './product/InteractiveWidget';
+import { PartLetter } from './product/shared/PartLetter';
 import { Annotation } from './annotation/Annotation';
 import { CRMList } from './CRMList';
 
-export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, InteractiveWidget, DemoValue, Annotation, CRMList };
+export { LinkedInLink, Screenshot, GuidanceCard, GuidanceCardPair, InteractiveWidget, DemoValue, Annotation, CRMList, PartLetter };
 
 // Re-exports
 export { Button, code, CodeGroup, pre };

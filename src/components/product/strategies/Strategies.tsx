@@ -3,11 +3,13 @@
 import { fillTemplate } from '@/lib/demo-data/fill-template'
 import type { StrategiesView } from '@/lib/demo-data/strategies'
 import type { StrategiesCopy } from '@/lib/demo-data/strategies-copy'
+import { StrategiesPiece } from '@/lib/demo-data/strategies-pieces'
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
 import { BoltIcon, LightBulbIcon } from '@heroicons/react/24/outline'
 import { clsx } from 'clsx'
 import { useId, useRef, useState } from 'react'
 import { DetailsLayout } from '../shared/DetailsLayout'
+import { PartPin, usePartOutline } from '../shared/PartsGuide'
 import { SampleDealSwitcher } from '../shared/SampleDealSwitcher'
 import { ActionDetails, RelatedStrategies } from './ActionDetails'
 import { APP_LABELS, StrategiesPart } from './labels'
@@ -33,6 +35,7 @@ interface StrategiesProps {
 }
 
 export function Strategies({ view, copy, initialPart, isFirstOpen = false }: StrategiesProps) {
+  const outline = usePartOutline()
   const [part, setPart] = useState(initialPart)
   const startsOpen = (candidate: StrategiesPart) => isFirstOpen && candidate === initialPart
   const [strategyId, setStrategyId] = useState(startsOpen(StrategiesPart.Strategies) ? view.strategies[0]!.id : null)
@@ -80,7 +83,7 @@ export function Strategies({ view, copy, initialPart, isFirstOpen = false }: Str
       id={listTitleId}
       ref={listTitleRef}
       tabIndex={-1}
-      className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-neutral-900 outline-none"
+      className="flex items-center gap-1.5 text-sm font-semibold text-neutral-900 outline-none"
     >
       {title}
       <span className="rounded-full bg-neutral-100 px-1.5 text-xs font-normal text-neutral-700">{count}</span>
@@ -101,8 +104,11 @@ export function Strategies({ view, copy, initialPart, isFirstOpen = false }: Str
         <DetailsLayout
           columnsClass="@2xl:grid-cols-[15rem_minmax(0,1fr)]"
           list={
-            <div>
-              {listTitle(APP_LABELS.strategies, view.strategies.length)}
+            <div {...outline(StrategiesPiece.StrategyList)}>
+              <div className="mb-2 flex items-center">
+                <PartPin id={StrategiesPiece.StrategyList} />
+                {listTitle(APP_LABELS.strategies, view.strategies.length)}
+              </div>
               <ul
                 aria-labelledby={listTitleId}
                 className="divide-y divide-neutral-200 overflow-hidden rounded-lg ring-1 ring-neutral-200"
@@ -160,7 +166,7 @@ export function Strategies({ view, copy, initialPart, isFirstOpen = false }: Str
           columnsClass="@2xl:grid-cols-2"
           list={
             <div>
-              {listTitle(APP_LABELS.actionPlan, view.actions.length)}
+              <div className="mb-2">{listTitle(APP_LABELS.actionPlan, view.actions.length)}</div>
               <ol aria-labelledby={listTitleId} className="flex flex-col gap-2">
                 {view.actions.map((action, index) => (
                   <li

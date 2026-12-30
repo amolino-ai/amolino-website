@@ -4,23 +4,116 @@ excerpt: 'What Amolino suggests you do to win an opportunity, based on deals you
 seoTitle: 'Strategies and Action Plan: How to Win a Deal'
 seoDescription: 'How to use strategies and the action plan in AmolinoAI: see what is getting in the way of a deal, what worked before, and what to do next.'
 publishedAt: '2026-12-25'
-lastUpdated: '2026-12-25'
+lastUpdated: '2026-12-27'
 order: 3
-tags: ['strategies', 'action plan', 'opportunity-details']
-concepts: ['concepts/opportunity-strategies', 'concepts/strategies-to-action-plan']
+tags: ['strategies', 'action plan', 'opportunity-details', 'past wins']
+concepts: ['concepts/opportunity-strategies', 'concepts/strategies-to-action-plan', 'concepts/learning-from-won-deals']
 ---
 
 A **strategy** is a way to deal with something that's getting in the way of an opportunity, such as a budget freeze or a slow legal review. Amolino bases each one on how your team handled the same thing in deals it won.
 
-The **action plan** turns those strategies into a short list of things to do next.
+The **action plan** turns those strategies into a short list of things to do next. It combines actions from more than one strategy, so <Annotation type="page" to="pages/strategies/action-plan">it has its own page</Annotation>.
 
 ## Explore the Strategies tab
 
-The image below is a wireframe of the **Strategies** tab on an opportunity's page. Point at a part to see what it is, and click it to read more.
+This is the **Strategies** tab on an opportunity's page. Each part has a letter. Click a letter, or a name in the row at the top, to read about that part.
 
-<InteractiveWidget name="strategies_wireframe" />
+<InteractiveWidget name="strategies_strategies-tab" />
 
-## Where to find them
+## Build strategies
+
+If an opportunity's **Strategies** tab says **No strategies yet**, click **Build strategies**. You only do this once for each opportunity. After that, Amolino keeps its strategies up to date by itself.
+
+<InteractiveWidget name="strategies_build-strategies" />
+
+### What happens when you click
+
+1. **Amolino reads the deal** and lists what's getting in the way.
+2. **It finds deals your team won** that had the same problems.
+3. **It writes the first strategy.** This usually takes two to three minutes. You can close the page and come back.
+4. **It writes the others**, up to three in all.
+5. **It makes the action plan.** This comes last, so the plan can still be empty when the first strategy is ready. Give it a few minutes, then reload the page.
+
+### If you don't see the button
+
+Strategies are already on. Someone on your team has clicked it for this opportunity, or your company has turned strategies on for every opportunity.
+
+### If the deal is closed
+
+Amolino only writes strategies for open opportunities. On a closed one, building ends with an error.
+
+### What the other messages mean
+
+| Message | What it means | What to do |
+| ------- | ------------- | ---------- |
+| **This opportunity is doing great!** | There are no strategies to show. Usually nothing is in the way, or your team hasn't won a deal with the same problem yet. You also see this if strategies are on but Amolino hasn't finished looking at the deal. | Nothing. Amolino looks again when there's a new conversation. |
+| **Failed to generate strategies and action plan** | Something went wrong while building. | Click **Build strategies** again. If the button has gone, strategies are on, and Amolino tries again when there's a new conversation. |
+| **Couldn't load strategies** | The strategies are there, but the page couldn't get them. | Click **Try again**. |
+
+## <PartLetter letter="A" />Strategy list
+
+The left side of the tab lists every strategy for the opportunity. Click one to read it on the right. On a phone, it opens on top of the list.
+
+- **The label** says what kind of problem the strategy deals with, such as **Budget freeze**. Amolino writes it, so two strategies about similar problems can have slightly different labels.
+- **The title** is the strategy in one line.
+
+When you open a strategy, you also see when it was **created** and how long ago it **last changed**.
+
+### Which one to open first
+
+The newest strategy is at the top. **That doesn't make it the most important.** To choose:
+
+1. **Start from the action plan.** The strategies behind its actions are the ones Amolino worked on most recently.
+2. **Look for the problem you know is real.** You've spoken to the customer, so you'll often know which label matters.
+3. **Check when it last changed.** If that was weeks ago, read the summary first to make sure the problem is still there.
+
+### Why there can be so many
+
+Each time Amolino looks at a deal, it works on up to three problems. Strategies it wrote earlier stay in the list until their problem goes away, so a long deal with a lot going on can have ten or more.
+
+You can't delete a strategy yourself. It goes away when Amolino sees that the problem has been solved.
+
+## <PartLetter letter="B" />Summary
+
+The summary is a short paragraph about what happened on the deal that led to this strategy. Read it first. If it's wrong or out of date, the steps may be too.
+
+Names in blue are people on the deal. If the summary is long, click **Read more**.
+
+## <PartLetter letter="C" />Steps
+
+Under **Strategy** are up to five steps that say what to do. The first one is open when you arrive. Click a step to open it, which closes the one before.
+
+The steps are in order, but you don't have to do them all. You know the customer and Amolino doesn't, so skip what doesn't fit.
+
+## <PartLetter letter="D" />Actions
+
+These are the actions from the <Annotation type="page" to="pages/strategies/action-plan">action plan</Annotation> that go with this strategy. Click one to open it.
+
+They belong to the whole strategy, so you'll see the same ones under every step. A strategy that isn't in the current action plan doesn't have any.
+
+To see the full list of actions, click **Go to action plan**. It opens on the **Compass** tab.
+
+## <PartLetter letter="E" />Rationale
+
+Every step has a **Rationale**. It says why Amolino suggests the step, and points to deals your team won where something similar worked. It shows:
+
+- **The reason**: what's similar about the two deals, and what your team did last time.
+- **Links to past deals**, underlined in the text.
+- **A card for each past deal**, with its value, close date and owner. Click it to open that opportunity.
+
+Some steps don't have a card. Their reason comes from this deal alone, for example something the customer said matters to them.
+
+### Decide if it fits
+
+A step that won one deal won't win every deal. Before you use it, ask:
+
+- **Is it the same problem?** A freeze on all spending isn't the same as one customer asking for a discount.
+- **Is the deal a similar size?** What works on a $5,000 order may not work on a $500,000 agreement.
+- **Is it recent?** A deal from two years ago may have had different prices or products.
+
+If you're not sure, ask the person on the card. They were there.
+
+## Where to find strategies and the action plan
 
 | What | Where on an opportunity's page |
 | ---- | ------------------------------ |
@@ -35,10 +128,10 @@ The image below is a wireframe of the **Strategies** tab on an opportunity's pag
 
 If you have five minutes, look at the action plan. If you want to know why you're doing something, open the strategy behind it.
 
-## Read more
+## Next steps
 
-- <Annotation type="page" to="pages/strategies/build-strategies">Build strategies</Annotation>: turn strategies on for an opportunity
-- <Annotation type="page" to="pages/strategies/strategy-list">Strategy list</Annotation>: which strategy to open first
-- <Annotation type="page" to="pages/strategies/summary-and-steps">Summary and steps</Annotation>: what's in a strategy
-- <Annotation type="page" to="pages/strategies/rationale">Rationale</Annotation>: the past wins behind each step
 - <Annotation type="page" to="pages/strategies/action-plan">Action plan</Annotation>: what to do next
+- <Annotation type="concept" to="concepts/opportunity-strategies">Strategies and situations in opportunities</Annotation>: what counts as a situation, and how it leads to a strategy
+- <Annotation type="concept" to="concepts/learning-from-won-deals">How Amolino learns from deals you've won</Annotation>
+- [Get strategies for an opportunity](/help/how-do-i/get-strategies-for-an-opportunity)
+- [Use a past win to move a deal forward](/help/how-do-i/use-a-past-win-to-move-a-deal-forward)

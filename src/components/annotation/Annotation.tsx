@@ -8,7 +8,7 @@ export interface AnnotationProps {
   type: AnnotationType;
   /**
    * The page to link to, checked at build time. For a help article, its path after /help/
-   * ("integrations/hubspot"); for a glossary term, its path after /glossary/ ("sales-opportunity").
+   * ("integrations/hubspot"), and optionally a section ("pages/strategies#rationale"); for a glossary term, its path after /glossary/ ("sales-opportunity").
    */
   to: string;
   children: ReactNode;

@@ -27,6 +27,13 @@ describe('resolveAnnotation', () => {
     await expect(resolveAnnotation('page', 'pages/opportunity-details')).resolves.toMatchObject({ type: 'page' })
   })
 
+  it('links to a section of an article', async () => {
+    await expect(resolveAnnotation('page', 'pages/strategies#rationale')).resolves.toMatchObject({
+      href: '/help/pages/strategies#rationale',
+      title: 'Strategies and action plan',
+    })
+  })
+
   it('links a glossary term to its page in /glossary', async () => {
     await expect(resolveAnnotation('glossary', 'sales-opportunity')).resolves.toMatchObject({
       type: 'glossary',
@@ -39,6 +46,7 @@ describe('resolveAnnotation', () => {
   it.each([
     ['an unknown type', 'person', 'concepts/how-amolino-tracks-sales-opportunities', "isn't a known type"],
     ['a missing article', 'concept', 'concepts/no-such-article', "doesn't match a help article"],
+    ['a missing section', 'page', 'pages/strategies#no-such-section', 'has no section called "no-such-section"'],
     ['an article of another type', 'integration', 'concepts/how-amolino-tracks-sales-opportunities', 'must be in content/help/integrations'],
     ['a missing glossary term', 'glossary', 'no-such-term', "doesn't match a term in content/glossary"],
     ['a help path given as a glossary term', 'glossary', 'concepts/how-amolino-tracks-sales-opportunities', "doesn't match a term in content/glossary"],
