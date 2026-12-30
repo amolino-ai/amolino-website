@@ -73,6 +73,17 @@ const nextConfig: NextConfig = {
         destination: '/features/close-deals-faster/:slug*',
         permanent: true,
       },
+      // These help pages are now sections of the Strategies page.
+      {
+        source: '/help/pages/strategies/summary-and-steps',
+        destination: '/help/pages/strategies#summary',
+        permanent: true,
+      },
+      {
+        source: '/help/pages/strategies/:section(build-strategies|strategy-list|rationale)',
+        destination: '/help/pages/strategies#:section',
+        permanent: true,
+      },
     ];
   },
   skipTrailingSlashRedirect: true,

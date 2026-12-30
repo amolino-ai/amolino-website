@@ -11,6 +11,7 @@ import {
   getHelpSectionTitle,
   getRelatedHelpArticles,
 } from '@/lib/content';
+import { getArticleHeadings } from '@/lib/content/headings';
 import type { HelpArticle } from '@/lib/content/types';
 import { 
   ChevronRightIcon,
@@ -20,7 +21,6 @@ import {
 } from '@heroicons/react/16/solid';
 import { clsx } from 'clsx';
 import dayjs from 'dayjs';
-import GithubSlugger from 'github-slugger';
 import { articleJsonLd, breadcrumbJsonLd, buildMetadata, toJsonLdScript } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -159,49 +159,11 @@ async function RelatedLinks({ article }: { article: HelpArticle }) {
 
 const TOC_MIN_LEVEL = 2;
 const TOC_MAX_LEVEL = 3;
-const HEADING_LINE = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
-const CODE_FENCE = /^\s*(```|~~~)/;
-
-interface TocHeading {
-  level: number;
-  text: string;
-  id: string;
-}
-
-/** Heading text as rehype-slug sees it: link text kept, emphasis and code markers dropped. */
-function stripInlineMarkdown(text: string): string {
-  return text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '');
-}
-
-/**
- * Builds the table of contents with the same IDs rehype-slug gives the rendered headings:
- * github-slugger over every heading in document order, so repeated titles get matching -1, -2 suffixes.
- */
-function getTocHeadings(content: string): TocHeading[] {
-  const slugger = new GithubSlugger();
-  const headings: TocHeading[] = [];
-  let inCodeBlock = false;
-
-  for (const line of content.split('\n')) {
-    if (CODE_FENCE.test(line)) {
-      inCodeBlock = !inCodeBlock;
-      continue;
-    }
-    const match = inCodeBlock ? null : HEADING_LINE.exec(line);
-    if (!match) continue;
-
-    const level = match[1].length;
-    const text = stripInlineMarkdown(match[2]);
-    const id = slugger.slug(text);
-    if (level >= TOC_MIN_LEVEL && level <= TOC_MAX_LEVEL) {
-      headings.push({ level, text, id });
-    }
-  }
-  return headings;
-}
 
 async function TableOfContents({ content }: { content: string }) {
-  const headings = getTocHeadings(content);
+  const headings = getArticleHeadings(content).filter(
+    ({ level }) => level >= TOC_MIN_LEVEL && level <= TOC_MAX_LEVEL,
+  );
 
   if (headings.length === 0) {
     return null;

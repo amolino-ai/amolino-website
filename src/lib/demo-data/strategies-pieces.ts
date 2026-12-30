@@ -1,6 +1,6 @@
-/** Client-safe ids of the boxes in the strategies wireframes. Their text is in content/product-widgets/strategies.yaml. */
+/** Client-safe ids of parts of the strategies widgets. Their text is in content/product-widgets/strategies.yaml. */
 
-/** The parts of the Strategies tab. */
+/** The parts of the Strategies tab, in the order of their letters. */
 export enum StrategiesPiece {
   StrategyList = 'strategy-list',
   Summary = 'summary',
@@ -9,7 +9,7 @@ export enum StrategiesPiece {
   Rationale = 'rationale',
 }
 
-/** The parts of an open action in the action plan. */
+/** The boxes in the action plan's wireframe: the parts of an open action. */
 export enum ActionPlanPiece {
   Picker = 'picker',
   RelatedStrategies = 'related-strategies',

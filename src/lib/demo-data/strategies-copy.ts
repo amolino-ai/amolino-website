@@ -4,16 +4,13 @@ import { loadYAML } from '../content/loaders'
 import { ActionPlanPiece, StrategiesPiece } from './strategies-pieces'
 
 const STRATEGIES_COPY_FILE = 'product-widgets/strategies.yaml'
-const HELP_PATH_PREFIX = '/help/'
+const SECTION_LINK_PREFIX = '#'
 
 /** A zod object with one required key per value of an enum, each checked with the given schema. */
 function everyValue<K extends string, T extends z.ZodTypeAny>(values: Record<string, K>, schema: T) {
   const shape = Object.fromEntries(Object.values(values).map((value) => [value, schema]))
   return z.object(shape as Record<K, T>).strict()
 }
-
-const pieceSchema = z.object({ name: z.string(), description: z.string() }).strict()
-const linkSchema = z.object({ href: z.string().startsWith(HELP_PATH_PREFIX), label: z.string() }).strict()
 
 const strategiesCopySchema = z
   .object({
@@ -45,14 +42,22 @@ const strategiesCopySchema = z
         stepsLabel: z.string(),
       })
       .strict(),
-    wireframe: z
+    guide: z
       .object({
         label: z.string(),
         hint: z.string(),
-        pieces: everyValue(StrategiesPiece, pieceSchema.extend({ link: linkSchema })),
-        actionPlanLabel: z.string(),
-        actionPlanHint: z.string(),
-        actionPlanPieces: everyValue(ActionPlanPiece, pieceSchema),
+        pinLabel: z.string().includes('{name}'),
+        parts: everyValue(
+          StrategiesPiece,
+          z.object({ name: z.string(), link: z.string().startsWith(SECTION_LINK_PREFIX) }).strict(),
+        ),
+      })
+      .strict(),
+    actionPlanWireframe: z
+      .object({
+        label: z.string(),
+        hint: z.string(),
+        pieces: everyValue(ActionPlanPiece, z.object({ name: z.string(), description: z.string() }).strict()),
       })
       .strict(),
   })

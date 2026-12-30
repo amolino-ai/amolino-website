@@ -31,37 +31,26 @@ stepsToActions:
   hint: Two strategies both needed a call to the site managers, so it's one action and not two.
   stepsLabel: Steps in the strategies
 
-# The two wireframes.
-wireframe:
-  # Accessible name for the Strategies tab, and the line under it.
-  label: Wireframe of the Strategies tab in Amolino, with each part in its own box
-  hint: Each box is one part of the tab. Point at a box to see what it is, and click it to read more.
-  pieces:
-    strategy-list:
-      name: Strategy list
-      description: Every strategy for this opportunity, newest first. The label says what kind of problem it deals with.
-      link: { href: /help/pages/strategies/strategy-list, label: Read about the strategy list }
-    summary:
-      name: Summary
-      description: What happened on the deal that made Amolino suggest this strategy.
-      link: { href: /help/pages/strategies/summary-and-steps, label: Read about the summary }
-    steps:
-      name: Steps
-      description: What to do, in order. A strategy has up to five steps, and you can open them one at a time.
-      link: { href: /help/pages/strategies/summary-and-steps, label: Read about the steps }
-    actions:
-      name: Actions
-      description: Actions in the action plan that go with this strategy. Click one in Amolino to open it.
-      link: { href: /help/pages/strategies/action-plan, label: Read about the action plan }
-    rationale:
-      name: Rationale
-      description: Why Amolino suggests this step, with the deals your team won that it learned from.
-      link: { href: /help/pages/strategies/rationale, label: Read about the rationale }
+# strategies_strategies-tab: the live tab, with a letter on each part. The parts get the letters A, B, C and so on in
+# this order. Their sections are on the page itself, content/help/pages/strategies.mdx.
+guide:
+  # Accessible name for the row of names above the tab.
+  label: Parts of the Strategies tab
+  hint: Click a letter to read about that part. Everything else works like it does in Amolino.
+  # What a screen reader says for a letter on the tab. {name} is filled in.
+  pinLabel: 'Read about {name}'
+  parts:
+    strategy-list: { name: Strategy list, link: '#strategy-list' }
+    summary: { name: Summary, link: '#summary' }
+    steps: { name: Steps, link: '#steps' }
+    actions: { name: Actions, link: '#actions' }
+    rationale: { name: Rationale, link: '#rationale' }
 
-  # The action plan. Its boxes aren't links, because the page they'd open is the one the wireframe is on.
-  actionPlanLabel: Wireframe of the action plan in Amolino, with each part in its own box
-  actionPlanHint: Each box is one part of an action. Point at a box to see what it is.
-  actionPlanPieces:
+# strategies_action-plan_wireframe. Its boxes aren't links, because the page they'd open is the one it's on.
+actionPlanWireframe:
+  label: Wireframe of the action plan in Amolino, with each part in its own box
+  hint: Each box is one part of an action. Point at a box to see what it is.
+  pieces:
     picker:
       name: Previous and next
       description: Move through the actions without going back to the list, or pick one by its number.

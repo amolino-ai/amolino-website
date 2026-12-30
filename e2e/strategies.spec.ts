@@ -11,13 +11,17 @@ import { getStrategiesCopy } from '../src/lib/demo-data/strategies-copy'
 import { ActionPlanPiece, StrategiesPiece } from '../src/lib/demo-data/strategies-pieces'
 
 const PAGE_PATH = '/help/pages/strategies'
-const LIST_PATH = `${PAGE_PATH}/strategy-list`
-const RATIONALE_PATH = `${PAGE_PATH}/rationale`
 const ACTION_PLAN_PATH = `${PAGE_PATH}/action-plan`
-const BUILD_PATH = `${PAGE_PATH}/build-strategies`
+const PAST_WIN_PATH = '/help/how-do-i/use-a-past-win-to-move-a-deal-forward'
 const CONCEPT_PATH = '/help/concepts/strategies-to-action-plan'
 const SITUATIONS_PATH = '/help/concepts/opportunity-strategies'
-const HTTP_STATUS_OK = 200
+/** Pages that are now sections of the Strategies page, and those sections' ids. */
+const OLD_PAGES = {
+  'build-strategies': 'build-strategies',
+  'strategy-list': 'strategy-list',
+  'summary-and-steps': 'summary',
+  rationale: 'rationale',
+} as const
 /** Longer than the sped-up build takes. */
 const BUILD_WAIT_MS = 15_000
 
@@ -29,12 +33,11 @@ const VIEWPORTS = {
 
 /** Every widget, the page to look at it on, and its picture's name. */
 const WIDGETS = [
-  { name: 'strategies_wireframe', path: PAGE_PATH, picture: 'wireframe' },
-  { name: 'strategies_strategy-details', path: LIST_PATH, picture: 'strategy-list' },
-  { name: 'strategies_strategy-details', path: RATIONALE_PATH, picture: 'strategy-open' },
+  { name: 'strategies_strategies-tab', path: PAGE_PATH, picture: 'strategies-tab' },
+  { name: 'strategies_strategy-details', path: PAST_WIN_PATH, picture: 'strategy-open' },
   { name: 'strategies_action-plan_wireframe', path: ACTION_PLAN_PATH, picture: 'action-plan-wireframe' },
   { name: 'strategies_action-plan', path: ACTION_PLAN_PATH, picture: 'action-plan' },
-  { name: 'strategies_build-strategies', path: BUILD_PATH, picture: 'build' },
+  { name: 'strategies_build-strategies', path: PAGE_PATH, picture: 'build' },
   { name: 'strategies_steps-to-actions', path: CONCEPT_PATH, picture: 'steps-to-actions' },
   { name: 'strategies_situations_wireframe', path: SITUATIONS_PATH, picture: 'situations' },
 ] as const
@@ -80,23 +83,68 @@ for (const [viewportName, viewport] of Object.entries(VIEWPORTS)) {
   })
 }
 
-test('every part of the Strategies tab wireframe explains itself and links to a page that exists', async ({ page }) => {
+test('each letter on the Strategies tab outlines its part, and goes to the section with the same letter', async ({
+  page,
+}) => {
   const { copy } = await loadExpectations()
   await page.goto(PAGE_PATH)
-  const widget = getWidget(page, 'strategies_wireframe')
-  for (const piece of Object.values(StrategiesPiece)) {
-    const { description, link } = copy.wireframe.pieces[piece]
-    const box = widget.locator(`[data-piece="${piece}"]`)
-    await expect(box).toHaveAttribute('href', link.href)
-    await expect(box).toHaveAccessibleName(link.label)
-    expect((await page.request.get(link.href)).status(), link.href).toBe(HTTP_STATUS_OK)
-    await box.hover()
-    await expect(page.getByRole('tooltip').filter({ hasText: description })).toBeVisible()
+  const widget = getWidget(page, 'strategies_strategies-tab')
+  const names = widget.getByRole('navigation', { name: copy.guide.label })
+  const outlined = widget.locator('[data-pointed-at]')
+
+  for (const [index, piece] of Object.values(StrategiesPiece).entries()) {
+    const { name, link } = copy.guide.parts[piece]
+    const letter = 'ABCDE'.charAt(index)
+    const pin = widget.locator(`[data-pin="${piece}"]`)
+    const nameLink = names.getByRole('link', { name, exact: true })
+    await expect(pin).toHaveText(letter)
+    await expect(nameLink).toHaveText(`${letter}${name}`)
+    for (const target of [pin, nameLink]) {
+      await expect(target).toHaveAttribute('href', link)
+      await target.hover()
+      await expect(outlined).toHaveCount(1)
+      await expect(outlined.locator(`[data-pin="${piece}"]`)).toBeVisible()
+    }
+    await pin.click()
+    await expect(page).toHaveURL(`${PAGE_PATH}${link}`)
+    const heading = page.locator(link)
+    await expect(heading).toHaveText(`${letter}${name}`)
+    await expect(heading).toBeInViewport()
   }
-  // Nothing inside a box is interactive: the only links are the boxes themselves.
-  await expect(widget.getByRole('link')).toHaveCount(Object.values(StrategiesPiece).length)
-  await expect(widget.getByRole('button')).toHaveCount(0)
 })
+
+test('the Strategies tab still works like the app, and its letters follow what is open', async ({ page }) => {
+  const { view, copy } = await loadExpectations()
+  await page.goto(PAGE_PATH)
+  const widget = getWidget(page, 'strategies_strategies-tab')
+  const getPin = (piece: StrategiesPiece) => widget.locator(`[data-pin="${piece}"]`)
+  const secondStep = view.strategies[0]!.steps[1]!
+
+  await widget.getByRole('button', { name: secondStep.title }).click()
+  await expect(
+    widget.getByRole('listitem').filter({ has: page.locator(`[data-pin="${StrategiesPiece.Steps}"]`) }),
+  ).toContainText(secondStep.title)
+  await expect(getPin(StrategiesPiece.Rationale)).toBeVisible()
+
+  await widget.getByRole('button', { name: copy.explore.closeStrategy }).click()
+  await expect(widget.locator('[data-pin]')).toHaveCount(1)
+  await expect(getPin(StrategiesPiece.StrategyList)).toBeVisible()
+})
+
+test('the widget has no letters on pages without a section for each part', async ({ page }) => {
+  await page.goto(PAST_WIN_PATH)
+  const widget = getWidget(page, 'strategies_strategy-details')
+  await expect(widget.getByText(APP_LABELS.rationale)).toBeVisible()
+  await expect(widget.locator('[data-pin]')).toHaveCount(0)
+})
+
+for (const [oldPage, section] of Object.entries(OLD_PAGES)) {
+  test(`the old ${oldPage} page goes to its section`, async ({ page }) => {
+    await page.goto(`${PAGE_PATH}/${oldPage}`)
+    await expect(page).toHaveURL(`${PAGE_PATH}#${section}`)
+    await expect(page.locator(`#${section}`)).toBeInViewport()
+  })
+}
 
 test('every part of the action plan wireframe explains itself', async ({ page }) => {
   const { copy } = await loadExpectations()
@@ -104,7 +152,7 @@ test('every part of the action plan wireframe explains itself', async ({ page })
   const widget = getWidget(page, 'strategies_action-plan_wireframe')
   for (const piece of Object.values(ActionPlanPiece)) {
     await widget.locator(`[data-piece="${piece}"]`).hover()
-    const { description } = copy.wireframe.actionPlanPieces[piece]
+    const { description } = copy.actionPlanWireframe.pieces[piece]
     await expect(page.getByRole('tooltip').filter({ hasText: description })).toBeVisible()
   }
 })
@@ -175,8 +223,10 @@ test('pointing at a step, a situation or a past deal lights up its path, and not
 
 test('opens a strategy, one step at a time, with its past win', async ({ page }) => {
   const { view, copy } = await loadExpectations()
-  await page.goto(LIST_PATH)
+  await page.goto(PAST_WIN_PATH)
   const widget = getWidget(page, 'strategies_strategy-details')
+  // The first strategy starts open.
+  await widget.getByRole('button', { name: copy.explore.closeStrategy }).click()
   await expect(widget.getByText(copy.explore.emptyStrategy)).toBeVisible()
 
   const strategy = view.strategies[1]!
@@ -195,7 +245,7 @@ test('opens a strategy, one step at a time, with its past win', async ({ page })
 
 test('goes from a strategy to its action, through the plan, and back to a strategy', async ({ page }) => {
   const { view } = await loadExpectations()
-  await page.goto(RATIONALE_PATH)
+  await page.goto(PAST_WIN_PATH)
   const widget = getWidget(page, 'strategies_strategy-details')
   const [firstAction, secondAction] = view.actions
 
@@ -219,7 +269,7 @@ test('goes from a strategy to its action, through the plan, and back to a strate
 
 test('builds strategies, ending with the first one, and can start again', async ({ page }) => {
   const { view, copy } = await loadExpectations()
-  await page.goto(BUILD_PATH)
+  await page.goto(PAGE_PATH)
   const widget = getWidget(page, 'strategies_build-strategies')
   await widget.getByRole('button', { name: APP_LABELS.buildStrategies }).click()
   await expect(widget.getByRole('progressbar', { name: copy.build.progressLabel })).toBeVisible()
